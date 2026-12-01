@@ -14,6 +14,7 @@ export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCas
   const gt = ecgCase.ground_truth_report;
   const ex = ecgCase.didactic_explanation;
   const scoreCls = result.score >= 80 ? 'text-emerald-700' : result.score >= 50 ? 'text-amber-700' : 'text-red-700';
+  const toReview = result.fields.filter((f) => f.status !== 'correct');
 
   return (
     <section className="flex flex-col gap-5" aria-live="polite">
@@ -21,6 +22,17 @@ export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCas
         <span className="font-semibold text-slate-700">Punteggio</span>
         <span className={`text-3xl font-bold tabular-nums ${scoreCls}`}>{result.score}/100</span>
       </div>
+
+      {toReview.length === 0 ? (
+        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
+          Ottimo lavoro: il tuo referto coincide con quello validato in tutte le voci.
+        </p>
+      ) : (
+        <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-950">
+          <p className="mb-1 font-semibold">Da ripassare: {toReview.map((f) => f.title).join(', ')}</p>
+          <p>Sotto ogni voce trovi perché la risposta attesa è quella e dove studiare l'argomento.</p>
+        </div>
+      )}
 
       <ol className="flex flex-col gap-3">
         {result.fields.map((f) => (
@@ -36,7 +48,7 @@ export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCas
               <dd className="font-medium text-slate-900">{f.expected}</dd>
             </dl>
             <p className="text-sm leading-relaxed text-slate-700">{f.explanation}</p>
-            <SourceLinks ids={f.sources ?? []} />
+            <SourceLinks ids={f.sources ?? []} label={f.status === 'correct' ? 'Fonti' : 'Dove ripassare'} />
           </li>
         ))}
       </ol>
@@ -93,12 +105,12 @@ function Row({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
 }
 
 /** Link brevi alle fonti di una singola spiegazione. */
-function SourceLinks({ ids }: { ids: string[] }) {
+function SourceLinks({ ids, label }: { ids: string[]; label: string }) {
   const refs = ids.map((id) => REFERENCES[id]).filter(Boolean);
   if (!refs.length) return null;
   return (
-    <p className="mt-2 text-xs text-slate-500">
-      Fonti:{' '}
+    <p className={`mt-2 text-xs ${label === 'Fonti' ? 'text-slate-500' : 'font-medium text-red-900'}`}>
+      {label}:{' '}
       {refs.map((r, i) => (
         <span key={r.id}>
           {i > 0 && ' · '}
