@@ -1,0 +1,82 @@
+{
+  "case_id": "ptbxl-00178",
+  "title": "Donna di 26 anni, visita di idoneità sportiva",
+  "level": 1,
+  "category": "ECG normale",
+  "signal_file": "signals/ptbxl-00178.json",
+  "ptbxl": {
+    "ecg_id": 178,
+    "source": "ptb-xl",
+    "age": 26,
+    "sex": 1,
+    "scp_codes": { "NORM": 100, "SR": 0 },
+    "heart_axis": null,
+    "infarction_stadium1": null,
+    "original_report": "sinusrhythmus normales ekg",
+    "sampling_rate": 500
+  },
+  "measurements": { "hr_bpm": 73, "pr_ms": 150, "qrs_ms": 82, "qt_ms": 372, "qtc_bazett_ms": 409, "qrs_axis_deg": 81 },
+  "clinical_vignette": {
+    "age": 26,
+    "sex": "F",
+    "presentation": "Nuotatrice a livello agonistico, viene per il rinnovo annuale del certificato di idoneità. Non riferisce sintomi, non assume farmaci, nessun caso di morte improvvisa giovanile in famiglia. Esame obiettivo nella norma.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 73,
+    "axis": "Normale, verticale (circa +80°)",
+    "p_wave": "Positiva in II e aVF, negativa in aVR, morfologia normale",
+    "pr_interval_ms": "150 ms",
+    "qrs_complex": "Stretto (82 ms), normale progressione della R nelle precordiali",
+    "st_t_changes": "ST isoelettrico; onda T negativa solo in V1 (normale), positiva in II, aVF e V2-V6",
+    "qtc_ms": "Circa 410 ms (Bazett), nella norma",
+    "primary_diagnosis": "ECG nei limiti della norma"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Ogni QRS è preceduto da un'onda P con morfologia costante, positiva in II e negativa in aVR: ritmo sinusale.",
+      "In 10 secondi ci sono 12 complessi QRS (12 × 6 = 72/min); l'algoritmo automatico misura 73 bpm.",
+      "Il QRS è positivo sia in I sia in aVF; in I è piccolo e in aVF ampio: l'asse è normale ma verticale (circa +80°), frequente nelle persone giovani e magre.",
+      "PR di 150 ms e QRS di 82 ms: conduzione atrioventricolare e intraventricolare nella norma.",
+      "Onda T negativa solo in V1: è una variante normale e non va segnalata come alterazione."
+    ],
+    "leads_to_inspect": ["II (striscia del ritmo)", "aVR", "I", "aVF", "V1", "V4-V6"],
+    "common_pitfalls": "Anche un ECG normale va letto con lo stesso schema completo: chi si ferma alla prima impressione tende a non misurare PR e QT. Un asse vicino a +90° resta normale: non confonderlo con una deviazione destra, che inizia oltre +90°. La T negativa isolata in V1 è fisiologica nell'adulto e non indica ischemia. Le piccole irregolarità della linea di base in I e aVL sono artefatti da tremore muscolare, non onde patologiche."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 73,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": ["normale"],
+    "diagnosis": "NORM",
+    "diagnosis_accepted": []
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: onde P tutte uguali davanti a ogni QRS, positive in II e negative in aVR, con rapporto 1:1. Conviene sempre partire dalla striscia lunga in II.",
+    "heart_rate": "Il modo più semplice: conta i QRS nella striscia di 10 secondi (12) e moltiplica per 6, cioè circa 72/min. Con il calibro su due R consecutive trovi un R-R di circa 820 ms, cioè 73 bpm.",
+    "axis": "QRS positivo in I e in aVF: asse normale. Il QRS più isodifasico è in I, quindi l'asse è quasi perpendicolare a I, cioè vicino a +80/+90°. Siamo comunque entro il limite normale di +90°.",
+    "pr": "PR di circa 150 ms (poco meno di 4 quadratini), entro i limiti normali di 120-200 ms. Si misura dall'inizio della P all'inizio del QRS.",
+    "qrs": "QRS di 82 ms, ben sotto i 120 ms che definiscono un blocco di branca completo. Non ci sono RSR' in V1 né R slargate in V6.",
+    "st_t": "Il tratto ST è sulla linea isoelettrica in tutte le derivazioni. Le T sono positive dove il QRS è positivo; la T negativa in V1 è una variante normale.",
+    "diagnosis": "Tutti i parametri sono normali: ECG nella norma. Nel referto: ritmo sinusale a 73 bpm, asse normale, PR, QRS e QTc nella norma, ripolarizzazione regolare."
+  },
+  "field_sources": {
+    "rhythm": ["aha-ecg-2"],
+    "heart_rate": ["aha-ecg-1"],
+    "axis": ["aha-ecg-2"],
+    "pr": ["aha-ecg-2"],
+    "qrs": ["aha-ecg-3"],
+    "st_t": ["aha-ecg-4"],
+    "diagnosis": ["aha-ecg-2"]
+  },
+  "sources": ["ptbxl", "ptbxl-plus", "ecgmadesimple"],
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Record PTB-XL validato da cardiologo (NORM). Misure da PTB-XL+ (GE 12SL). Storia clinica ricostruita. Testi da revisionare."
+  }
+}

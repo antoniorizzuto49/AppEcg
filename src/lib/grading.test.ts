@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CASES } from '../data/cases';
+import { REFERENCES } from '../data/references';
 import { EMPTY_REPORT, gradeHeartRate, gradeReport, gradeStT } from './grading';
 
 describe('gradeHeartRate', () => {
@@ -31,6 +32,17 @@ describe('gradeStT', () => {
   });
 });
 
+describe('risposte alternative accettate', () => {
+  it('ST-T: una combinazione alternativa vale come corretta', () => {
+    expect(gradeStT(['sopra_st'], ['sopra_st', 'inversione_t'], '', [['sopra_st']]).status).toBe('correct');
+  });
+  it('asse: accetta le alternative previste dal caso', () => {
+    const c = CASES.find((x) => x.answer_key.axis_accepted?.length)!;
+    const r = gradeReport({ ...EMPTY_REPORT, axis: c.answer_key.axis_accepted![0] }, c);
+    expect(r.fields.find((f) => f.field === 'axis')!.status).toBe('correct');
+  });
+});
+
 describe('gradeReport sui casi inclusi', () => {
   it.each(CASES.map((c) => [c.case_id, c] as const))('%s: la chiave stessa prende 100', (_id, c) => {
     const k = c.answer_key;
@@ -48,9 +60,14 @@ describe('gradeReport sui casi inclusi', () => {
   it('un referto vuoto prende 0', () => {
     expect(gradeReport(EMPTY_REPORT, CASES[0]).score).toBe(0);
   });
-  it('ogni caso ha una spiegazione per ogni voce', () => {
+  it('ogni caso ha una spiegazione e almeno una fonte esistente per ogni voce', () => {
     for (const c of CASES) {
-      for (const f of gradeReport(EMPTY_REPORT, c).fields) expect(f.explanation.length).toBeGreaterThan(20);
+      for (const f of gradeReport(EMPTY_REPORT, c).fields) {
+        expect(f.explanation.length).toBeGreaterThan(20);
+        expect(f.sources?.length).toBeGreaterThan(0);
+        for (const id of f.sources!) expect(REFERENCES[id], `${c.case_id}: fonte ${id}`).toBeDefined();
+      }
+      for (const id of c.sources) expect(REFERENCES[id]).toBeDefined();
     }
   });
 });

@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "gen:signals": "node pipeline/synth/generate_signals.mjs"
+    "export:ptbxl": "python3 pipeline/ptbxl/export_cases.py"
   },
   "dependencies": {
     "react": "^19.3.1",

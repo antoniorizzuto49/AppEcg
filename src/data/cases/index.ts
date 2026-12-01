@@ -1,10 +1,10 @@
 import type { EcgCase } from '../../types/ecgCase';
-import normal001 from './normal-001.json';
-import stemiAnt001 from './stemi-ant-001.json';
-import af001 from './af-001.json';
+import ptbxl00178 from './ptbxl-00178.json';
+import ptbxl12632 from './ptbxl-12632.json';
+import ptbxl19067 from './ptbxl-19067.json';
 
 /**
- * Elenco dei casi disponibili. Per aggiungere un caso: crea il JSON accanto a
- * questo file (stesso schema), metti il segnale in public/signals e importalo qui.
+ * Elenco dei casi, in ordine di livello. Per aggiungerne uno: esporta il record con
+ * pipeline/ptbxl/export_cases.py, scrivi il JSON del caso qui accanto e importalo.
  */
-export const CASES: EcgCase[] = [normal001, stemiAnt001, af001] as EcgCase[];
+export const CASES: EcgCase[] = ([ptbxl00178, ptbxl12632, ptbxl19067] as EcgCase[]).sort((a, b) => a.level - b.level);

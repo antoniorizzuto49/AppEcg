@@ -50,9 +50,13 @@ export interface AnswerKey {
   /** Tolleranza percentuale sulla frequenza (default 10%). */
   heart_rate_tolerance_pct?: number;
   axis: Axis;
+  /** Altre risposte accettate (es. asse difficile da stabilire per bassi voltaggi). */
+  axis_accepted?: Axis[];
   pr: PrInterval;
   qrs: QrsComplex;
   st_t: StT[];
+  /** Combinazioni alternative considerate comunque corrette. */
+  st_t_accepted?: StT[][];
   /** Diagnosi principale (codice SCP). */
   diagnosis: string;
   /** Altri codici accettati come corretti (sinonimi o sottotipi). */
@@ -64,7 +68,11 @@ export type GradedField = 'rhythm' | 'heart_rate' | 'axis' | 'pr' | 'qrs' | 'st_
 export interface EcgCase {
   case_id: string;
   title: string;
-  difficulty: 'base' | 'intermedio' | 'avanzato';
+  /**
+   * Livello 1-6, sullo schema di ECG Made Simple: 1-3 basi (onde, intervalli,
+   * aritmie comuni), 4-5 ragionamento critico, 6 elettrofisiologia.
+   */
+  level: 1 | 2 | 3 | 4 | 5 | 6;
   category: string;
   /** Percorso del segnale relativo a `public/` (es. "signals/normal-001.json"). */
   signal_file: string;
@@ -79,7 +87,20 @@ export interface EcgCase {
     /** Dizionario codice SCP -> likelihood (0-100), come nella colonna `scp_codes`. */
     scp_codes: Record<string, number>;
     heart_axis: string | null;
+    infarction_stadium1?: string | null;
+    /** Referto originale del cardiologo in PTB-XL (spesso in tedesco). */
+    original_report?: string;
     sampling_rate: number;
+  };
+
+  /** Misure automatiche dell'algoritmo GE 12SL (PTB-XL+), in ms e gradi. */
+  measurements?: {
+    hr_bpm: number;
+    pr_ms: number | null;
+    qrs_ms: number;
+    qt_ms: number;
+    qtc_bazett_ms: number;
+    qrs_axis_deg: number;
   };
 
   /** Struttura richiesta dal prompt "cardiologo" usato dalla pipeline. */
@@ -87,6 +108,8 @@ export interface EcgCase {
     age: number;
     sex: 'M' | 'F';
     presentation: string;
+    /** true se la storia è inventata a scopo didattico (PTB-XL non ha dati clinici). */
+    reconstructed?: boolean;
   };
   ground_truth_report: {
     rhythm: string;
@@ -108,6 +131,10 @@ export interface EcgCase {
   answer_key: AnswerKey;
   /** Spiegazione mostrata accanto a ogni voce dopo la verifica. */
   field_feedback: Record<GradedField, string>;
+  /** Fonti (id di src/data/references.ts) a sostegno di ogni spiegazione. */
+  field_sources: Record<GradedField, string[]>;
+  /** Fonti generali del caso (dati, struttura didattica). */
+  sources: string[];
 
   /** Tracciabilità: nessun caso va venduto senza revisione di un cardiologo. */
   review: {

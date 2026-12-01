@@ -18,6 +18,8 @@ export interface FieldResult {
   userAnswer: string;
   expected: string;
   explanation: string;
+  /** Id delle fonti bibliografiche (src/data/references.ts). */
+  sources?: string[];
 }
 
 export interface GradeResult {
@@ -58,24 +60,25 @@ export function gradeReport(report: UserReport, ecgCase: EcgCase): GradeResult {
     user: string,
     expected: string,
     options: { value: string; label: string }[],
+    accepted: string[] = [],
   ): FieldResult => ({
     field,
     title: TITLES[field],
-    status: !user ? 'missing' : user === expected ? 'correct' : 'wrong',
+    status: !user ? 'missing' : user === expected || accepted.includes(user) ? 'correct' : 'wrong',
     userAnswer: user ? labelOf(options, user) : '—',
-    expected: labelOf(options, expected),
+    expected: [expected, ...accepted].map((v) => labelOf(options, v)).join(' oppure '),
     explanation: fb[field],
   });
 
   const fields: FieldResult[] = [
     single('rhythm', report.rhythm, key.rhythm, RHYTHM_OPTIONS),
     gradeHeartRate(report.heart_rate_bpm, key.heart_rate_bpm, key.heart_rate_tolerance_pct, fb.heart_rate),
-    single('axis', report.axis, key.axis, AXIS_OPTIONS),
+    single('axis', report.axis, key.axis, AXIS_OPTIONS, key.axis_accepted),
     single('pr', report.pr, key.pr, PR_OPTIONS),
     single('qrs', report.qrs, key.qrs, QRS_OPTIONS),
-    gradeStT(report.st_t, key.st_t, fb.st_t),
+    gradeStT(report.st_t, key.st_t, fb.st_t, key.st_t_accepted),
     gradeDiagnosis(report.diagnosis, key.diagnosis, key.diagnosis_accepted ?? [], fb.diagnosis),
-  ];
+  ].map((f) => ({ ...f, sources: ecgCase.field_sources?.[f.field] ?? [] }));
 
   const points = fields.reduce((acc, f) => acc + (f.status === 'correct' ? 1 : f.status === 'partial' ? 0.5 : 0), 0);
   return { fields, score: Math.round((points / fields.length) * 100) };
@@ -106,14 +109,15 @@ export function gradeHeartRate(
  * ST-T è una scelta multipla: tutte le alterazioni giuste = corretto,
  * almeno una giusta e nessuna inventata (o viceversa) = parziale.
  */
-export function gradeStT(user: string[], expected: string[], explanation = ''): FieldResult {
+export function gradeStT(user: string[], expected: string[], explanation = '', accepted: string[][] = []): FieldResult {
+  const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
   const u = new Set(user);
   const e = new Set(expected);
   const hits = [...u].filter((x) => e.has(x)).length;
   const extra = u.size - hits;
   let status: FieldStatus;
   if (u.size === 0) status = 'missing';
-  else if (hits === e.size && extra === 0) status = 'correct';
+  else if ((hits === e.size && extra === 0) || accepted.some((alt) => sameSet(user, alt))) status = 'correct';
   else if (hits > 0) status = 'partial';
   else status = 'wrong';
   const fmt = (arr: string[]) => (arr.length ? arr.map((v) => labelOf(ST_T_OPTIONS, v)).join(', ') : '—');

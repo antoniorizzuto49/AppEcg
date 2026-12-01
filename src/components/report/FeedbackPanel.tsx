@@ -1,5 +1,6 @@
 import type { FieldStatus, GradeResult } from '../../lib/grading';
 import type { EcgCase } from '../../types/ecgCase';
+import { REFERENCES } from '../../data/references';
 
 const BADGE: Record<FieldStatus, { text: string; cls: string }> = {
   correct: { text: 'Corretto', cls: 'bg-emerald-100 text-emerald-800' },
@@ -35,6 +36,7 @@ export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCas
               <dd className="font-medium text-slate-900">{f.expected}</dd>
             </dl>
             <p className="text-sm leading-relaxed text-slate-700">{f.explanation}</p>
+            <SourceLinks ids={f.sources ?? []} />
           </li>
         ))}
       </ol>
@@ -75,6 +77,8 @@ export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCas
         <h3 className="mb-1 font-semibold text-amber-900">Insidie ed errori tipici</h3>
         <p className="text-sm leading-relaxed text-amber-950">{ex.common_pitfalls}</p>
       </div>
+
+      <Bibliography ecgCase={ecgCase} />
     </section>
   );
 }
@@ -85,5 +89,51 @@ function Row({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
       <dt className="text-slate-500">{k}</dt>
       <dd className={strong ? 'font-semibold text-slate-900' : 'text-slate-800'}>{v}</dd>
     </>
+  );
+}
+
+/** Link brevi alle fonti di una singola spiegazione. */
+function SourceLinks({ ids }: { ids: string[] }) {
+  const refs = ids.map((id) => REFERENCES[id]).filter(Boolean);
+  if (!refs.length) return null;
+  return (
+    <p className="mt-2 text-xs text-slate-500">
+      Fonti:{' '}
+      {refs.map((r, i) => (
+        <span key={r.id}>
+          {i > 0 && ' · '}
+          <a href={r.url} target="_blank" rel="noreferrer" className="text-blue-700 underline decoration-blue-300 hover:decoration-blue-700">
+            {r.short}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** Bibliografia completa del caso: fonti delle spiegazioni più dati e struttura didattica. */
+function Bibliography({ ecgCase }: { ecgCase: EcgCase }) {
+  const ids = [...new Set([...Object.values(ecgCase.field_sources ?? {}).flat(), ...(ecgCase.sources ?? [])])];
+  const refs = ids.map((id) => REFERENCES[id]).filter(Boolean);
+  return (
+    <div className="rounded-xl border border-slate-200 p-4">
+      <h3 className="mb-2 font-semibold text-slate-900">Bibliografia</h3>
+      <ol className="list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-slate-600">
+        {refs.map((r) => (
+          <li key={r.id}>
+            {r.citation}{' '}
+            <a href={r.url} target="_blank" rel="noreferrer" className="break-all text-blue-700 underline">
+              {r.url.replace('https://', '')}
+            </a>
+            {r.pmid && <span> · PMID {r.pmid}</span>}
+          </li>
+        ))}
+      </ol>
+      {ecgCase.review.status !== 'revisionato' && (
+        <p className="mt-3 rounded-md bg-slate-50 px-2 py-1.5 text-xs text-slate-500">
+          Testi didattici in bozza, non ancora revisionati da un cardiologo.
+        </p>
+      )}
+    </div>
   );
 }

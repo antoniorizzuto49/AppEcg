@@ -53,9 +53,9 @@ export default function App() {
               onChange={(e) => setCaseId(e.target.value)}
               className="h-9 max-w-[60vw] rounded-lg border-0 bg-white px-2 text-slate-900"
             >
-              {CASES.map((c, i) => (
+              {CASES.map((c) => (
                 <option key={c.case_id} value={c.case_id}>
-                  {i + 1}. {c.title} ({c.difficulty})
+                  Livello {c.level} · {c.title}
                 </option>
               ))}
             </select>

@@ -28,14 +28,35 @@ npm run build      # build di produzione in dist/
 - **Casi** (`src/data/cases/*.json`, schema in `src/types/ecgCase.ts`): metadati didattici;
   il segnale sta in `public/signals/` e viene caricato su richiesta.
 
-## Dati
+## Dati e fonti
 
-I tre casi inclusi usano tracciati **sintetici** generati da `pipeline/synth/generate_signals.mjs`
-(`npm run gen:signals`), nello stesso formato che produrrà la pipeline PTB-XL:
-500 Hz, 10 s, 12 derivazioni nell'ordine PTB-XL, campioni interi in µV.
+I casi usano **tracciati reali** del dataset pubblico PTB-XL (500 Hz, 10 s, 12 derivazioni),
+con le misure automatiche di PTB-XL+ (algoritmo GE 12SL). Entrambi sono su PhysioNet con
+licenza CC BY 4.0 e vanno citati:
 
-Ogni caso ha un blocco `review`: prima di qualsiasi distribuzione i contenuti vanno
-revisionati da un cardiologo.
+- Wagner P, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154. doi:10.1038/s41597-020-0495-6
+- Strodthoff N, et al. PTB-XL+, a comprehensive electrocardiographic feature dataset. Sci Data. 2023;10:279. doi:10.1038/s41597-023-02153-8
 
-Fonte dei dati reali (prossimo passo): Wagner P. et al., *PTB-XL, a large publicly available
-electrocardiography dataset*, PhysioNet, licenza CC BY 4.0.
+Per esportare nuovi record:
+
+```bash
+pip install wfdb pandas
+python3 pipeline/ptbxl/export_cases.py 178 12632 19067
+```
+
+Lo script scarica i file dal sito PhysioNet o dal suo mirror ufficiale AWS
+(`--mirror physionet|s3`), salva il segnale in `public/signals/` e una bozza del caso con
+metadati e misure in `pipeline/ptbxl/out/`. Vignetta, spiegazioni e chiave di correzione
+si scrivono a mano partendo dalla bozza.
+
+Ogni spiegazione cita le sue fonti (`field_sources`, elenco in `src/data/references.ts`):
+raccomandazioni AHA/ACCF/HRS per la standardizzazione e l'interpretazione dell'ECG,
+linee guida ESC 2023 sulle sindromi coronariche acute, ESC 2024 sulla fibrillazione atriale,
+quarta definizione universale di infarto. PMID e DOI sono verificati su PubMed.
+
+L'organizzazione a livelli (1-6) e il formato "storia clinica, poi interpretazione" sono
+ispirati a [ECG Made Simple](https://ecgmadesimple.ca/practice-ecg-cases/); nessun testo,
+immagine o caso è stato copiato.
+
+Le storie cliniche sono ricostruite (PTB-XL non contiene dati clinici) e tutti i testi sono
+in stato `bozza`: prima di qualsiasi distribuzione vanno revisionati da un cardiologo.

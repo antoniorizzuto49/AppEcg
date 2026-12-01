@@ -6,8 +6,7 @@ export function Footer() {
           Strumento esclusivamente didattico per esercitazione. Non destinato all'uso clinico o diagnostico.
         </p>
         <p className="mt-1">
-          I tracciati dimostrativi sono sintetici. I casi derivati da PTB-XL citeranno la fonte: Wagner P. et al., PTB-XL, a large publicly
-          available electrocardiography dataset, PhysioNet (CC BY 4.0).
+          Tracciati: PTB-XL (Wagner P. et al., Sci Data 2020) e misure PTB-XL+ (Strodthoff N. et al., Sci Data 2023), PhysioNet, licenza CC BY 4.0.
         </p>
       </div>
     </footer>
