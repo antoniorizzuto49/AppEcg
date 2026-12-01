@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CASES } from '../data/cases';
-import { REFERENCES } from '../data/references';
+import { REFERENCES, caseLicenseSummary } from '../data/references';
 import { EMPTY_REPORT, gradeHeartRate, gradeReport, gradeStT } from './grading';
 
 describe('gradeHeartRate', () => {
@@ -68,6 +68,22 @@ describe('gradeReport sui casi inclusi', () => {
         for (const id of f.sources!) expect(REFERENCES[id], `${c.case_id}: fonte ${id}`).toBeDefined();
       }
       for (const id of c.sources) expect(REFERENCES[id]).toBeDefined();
+    }
+  });
+});
+
+describe('licenze delle fonti', () => {
+  it('ogni fonte dichiara licenza, uso e compatibilità commerciale', () => {
+    for (const r of Object.values(REFERENCES)) {
+      expect(r.license, r.id).toBeTruthy();
+      expect(['ok', 'no'], r.id).toContain(r.commercial_use);
+    }
+  });
+  it('LITFL è marcato come non commerciale e i casi che lo citano lo segnalano', () => {
+    expect(REFERENCES['litfl-af'].commercial_use).toBe('no');
+    for (const c of CASES) {
+      const usesLitfl = JSON.stringify(c.field_sources).includes('litfl') || c.sources.some((s) => s.startsWith('litfl'));
+      expect(caseLicenseSummary(c).commercialReady).toBe(!usesLitfl);
     }
   });
 });

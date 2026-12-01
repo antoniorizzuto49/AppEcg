@@ -1,6 +1,6 @@
 import type { FieldStatus, GradeResult } from '../../lib/grading';
 import type { EcgCase } from '../../types/ecgCase';
-import { REFERENCES } from '../../data/references';
+import { REFERENCES, caseLicenseSummary, caseSourceIds } from '../../data/references';
 
 const BADGE: Record<FieldStatus, { text: string; cls: string }> = {
   correct: { text: 'Corretto', cls: 'bg-emerald-100 text-emerald-800' },
@@ -113,8 +113,8 @@ function SourceLinks({ ids }: { ids: string[] }) {
 
 /** Bibliografia completa del caso: fonti delle spiegazioni più dati e struttura didattica. */
 function Bibliography({ ecgCase }: { ecgCase: EcgCase }) {
-  const ids = [...new Set([...Object.values(ecgCase.field_sources ?? {}).flat(), ...(ecgCase.sources ?? [])])];
-  const refs = ids.map((id) => REFERENCES[id]).filter(Boolean);
+  const refs = caseSourceIds(ecgCase).map((id) => REFERENCES[id]).filter(Boolean);
+  const lic = caseLicenseSummary(ecgCase);
   return (
     <div className="rounded-xl border border-slate-200 p-4">
       <h3 className="mb-2 font-semibold text-slate-900">Bibliografia</h3>
@@ -126,9 +126,19 @@ function Bibliography({ ecgCase }: { ecgCase: EcgCase }) {
               {r.url.replace('https://', '')}
             </a>
             {r.pmid && <span> · PMID {r.pmid}</span>}
+            <span className="ml-1 whitespace-nowrap text-slate-500">· {r.license}</span>
+            {r.commercial_use === 'no' && (
+              <span className="ml-1 rounded bg-amber-100 px-1 py-px text-[10px] font-semibold text-amber-800">non commerciale</span>
+            )}
           </li>
         ))}
       </ol>
+      {ecgCase.content_license && (
+        <p className="mt-3 text-xs text-slate-500">
+          Tracciato: {ecgCase.content_license.tracciato}. Testi: {ecgCase.content_license.testi}.
+          {!lic.commercialReady && ' Alcune letture consigliate hanno licenza non commerciale.'}
+        </p>
+      )}
       {ecgCase.review.status !== 'revisionato' && (
         <p className="mt-3 rounded-md bg-slate-50 px-2 py-1.5 text-xs text-slate-500">
           Testi didattici in bozza, non ancora revisionati da un cardiologo.

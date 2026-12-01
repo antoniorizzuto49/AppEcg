@@ -60,3 +60,19 @@ immagine o caso è stato copiato.
 
 Le storie cliniche sono ricostruite (PTB-XL non contiene dati clinici) e tutti i testi sono
 in stato `bozza`: prima di qualsiasi distribuzione vanno revisionati da un cardiologo.
+
+## Licenze delle fonti
+
+Ogni fonte in `src/data/references.ts` dichiara `license`, `usage` e `commercial_use`.
+Oggi l'app è per uso personale e didattico, non commerciale.
+
+| Fonte | Licenza | Uso nell'app | Uso commerciale |
+|---|---|---|---|
+| PTB-XL, PTB-XL+ | CC BY 4.0 | dati (tracciati, misure) | sì, con attribuzione |
+| Linee guida e raccomandazioni AHA/ACCF/HRS, ESC, UDMI | copyright dell'editore | solo citazione | sì (citare è lecito) |
+| ECG Made Simple | nessuna licenza dichiarata | solo modello di struttura, nessun contenuto | sì, senza copiare |
+| LITFL (ECG Library, Top 150 ECG) | CC BY-NC-SA 4.0 | lettura consigliata, nessun testo copiato | **no** |
+
+Un'app gratuita con pubblicità conta come uso commerciale per le licenze NC.
+`caseLicenseSummary(caso)` elenca le fonti non commerciali di un caso: prima di una
+pubblicazione commerciale vanno rimosse o sostituite con fonti compatibili.

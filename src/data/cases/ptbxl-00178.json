@@ -9,13 +9,23 @@
     "source": "ptb-xl",
     "age": 26,
     "sex": 1,
-    "scp_codes": { "NORM": 100, "SR": 0 },
+    "scp_codes": {
+      "NORM": 100,
+      "SR": 0
+    },
     "heart_axis": null,
     "infarction_stadium1": null,
     "original_report": "sinusrhythmus normales ekg",
     "sampling_rate": 500
   },
-  "measurements": { "hr_bpm": 73, "pr_ms": 150, "qrs_ms": 82, "qt_ms": 372, "qtc_bazett_ms": 409, "qrs_axis_deg": 81 },
+  "measurements": {
+    "hr_bpm": 73,
+    "pr_ms": 150,
+    "qrs_ms": 82,
+    "qt_ms": 372,
+    "qtc_bazett_ms": 409,
+    "qrs_axis_deg": 81
+  },
   "clinical_vignette": {
     "age": 26,
     "sex": "F",
@@ -41,7 +51,14 @@
       "PR di 150 ms e QRS di 82 ms: conduzione atrioventricolare e intraventricolare nella norma.",
       "Onda T negativa solo in V1: è una variante normale e non va segnalata come alterazione."
     ],
-    "leads_to_inspect": ["II (striscia del ritmo)", "aVR", "I", "aVF", "V1", "V4-V6"],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "aVR",
+      "I",
+      "aVF",
+      "V1",
+      "V4-V6"
+    ],
     "common_pitfalls": "Anche un ECG normale va letto con lo stesso schema completo: chi si ferma alla prima impressione tende a non misurare PR e QT. Un asse vicino a +90° resta normale: non confonderlo con una deviazione destra, che inizia oltre +90°. La T negativa isolata in V1 è fisiologica nell'adulto e non indica ischemia. Le piccole irregolarità della linea di base in I e aVL sono artefatti da tremore muscolare, non onde patologiche."
   },
   "answer_key": {
@@ -51,7 +68,9 @@
     "axis": "normale",
     "pr": "normale",
     "qrs": "stretto",
-    "st_t": ["normale"],
+    "st_t": [
+      "normale"
+    ],
     "diagnosis": "NORM",
     "diagnosis_accepted": []
   },
@@ -65,18 +84,47 @@
     "diagnosis": "Tutti i parametri sono normali: ECG nella norma. Nel referto: ritmo sinusale a 73 bpm, asse normale, PR, QRS e QTc nella norma, ripolarizzazione regolare."
   },
   "field_sources": {
-    "rhythm": ["aha-ecg-2"],
-    "heart_rate": ["aha-ecg-1"],
-    "axis": ["aha-ecg-2"],
-    "pr": ["aha-ecg-2"],
-    "qrs": ["aha-ecg-3"],
-    "st_t": ["aha-ecg-4"],
-    "diagnosis": ["aha-ecg-2"]
+    "rhythm": [
+      "aha-ecg-2",
+      "litfl-nsr"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st",
+      "litfl-qt"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-nsr"
+    ]
   },
-  "sources": ["ptbxl", "ptbxl-plus", "ecgmadesimple"],
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
   "review": {
     "status": "bozza",
     "reviewed_by": null,
     "notes": "Record PTB-XL validato da cardiologo (NORM). Misure da PTB-XL+ (GE 12SL). Storia clinica ricostruita. Testi da revisionare."
+  },
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia)",
+    "tracciato": "PTB-XL, CC BY 4.0"
   }
 }

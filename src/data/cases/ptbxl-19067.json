@@ -9,13 +9,25 @@
     "source": "ptb-xl",
     "age": 59,
     "sex": 0,
-    "scp_codes": { "ASMI": 100, "ALMI": 100, "ABQRS": 0, "SR": 0 },
+    "scp_codes": {
+      "ASMI": 100,
+      "ALMI": 100,
+      "ABQRS": 0,
+      "SR": 0
+    },
     "heart_axis": null,
     "infarction_stadium1": "Stadium I",
     "original_report": "sinusrhythmus schwierig bestimmbare qrs-achse periphere niederspannung qrs(t) abnorm anteriorer infarkt mögl. akut t abnorm in lateralen ableitungen",
     "sampling_rate": 500
   },
-  "measurements": { "hr_bpm": 65, "pr_ms": 160, "qrs_ms": 102, "qt_ms": 416, "qtc_bazett_ms": 432, "qrs_axis_deg": -40 },
+  "measurements": {
+    "hr_bpm": 65,
+    "pr_ms": 160,
+    "qrs_ms": 102,
+    "qt_ms": 416,
+    "qtc_bazett_ms": 432,
+    "qrs_axis_deg": -40
+  },
   "clinical_vignette": {
     "age": 59,
     "sex": "M",
@@ -41,7 +53,15 @@
       "Onde T con parte terminale negativa in V2-V5: l'infarto è probabilmente già in corso da alcune ore.",
       "Bassi voltaggi nelle derivazioni periferiche: rendono difficile stimare l'asse e non vanno confusi con un tracciato normale in quelle derivazioni."
     ],
-    "leads_to_inspect": ["V1", "V2", "V3", "V4", "V5", "I", "aVL"],
+    "leads_to_inspect": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "I",
+      "aVL"
+    ],
     "common_pitfalls": "Lo sguardo va subito alle precordiali, perché le periferiche quasi piatte possono far sembrare il tracciato poco significativo. Il sopraslivellamento si misura al punto J rispetto alla linea di base (tratto PR), non alla punta dell'onda T. La ripolarizzazione precoce dà un sopraslivellamento concavo, senza QS e senza T negative. Blocco di branca sinistra e ipertrofia ventricolare sinistra possono dare sopraslivellamento in V1-V3, ma con QRS largo o voltaggi molto aumentati, cosa che qui non c'è. Un aneurisma ventricolare dopo un vecchio infarto può dare QS con ST sopraslivellato persistente: la clinica e il confronto con ECG precedenti aiutano. Non aspettare la troponina: un quadro come questo richiede la riperfusione immediata."
   },
   "answer_key": {
@@ -49,11 +69,20 @@
     "heart_rate_bpm": 65,
     "heart_rate_tolerance_pct": 10,
     "axis": "indeterminato",
-    "axis_accepted": ["sinistra"],
+    "axis_accepted": [
+      "sinistra"
+    ],
     "pr": "normale",
     "qrs": "stretto",
-    "st_t": ["sopra_st", "inversione_t"],
-    "st_t_accepted": [["sopra_st"]],
+    "st_t": [
+      "sopra_st",
+      "inversione_t"
+    ],
+    "st_t_accepted": [
+      [
+        "sopra_st"
+      ]
+    ],
     "diagnosis": "AMI",
     "diagnosis_accepted": []
   },
@@ -67,18 +96,51 @@
     "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore): sopraslivellamento in derivazioni contigue sopra le soglie, con QS in V1-V3, in un paziente con dolore toracico. Secondo le linee guida ESC 2023 richiede la riperfusione immediata."
   },
   "field_sources": {
-    "rhythm": ["aha-ecg-2"],
-    "heart_rate": ["aha-ecg-1"],
-    "axis": ["aha-ecg-2", "aha-ecg-3"],
-    "pr": ["aha-ecg-2"],
-    "qrs": ["aha-ecg-3", "esc-acs-2023"],
-    "st_t": ["aha-ecg-6", "udmi-4"],
-    "diagnosis": ["esc-acs-2023", "udmi-4", "aha-ecg-6"]
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "aha-ecg-3",
+      "litfl-axis",
+      "litfl-lowv"
+    ],
+    "pr": [
+      "aha-ecg-2"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "esc-acs-2023"
+    ],
+    "st_t": [
+      "aha-ecg-6",
+      "udmi-4",
+      "litfl-st",
+      "litfl-ant-mi"
+    ],
+    "diagnosis": [
+      "esc-acs-2023",
+      "udmi-4",
+      "aha-ecg-6",
+      "litfl-ant-mi"
+    ]
   },
-  "sources": ["ptbxl", "ptbxl-plus", "ecgmadesimple"],
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
   "review": {
     "status": "bozza",
     "reviewed_by": null,
     "notes": "Record PTB-XL validato (ASMI/ALMI, infarction_stadium1 = Stadium I). Misure da PTB-XL+ (GE 12SL). Storia clinica ricostruita. Testi da revisionare."
+  },
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia)",
+    "tracciato": "PTB-XL, CC BY 4.0"
   }
 }

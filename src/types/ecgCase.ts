@@ -135,6 +135,11 @@ export interface EcgCase {
   field_sources: Record<GradedField, string[]>;
   /** Fonti generali del caso (dati, struttura didattica). */
   sources: string[];
+  /**
+   * Provenienza e licenza dei contenuti del caso stesso. Le licenze delle fonti
+   * citate sono in src/data/references.ts (vedi caseLicenseSummary).
+   */
+  content_license?: { testi: string; tracciato: string };
 
   /** Tracciabilità: nessun caso va venduto senza revisione di un cardiologo. */
   review: {
