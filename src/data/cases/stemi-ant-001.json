@@ -1,0 +1,68 @@
+{
+  "case_id": "stemi-ant-001",
+  "title": "Dolore toracico da un'ora",
+  "difficulty": "intermedio",
+  "category": "Sindromi coronariche acute",
+  "signal_file": "signals/stemi-ant-001.json",
+  "ptbxl": {
+    "ecg_id": null,
+    "source": "synthetic",
+    "age": 58,
+    "sex": 0,
+    "scp_codes": { "AMI": 100, "SR": 0 },
+    "heart_axis": "MID",
+    "sampling_rate": 500
+  },
+  "clinical_vignette": {
+    "age": 58,
+    "sex": "M",
+    "presentation": "Arriva in Pronto Soccorso per dolore retrosternale oppressivo iniziato un'ora fa a riposo, irradiato al braccio sinistro, con sudorazione algida e nausea. Fumatore (30 pacchetti/anno), iperteso in terapia con ramipril, dislipidemico non trattato. PA 150/90 mmHg, SpO2 96%."
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 96,
+    "axis": "Normale",
+    "p_wave": "Normale, positiva in II",
+    "pr_interval_ms": "150 ms",
+    "qrs_complex": "Stretto (circa 90 ms), scarsa progressione dell'onda R in V1-V3",
+    "st_t_changes": "Sopraslivellamento ST in V1-V4 (massimo 3-4 mm in V2-V3) con onde T iperacute, lieve sopraslivellamento in I e aVL; sottoslivellamento speculare in II, III e aVF",
+    "qtc_ms": "Circa 430 ms (Bazett)",
+    "primary_diagnosis": "STEMI anteriore (antero-settale) in fase acuta"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Sopraslivellamento del tratto ST in almeno due derivazioni contigue (V1-V4), con valori ben sopra le soglie (≥2 mm in V2-V3 nell'uomo sopra i 40 anni).",
+      "Onde T alte e larghe (iperacute) in V2-V4: segno precoce di occlusione coronarica.",
+      "Sottoslivellamento speculare in II, III e aVF: il reciproco rende molto più probabile una causa ischemica.",
+      "Onda R ridotta in V1-V3: iniziale perdita di forze elettriche anteriori.",
+      "Il territorio (V1-V4 più I e aVL) suggerisce un'occlusione dell'arteria discendente anteriore prossimale."
+    ],
+    "leads_to_inspect": ["V1", "V2", "V3", "V4", "I", "aVL", "II", "III", "aVF"],
+    "common_pitfalls": "Non scambiarlo per ripolarizzazione precoce: lì il sopraslivellamento è concavo, con J 'a uncino' e senza reciproco. Il blocco di branca sinistra e l'ipertrofia ventricolare sinistra possono dare sopraslivellamento in V1-V3 ma con QRS largo o voltaggi molto aumentati. Il sopraslivellamento si misura al punto J rispetto al tratto PR, non rispetto al tratto TP. Non attendere la troponina: lo STEMI è una diagnosi ECG più clinica e richiede l'attivazione immediata della rete per la coronarografia."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 96,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": ["sopra_st", "sotto_st"],
+    "diagnosis": "AMI",
+    "diagnosis_accepted": []
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: onde P regolari davanti a ogni QRS, positive in II. Nella sindrome coronarica acuta controlla sempre il ritmo, perché bradiaritmie e aritmie ventricolari sono frequenti.",
+    "heart_rate": "R-R di circa 625 ms (poco più di 3 quadrati grandi): 60000 / 625 ≈ 96 bpm. Una lieve tachicardia è comune per dolore e attivazione adrenergica.",
+    "axis": "QRS positivo in I e in aVF: asse normale. L'infarto anteriore di solito non sposta l'asse; un emiblocco anteriore sinistro associato lo sposterebbe a sinistra.",
+    "pr": "PR di circa 150 ms: normale. Un PR normale esclude un BAV di I grado associato.",
+    "qrs": "QRS stretto (circa 90 ms). Questo è importante: con un QRS largo da blocco di branca sinistra i criteri di STEMI cambiano (criteri di Sgarbossa).",
+    "st_t": "Ci sono due alterazioni da segnalare: il sopraslivellamento ST in V1-V4 (e lieve in I e aVL) e il sottoslivellamento speculare in II, III, aVF. Riconoscere il reciproco è un punto chiave: rafforza la diagnosi di STEMI rispetto alle cause non ischemiche.",
+    "diagnosis": "STEMI anteriore: sopraslivellamento ST in derivazioni contigue (V1-V4) sopra le soglie, con reciproco inferiore, in un paziente con dolore toracico tipico. Richiede la riperfusione immediata."
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Tracciato sintetico generato da pipeline/synth. Da sostituire con un record PTB-XL con AMI in fase acuta."
+  }
+}

@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { CASES } from '../data/cases';
+import { EMPTY_REPORT, gradeHeartRate, gradeReport, gradeStT } from './grading';
+
+describe('gradeHeartRate', () => {
+  it('accetta valori entro ±10%', () => {
+    expect(gradeHeartRate('75', 72).status).toBe('correct');
+    expect(gradeHeartRate('65', 72).status).toBe('correct');
+  });
+  it('dà parziale tra 10% e 20%', () => {
+    expect(gradeHeartRate('84', 72).status).toBe('partial');
+  });
+  it('dà errato oltre il 20%', () => {
+    expect(gradeHeartRate('120', 72).status).toBe('wrong');
+  });
+  it('segnala campo vuoto o non valido', () => {
+    expect(gradeHeartRate('', 72).status).toBe('missing');
+    expect(gradeHeartRate('abc', 72).status).toBe('missing');
+  });
+});
+
+describe('gradeStT', () => {
+  it('corretto solo con tutte e sole le alterazioni attese', () => {
+    expect(gradeStT(['sopra_st', 'sotto_st'], ['sopra_st', 'sotto_st']).status).toBe('correct');
+  });
+  it('parziale se manca il quadro speculare', () => {
+    expect(gradeStT(['sopra_st'], ['sopra_st', 'sotto_st']).status).toBe('partial');
+  });
+  it('errato se nessuna voce coincide', () => {
+    expect(gradeStT(['normale'], ['sopra_st']).status).toBe('wrong');
+  });
+});
+
+describe('gradeReport sui casi inclusi', () => {
+  it.each(CASES.map((c) => [c.case_id, c] as const))('%s: la chiave stessa prende 100', (_id, c) => {
+    const k = c.answer_key;
+    const perfect = {
+      rhythm: k.rhythm,
+      heart_rate_bpm: String(k.heart_rate_bpm),
+      axis: k.axis,
+      pr: k.pr,
+      qrs: k.qrs,
+      st_t: k.st_t,
+      diagnosis: k.diagnosis,
+    };
+    expect(gradeReport(perfect, c).score).toBe(100);
+  });
+  it('un referto vuoto prende 0', () => {
+    expect(gradeReport(EMPTY_REPORT, CASES[0]).score).toBe(0);
+  });
+  it('ogni caso ha una spiegazione per ogni voce', () => {
+    for (const c of CASES) {
+      for (const f of gradeReport(EMPTY_REPORT, c).fields) expect(f.explanation.length).toBeGreaterThan(20);
+    }
+  });
+});
