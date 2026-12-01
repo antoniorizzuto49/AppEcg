@@ -25,7 +25,8 @@ npm run build      # build di produzione in dist/
   QRS, ST-T (scelta multipla), diagnosi principale (codici SCP-ECG di PTB-XL).
 - **Correzione** (`src/lib/grading.ts`): esito per voce (corretto, parziale, errato), punteggio,
   referto modello, reperti chiave, derivazioni da guardare, insidie.
-- **Casi** (`src/data/cases/*.json`, schema in `src/types/ecgCase.ts`): metadati didattici;
+- **Casi** (`src/data/cases/*.json` scritti a mano, `src/data/cases/generated/` dai modelli
+  per diagnosi; schema in `src/types/ecgCase.ts`): metadati didattici;
   il segnale sta in `public/signals/` e viene caricato su richiesta.
 
 ## Dati e fonti
@@ -48,6 +49,29 @@ Lo script scarica i file dal sito PhysioNet o dal suo mirror ufficiale AWS
 (`--mirror physionet|s3`), salva il segnale in `public/signals/` e una bozza del caso con
 metadati e misure in `pipeline/ptbxl/out/`. Vignetta, spiegazioni e chiave di correzione
 si scrivono a mano partendo dalla bozza.
+
+### Casi generati dai modelli per diagnosi
+
+```bash
+python3 pipeline/ptbxl/generate_cases.py            # 4 casi per diagnosi
+python3 pipeline/ptbxl/generate_cases.py --dry-run  # mostra solo i record scelti
+```
+
+`pipeline/ptbxl/templates.py` contiene un modello didattico per ogni diagnosi (ECG normale,
+tachicardia e bradicardia sinusale, fibrillazione e flutter atriale, BAV I grado, blocchi di
+branca destra e sinistra, emiblocco anteriore sinistro, ipertrofia ventricolare sinistra,
+STEMI anteriore e inferiore), con testi originali e fonti. Lo script:
+
+1. seleziona i record con diagnosi validata da un cardiologo in PTB-XL, senza rumore o
+   artefatti segnalati, e con misure 12SL coerenti con la diagnosi (per esempio QRS ≥ 120 ms
+   nei blocchi di branca, Sokolow-Lyon ≥ 35 mm nell'ipertrofia, ST sopraslivellato nelle
+   derivazioni giuste negli STEMI);
+2. tra i candidati tiene i tracciati meno disturbati (stima automatica del rumore);
+3. scrive i casi in `src/data/cases/generated/`, con frequenza, PR, QRS, QTc e asse reali.
+   Vicino ai limiti di una categoria (asse ±10°, PR ±10 ms) accetta anche quella adiacente.
+
+I file in `generated/` non vanno modificati a mano: si rigenerano. I casi scritti a mano
+restano in `src/data/cases/`.
 
 Ogni spiegazione cita le sue fonti (`field_sources`, elenco in `src/data/references.ts`):
 raccomandazioni AHA/ACCF/HRS per la standardizzazione e l'interpretazione dell'ECG,

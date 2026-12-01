@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CASES } from '../data/cases';
+import { DIAGNOSIS_OPTIONS } from '../data/options';
 import { REFERENCES, caseLicenseSummary } from '../data/references';
 import { EMPTY_REPORT, gradeHeartRate, gradeReport, gradeStT } from './grading';
 
@@ -36,6 +37,12 @@ describe('risposte alternative accettate', () => {
   it('ST-T: una combinazione alternativa vale come corretta', () => {
     expect(gradeStT(['sopra_st'], ['sopra_st', 'inversione_t'], '', [['sopra_st']]).status).toBe('correct');
   });
+  it('PR: accetta la categoria adiacente quando la misura è vicina al limite', () => {
+    const c = CASES.find((x) => x.answer_key.pr_accepted?.length);
+    if (!c) return;
+    const r = gradeReport({ ...EMPTY_REPORT, pr: c.answer_key.pr_accepted![0] }, c);
+    expect(r.fields.find((f) => f.field === 'pr')!.status).toBe('correct');
+  });
   it('asse: accetta le alternative previste dal caso', () => {
     const c = CASES.find((x) => x.answer_key.axis_accepted?.length)!;
     const r = gradeReport({ ...EMPTY_REPORT, axis: c.answer_key.axis_accepted![0] }, c);
@@ -56,6 +63,14 @@ describe('gradeReport sui casi inclusi', () => {
       diagnosis: k.diagnosis,
     };
     expect(gradeReport(perfect, c).score).toBe(100);
+  });
+  it('ogni diagnosi attesa è tra le opzioni della checklist', () => {
+    const codes = DIAGNOSIS_OPTIONS.map((o) => o.value);
+    for (const c of CASES) expect(codes, c.case_id).toContain(c.answer_key.diagnosis);
+  });
+  it('id dei casi unici e segnale dichiarato', () => {
+    expect(new Set(CASES.map((c) => c.case_id)).size).toBe(CASES.length);
+    for (const c of CASES) expect(c.signal_file).toBe(`signals/${c.case_id}.json`);
   });
   it('un referto vuoto prende 0', () => {
     expect(gradeReport(EMPTY_REPORT, CASES[0]).score).toBe(0);

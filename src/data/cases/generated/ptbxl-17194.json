@@ -1,0 +1,127 @@
+{
+  "case_id": "ptbxl-17194",
+  "title": "Uomo di 69 anni, controllo di routine",
+  "level": 1,
+  "category": "ECG normale",
+  "signal_file": "signals/ptbxl-17194.json",
+  "ptbxl": {
+    "ecg_id": 17194,
+    "source": "ptb-xl",
+    "age": 69,
+    "sex": 0,
+    "scp_codes": {
+      "NORM": 100.0,
+      "SR": 0.0
+    },
+    "heart_axis": "MID",
+    "infarction_stadium1": null,
+    "original_report": "sinusrhythmus lagetyp normal normales ekg",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 71,
+    "pr_ms": 180,
+    "qrs_ms": 92,
+    "qt_ms": 352,
+    "qtc_bazett_ms": 382,
+    "qrs_axis_deg": 10
+  },
+  "clinical_vignette": {
+    "age": 69,
+    "sex": "M",
+    "presentation": "ECG di controllo prima di un intervento chirurgico programmato. Nessun sintomo cardiologico.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 71,
+    "axis": "Normale (circa 10°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "180 ms",
+    "qrs_complex": "Stretto (92 ms)",
+    "st_t_changes": "ST isoelettrico, onde T concordanti",
+    "qtc_ms": "Circa 382 ms (Bazett)",
+    "primary_diagnosis": "ECG nei limiti della norma"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Ritmo sinusale regolare a circa 71 bpm.",
+      "PR 180 ms, QRS 92 ms, QTc circa 382 ms: tutti nella norma.",
+      "Asse QRS di circa 10°.",
+      "Ripolarizzazione senza alterazioni."
+    ],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "aVR",
+      "I",
+      "aVF",
+      "V1-V6"
+    ],
+    "common_pitfalls": "Leggere anche un ECG normale con lo schema completo: è lì che si impara a misurare PR, QRS e QT. Piccole variazioni dell'R-R con il respiro (aritmia sinusale) sono fisiologiche. Una T negativa isolata in V1 o in III non è patologica."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 71,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "NORM"
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: ogni QRS è preceduto da un'onda P con la stessa morfologia, positiva in II e negativa in aVR.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 12) e moltiplica per 6, oppure misura un R-R con il calibro (circa 845 ms). L'algoritmo automatico misura 71 bpm.",
+    "axis": "L'asse QRS stimato è di circa 10°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 180 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "qrs": "QRS di circa 92 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Il tratto ST è sulla linea isoelettrica e le onde T sono concordanti con il QRS. Una T negativa isolata in V1 o in III è una variante normale.",
+    "diagnosis": "Tutti i parametri rientrano nella norma: ECG normale. Nel referto: ritmo sinusale a 71 bpm, asse normale, conduzione e ripolarizzazione regolari."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2",
+      "litfl-nsr"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-nsr"
+    ]
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

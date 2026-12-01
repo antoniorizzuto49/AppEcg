@@ -53,6 +53,8 @@ export interface AnswerKey {
   /** Altre risposte accettate (es. asse difficile da stabilire per bassi voltaggi). */
   axis_accepted?: Axis[];
   pr: PrInterval;
+  /** Altre categorie accettate (PR misurato vicino a un limite). */
+  pr_accepted?: PrInterval[];
   qrs: QrsComplex;
   st_t: StT[];
   /** Combinazioni alternative considerate comunque corrette. */

@@ -78,6 +78,15 @@ export const REFERENCES: Record<string, Reference> = {
     url: 'https://doi.org/10.1016/j.jacc.2008.12.014',
     pmid: '19281931',
   },
+  'aha-ecg-5': {
+    id: 'aha-ecg-5',
+    ...ARTICLE,
+    short: 'AHA/ACCF/HRS 2009, parte V',
+    citation:
+      'Hancock EW, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part V: electrocardiogram changes associated with cardiac chamber hypertrophy. J Am Coll Cardiol. 2009;53(11):992-1002.',
+    url: 'https://doi.org/10.1016/j.jacc.2008.12.015',
+    pmid: '19281932',
+  },
   'aha-ecg-6': {
     id: 'aha-ecg-6',
     ...ARTICLE,
@@ -159,6 +168,16 @@ export const REFERENCES: Record<string, Reference> = {
   'litfl-qt': litfl('litfl-qt', 'QT Interval', 'qt-interval-ecg-library'),
   'litfl-st': litfl('litfl-st', 'The ST Segment', 'st-segment-ecg-library'),
   'litfl-lowv': litfl('litfl-lowv', 'Low QRS Voltage', 'low-qrs-voltage-ecg-library'),
+  'litfl-rbbb': litfl('litfl-rbbb', 'Right Bundle Branch Block (RBBB)', 'right-bundle-branch-block-rbbb-ecg-library'),
+  'litfl-lbbb': litfl('litfl-lbbb', 'Left Bundle Branch Block (LBBB)', 'left-bundle-branch-block-lbbb-ecg-library'),
+  'litfl-lafb': litfl('litfl-lafb', 'Left Anterior Fascicular Block (LAFB)', 'left-anterior-fascicular-block-lafb-ecg-library'),
+  'litfl-lvh': litfl('litfl-lvh', 'Left Ventricular Hypertrophy (LVH)', 'left-ventricular-hypertrophy-lvh-ecg-library'),
+  'litfl-1avb': litfl('litfl-1avb', 'First Degree Heart Block', 'first-degree-heart-block-ecg-library'),
+  'litfl-flutter': litfl('litfl-flutter', 'Atrial Flutter', 'atrial-flutter-ecg-library'),
+  'litfl-stach': litfl('litfl-stach', 'Sinus Tachycardia', 'sinus-tachycardia-ecg-library'),
+  'litfl-sbrad': litfl('litfl-sbrad', 'Sinus Bradycardia', 'sinus-bradycardia-ecg-library'),
+  'litfl-inf-stemi': litfl('litfl-inf-stemi', 'Inferior STEMI', 'inferior-stemi-ecg-library'),
+  'litfl-qrs': litfl('litfl-qrs', 'QRS Interval', 'qrs-interval-ecg-library'),
   'litfl-top150': {
     id: 'litfl-top150',
     short: 'LITFL: Top 150 ECG',

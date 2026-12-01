@@ -1,0 +1,156 @@
+{
+  "case_id": "ptbxl-11174",
+  "title": "Uomo di 69 anni, ECG di controllo",
+  "level": 3,
+  "category": "Disturbi della conduzione",
+  "signal_file": "signals/ptbxl-11174.json",
+  "ptbxl": {
+    "ecg_id": 11174,
+    "source": "ptb-xl",
+    "age": 69,
+    "sex": 0,
+    "scp_codes": {
+      "CLBBB": 100.0,
+      "SR": 0.0
+    },
+    "heart_axis": "LAD",
+    "infarction_stadium1": null,
+    "original_report": "sinusrhythmus linkstyp linksschenkelblock",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 82,
+    "pr_ms": 162,
+    "qrs_ms": 142,
+    "qt_ms": 430,
+    "qtc_bazett_ms": 502,
+    "qrs_axis_deg": -34
+  },
+  "clinical_vignette": {
+    "age": 69,
+    "sex": "M",
+    "presentation": "ECG eseguito per affanno da sforzo da alcuni mesi.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 82,
+    "axis": "Deviato a sinistra (circa -34°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "162 ms",
+    "qrs_complex": "Largo, morfologia da blocco di branca sinistra (142 ms)",
+    "st_t_changes": "Alterazioni secondarie, discordanti rispetto al QRS",
+    "qtc_ms": "Circa 502 ms (Bazett)",
+    "primary_diagnosis": "Blocco di branca sinistra completo"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "QRS di circa 142 ms, oltre i 120 ms.",
+      "R larghe e slargate in I, aVL, V5-V6, senza onda q settale.",
+      "QS o rS profondo in V1-V2.",
+      "ST-T discordanti rispetto al QRS."
+    ],
+    "leads_to_inspect": [
+      "V1",
+      "V6",
+      "I",
+      "aVL"
+    ],
+    "common_pitfalls": "Il sopraslivellamento ST in V1-V3 del BBS è atteso e non va letto come STEMI: per l'ischemia acuta servono criteri specifici (Sgarbossa), citati anche nelle linee guida ESC 2023. Un BBS di nuova insorgenza con dolore toracico va gestito come sospetto infarto."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 82,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "sinistra",
+    "pr": "normale",
+    "qrs": "largo_bbs",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "CLBBB",
+    "axis_accepted": [
+      "normale"
+    ],
+    "st_t_accepted": [
+      [
+        "inversione_t"
+      ],
+      [
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sotto_st"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st"
+      ],
+      [
+        "sopra_st",
+        "inversione_t"
+      ]
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 14) e moltiplica per 6, oppure misura un R-R con il calibro (circa 732 ms). L'algoritmo automatico misura 82 bpm.",
+    "axis": "L'asse QRS stimato è di circa -34°, cioè oltre -30°: deviazione assiale sinistra. Il segno rapido: QRS positivo in I ma prevalentemente negativo in II e aVF. Il valore è vicino al limite tra due categorie, quindi accetto entrambe.",
+    "pr": "PR di circa 162 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "qrs": "QRS di circa 142 ms (almeno 120 ms) con R larga e slargata in I, aVL e V5-V6 e QS o rS in V1: blocco di branca sinistra completo.",
+    "st_t": "Nel blocco di branca sinistra ST e T vanno in direzione opposta al QRS (sopraslivellamento in V1-V3, sottoslivellamento e T negative in I, aVL, V5-V6): sono alterazioni secondarie attese. Accetto sia 'Normale' (nessuna alterazione primaria) sia la loro descrizione.",
+    "diagnosis": "Blocco di branca sinistra completo: QRS di almeno 120 ms, R larghe e slargate in I, aVL, V5-V6 e QS o rS in V1."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs",
+      "litfl-lbbb"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st",
+      "esc-acs-2023"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-lbbb",
+      "aha-ecg-3"
+    ]
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

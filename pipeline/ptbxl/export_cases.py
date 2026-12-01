@@ -87,6 +87,31 @@ def axis_category(deg: float | None) -> str | None:
     return "indeterminato"
 
 
+def export_signal(base: str, ecg_id: int, row) -> tuple[str, Path]:
+    """Scarica il record a 500 Hz e lo salva come JSON dell'app. Restituisce (case_id, percorso)."""
+    rec_rel = f"{PTBXL}/{row.filename_hr}"
+    fetch(base, rec_rel + ".hea")
+    fetch(base, rec_rel + ".dat")
+    rec = wfdb.rdrecord(str(CACHE / rec_rel))
+    assert rec.fs == 500, rec.fs
+    signals = {}
+    for i, name in enumerate(rec.sig_name):
+        # p_signal è in mV: converto in µV interi
+        signals[LEAD_MAP[name.upper()]] = [int(round(x * 1000)) for x in rec.p_signal[:, i]]
+    case_id = f"ptbxl-{ecg_id:05d}"
+    SIGNALS.mkdir(parents=True, exist_ok=True)
+    sig_path = SIGNALS / f"{case_id}.json"
+    sig_path.write_text(json.dumps({
+        "sampling_rate": 500,
+        "duration_s": rec.sig_len / rec.fs,
+        "units": "uV",
+        "leads": list(LEAD_MAP.values()),
+        "signals": {lead: signals[lead] for lead in LEAD_MAP.values()},
+        "source": {"dataset": "PTB-XL 1.0.3", "ecg_id": ecg_id, "file": row.filename_hr, "license": "CC BY 4.0"},
+    }, separators=(",", ":")))
+    return case_id, sig_path
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ecg_ids", nargs="+", type=int)
@@ -106,29 +131,7 @@ def main() -> None:
     for ecg_id in args.ecg_ids:
         row = db.loc[ecg_id]
         print(f"ecg_id {ecg_id}")
-        rec_rel = f"{PTBXL}/{row.filename_hr}"
-        fetch(base, rec_rel + ".hea")
-        fetch(base, rec_rel + ".dat")
-        rec = wfdb.rdrecord(str(CACHE / rec_rel))
-        assert rec.fs == 500, rec.fs
-
-        signals = {}
-        for i, name in enumerate(rec.sig_name):
-            lead = LEAD_MAP[name.upper()]
-            # p_signal è in mV: converto in µV interi
-            signals[lead] = [int(round(x * 1000)) for x in rec.p_signal[:, i]]
-        case_id = f"ptbxl-{ecg_id:05d}"
-        sig_path = SIGNALS / f"{case_id}.json"
-        sig_path.write_text(json.dumps({
-            "sampling_rate": 500,
-            "duration_s": rec.sig_len / rec.fs,
-            "units": "uV",
-            "leads": list(LEAD_MAP.values()),
-            "signals": {lead: signals[lead] for lead in LEAD_MAP.values()},
-            "source": {"dataset": "PTB-XL 1.0.3", "ecg_id": ecg_id, "file": row.filename_hr,
-                       "license": "CC BY 4.0"},
-        }, separators=(",", ":")))
-
+        case_id, sig_path = export_signal(base, ecg_id, row)
         f = feats.loc[ecg_id]
         meas = {k: clean(f[k]) for k in FEATURES}
         draft = {

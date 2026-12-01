@@ -74,7 +74,7 @@ export function gradeReport(report: UserReport, ecgCase: EcgCase): GradeResult {
     single('rhythm', report.rhythm, key.rhythm, RHYTHM_OPTIONS),
     gradeHeartRate(report.heart_rate_bpm, key.heart_rate_bpm, key.heart_rate_tolerance_pct, fb.heart_rate),
     single('axis', report.axis, key.axis, AXIS_OPTIONS, key.axis_accepted),
-    single('pr', report.pr, key.pr, PR_OPTIONS),
+    single('pr', report.pr, key.pr, PR_OPTIONS, key.pr_accepted),
     single('qrs', report.qrs, key.qrs, QRS_OPTIONS),
     gradeStT(report.st_t, key.st_t, fb.st_t, key.st_t_accepted),
     gradeDiagnosis(report.diagnosis, key.diagnosis, key.diagnosis_accepted ?? [], fb.diagnosis),

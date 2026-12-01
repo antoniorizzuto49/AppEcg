@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CASES } from './data/cases';
+import { CASES, CATEGORIES } from './data/cases';
 import { EcgViewer } from './components/viewer/EcgViewer';
 import { ReportPanel } from './components/report/ReportPanel';
 import { FeedbackPanel } from './components/report/FeedbackPanel';
@@ -11,6 +11,9 @@ import type { GradedField, UserReport } from './types/ecgCase';
 
 export default function App() {
   const [caseId, setCaseId] = useState(CASES[0].case_id);
+  const [topic, setTopic] = useState('');
+  const visible = useMemo(() => (topic ? CASES.filter((c) => c.category === topic) : CASES), [topic]);
+  const levels = useMemo(() => [...new Set(visible.map((c) => c.level))], [visible]);
   const ecgCase = CASES.find((c) => c.case_id === caseId) ?? CASES[0];
   const { signal, loading, error } = useSignal(ecgCase.signal_file);
 
@@ -46,20 +49,58 @@ export default function App() {
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3">
           <h1 className="text-lg font-bold tracking-tight">AppEcg</h1>
           <span className="hidden text-sm text-red-100 sm:inline">Allenamento alla refertazione ECG a 12 derivazioni</span>
-          <label className="ml-auto flex items-center gap-2 text-sm">
-            <span className="text-red-100">Caso</span>
-            <select
-              value={caseId}
-              onChange={(e) => setCaseId(e.target.value)}
-              className="h-9 max-w-[60vw] rounded-lg border-0 bg-white px-2 text-slate-900"
+          <div className="ml-auto flex flex-wrap items-center gap-2 text-sm">
+            <label className="flex items-center gap-2">
+              <span className="text-red-100">Argomento</span>
+              <select
+                value={topic}
+                onChange={(e) => {
+                  const t = e.target.value;
+                  setTopic(t);
+                  const first = t ? CASES.find((c) => c.category === t) : CASES[0];
+                  if (first && first.category !== ecgCase.category) setCaseId(first.case_id);
+                }}
+                className="h-9 max-w-[40vw] rounded-lg border-0 bg-white px-2 text-slate-900"
+              >
+                <option value="">Tutti ({CASES.length} casi)</option>
+                {CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-2">
+              <span className="text-red-100">Caso</span>
+              <select
+                value={caseId}
+                onChange={(e) => setCaseId(e.target.value)}
+                className="h-9 max-w-[60vw] rounded-lg border-0 bg-white px-2 text-slate-900"
+              >
+                {levels.map((lvl) => (
+                  <optgroup key={lvl} label={`Livello ${lvl}`}>
+                    {visible
+                      .filter((c) => c.level === lvl)
+                      .map((c) => (
+                        <option key={c.case_id} value={c.case_id}>
+                          {CASES.indexOf(c) + 1}. {c.title}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              onClick={() => {
+                const i = visible.findIndex((c) => c.case_id === caseId);
+                setCaseId(visible[(i + 1) % visible.length].case_id);
+              }}
+              className="h-9 rounded-lg bg-white/15 px-3 font-semibold text-white hover:bg-white/25"
             >
-              {CASES.map((c) => (
-                <option key={c.case_id} value={c.case_id}>
-                  Livello {c.level} · {c.title}
-                </option>
-              ))}
-            </select>
-          </label>
+              Successivo →
+            </button>
+          </div>
         </div>
       </header>
 
