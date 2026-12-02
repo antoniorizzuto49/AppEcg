@@ -131,6 +131,39 @@
       "litfl-flutter"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "aVR",
+      "II",
+      "III",
+      "aVF",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "st_up": [
+      "aVR"
+    ],
+    "st_down": [
+      "II",
+      "III",
+      "aVF",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ]
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",

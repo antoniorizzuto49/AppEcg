@@ -1,5 +1,6 @@
 import type { FieldStatus, GradeResult } from '../../lib/grading';
-import type { EcgCase } from '../../types/ecgCase';
+import type { EcgCase, GradedField } from '../../types/ecgCase';
+import type { Suggestion } from '../../lib/similar';
 import { REFERENCES, caseLicenseSummary, caseSourceIds } from '../../data/references';
 
 const BADGE: Record<FieldStatus, { text: string; cls: string }> = {
@@ -10,7 +11,17 @@ const BADGE: Record<FieldStatus, { text: string; cls: string }> = {
 };
 
 /** Esito della verifica: punteggio, voce per voce, poi la spiegazione del caso. */
-export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCase: EcgCase }) {
+interface Props {
+  result: GradeResult;
+  ecgCase: EcgCase;
+  /** Mostra sul tracciato dove guardare per una voce (null = tutte le voci sbagliate). */
+  onShowOnEcg: (field: GradedField | null) => void;
+  focus: GradedField | null;
+  suggestions: Suggestion[];
+  onOpenCase: (caseId: string) => void;
+}
+
+export function FeedbackPanel({ result, ecgCase, onShowOnEcg, focus, suggestions, onOpenCase }: Props) {
   const gt = ecgCase.ground_truth_report;
   const ex = ecgCase.didactic_explanation;
   const scoreCls = result.score >= 80 ? 'text-emerald-700' : result.score >= 50 ? 'text-amber-700' : 'text-red-700';
@@ -30,7 +41,7 @@ export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCas
       ) : (
         <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-950">
           <p className="mb-1 font-semibold">Da ripassare: {toReview.map((f) => f.title).join(', ')}</p>
-          <p>Sotto ogni voce trovi perché la risposta attesa è quella e dove studiare l'argomento.</p>
+          <p>Sotto ogni voce trovi perché la risposta attesa è quella e dove studiare l'argomento. Sul tracciato sono evidenziate le derivazioni da guardare.</p>
         </div>
       )}
 
@@ -49,9 +60,44 @@ export function FeedbackPanel({ result, ecgCase }: { result: GradeResult; ecgCas
             </dl>
             <p className="text-sm leading-relaxed text-slate-700">{f.explanation}</p>
             <SourceLinks ids={f.sources ?? []} label={f.status === 'correct' ? 'Fonti' : 'Dove ripassare'} />
+            <button
+              type="button"
+              onClick={() => onShowOnEcg(f.field)}
+              className={`mt-2 rounded-md border px-2 py-1 text-xs font-semibold ${
+                focus === f.field ? 'border-red-700 bg-red-700 text-white' : 'border-slate-300 text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {focus === f.field ? 'Evidenziato sul tracciato' : 'Mostra sul tracciato'}
+            </button>
           </li>
         ))}
       </ol>
+
+      {suggestions.length > 0 && (
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+          <h3 className="mb-2 font-semibold text-blue-950">Esercitati su ECG simili</h3>
+          <div className="flex flex-col gap-3">
+            {suggestions.map((s) => (
+              <div key={s.reason}>
+                <p className="mb-1 text-xs font-medium text-blue-900">{s.reason}</p>
+                <ul className="flex flex-col gap-1">
+                  {s.cases.map((c) => (
+                    <li key={c.case_id}>
+                      <button
+                        type="button"
+                        onClick={() => onOpenCase(c.case_id)}
+                        className="w-full rounded-md bg-white px-2 py-1.5 text-left text-sm text-slate-800 shadow-sm hover:bg-blue-100"
+                      >
+                        <span className="mr-1 text-xs font-semibold text-blue-800">Liv. {c.level}</span> {c.title} →
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="rounded-xl border border-slate-200 p-4">
         <h3 className="mb-2 font-semibold text-slate-900">Referto modello</h3>

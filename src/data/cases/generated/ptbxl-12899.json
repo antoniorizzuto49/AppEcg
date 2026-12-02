@@ -128,6 +128,35 @@
       "litfl-inf-stemi"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "II",
+      "III",
+      "aVF",
+      "I",
+      "aVL",
+      "V2"
+    ],
+    "st_up": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "st_down": [
+      "I",
+      "aVL",
+      "V2"
+    ]
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",

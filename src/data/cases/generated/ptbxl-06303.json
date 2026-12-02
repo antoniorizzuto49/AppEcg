@@ -131,6 +131,35 @@
       "litfl-ant-mi"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "I",
+      "aVL",
+      "V2",
+      "V3",
+      "V4",
+      "III"
+    ],
+    "st_up": [
+      "I",
+      "aVL",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "st_down": [
+      "III"
+    ]
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",

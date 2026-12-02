@@ -105,6 +105,24 @@
       "litfl-sbrad"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "V2"
+    ],
+    "st_up": [
+      "V2"
+    ],
+    "st_down": []
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",

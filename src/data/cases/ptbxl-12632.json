@@ -109,6 +109,20 @@
       "litfl-af"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",

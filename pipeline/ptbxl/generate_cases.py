@@ -39,8 +39,16 @@ SINUS = {"SR", "STACH", "SBRAD", "SARRH"}
 EXCLUDE = {178, 12632, 19067, 1063}
 
 FEATS = ["HR_Ventr_Global", "PR_Int_Global", "QRS_Dur_Global", "QT_Int_Global", "QT_IntBazett_Global",
-         "R_AxisFrontal_Global", "ST_Amp_II", "ST_Amp_III", "ST_Amp_aVF", "ST_Amp_aVL", "ST_Amp_V2", "ST_Amp_V3",
+         "R_AxisFrontal_Global", *[f"ST_Amp_{l}" for l in ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]],
          "S_Amp_V1", "R_Amp_V5", "R_Amp_V6"]
+LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+
+
+def st_leads(f, min_mv: float = 0.1) -> dict[str, list[str]]:
+    """Derivazioni con ST spostato di almeno min_mv (misura 12SL al punto J)."""
+    up = [l for l in LEADS if f[f"ST_Amp_{l}"] >= min_mv]
+    down = [l for l in LEADS if f[f"ST_Amp_{l}"] <= -min_mv]
+    return {"sopra": up, "sotto": down}
 
 
 def sokolow(f) -> float:
@@ -219,6 +227,17 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str) -> dict:
         "st_t": fill(t["feedback"]["st_t"]),
         "diagnosis": fill(t["feedback"]["diagnosis"]),
     }
+    # Dove guardare sul tracciato per ogni voce: le derivazioni con ST spostato vengono
+    # dalle misure 12SL di questo tracciato, le altre dal modello della diagnosi.
+    st = st_leads(f)
+    field_leads = {
+        "axis": ["I", "II", "aVF"] + (["III", "aVL"] if key == "LAFB" else []),
+        "qrs": {"CRBBB": ["V1", "V2", "I", "V6"], "CLBBB": ["V1", "I", "aVL", "V6"],
+                "LVH": ["V1", "V5", "V6"]}.get(key, ["V1", "V6"]),
+        "st_t": st["sopra"] + st["sotto"],
+        "st_up": st["sopra"],
+        "st_down": st["sotto"],
+    }
     sources = {k: list(dict.fromkeys(v + t["sources"].get(k, []))) for k, v in COMMON_SOURCES.items()}
 
     answer = {
@@ -281,6 +300,7 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str) -> dict:
         "answer_key": answer,
         "field_feedback": feedback,
         "field_sources": sources,
+        "field_leads": field_leads,
         "sources": ["ptbxl", "ptbxl-plus", "ecgmadesimple", "litfl-top150"],
         "content_license": {
             "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",

@@ -1,5 +1,6 @@
 import type { EcgSignal } from '../types/ecgCase';
-import { LEFT_MARGIN_MM, PAPER_HEIGHT_MM, PAPER_WIDTH_MM, buildSegments, rowBaselineMm } from './layout';
+import type { Highlight } from './highlight';
+import { LEFT_MARGIN_MM, type LeadSegment, PAPER_HEIGHT_MM, PAPER_WIDTH_MM, ROW_HEIGHT_MM, buildSegments, rowBaselineMm } from './layout';
 import { GAIN_MM_PER_MV, bpmFromMs, microvoltToMm, mmToMs, secondsToMm } from './units';
 
 /**
@@ -22,6 +23,10 @@ export interface CaliperState {
 export interface RenderOptions {
   showLabels: boolean;
   caliper: CaliperState;
+  /** Zone da evidenziare dopo la correzione. */
+  highlights?: Highlight[];
+  /** Campioni dei QRS riconosciuti nella striscia del ritmo (per numerarli). */
+  beats?: number[];
 }
 
 const COLORS = {
@@ -54,9 +59,12 @@ export function renderEcg(
 
   drawGrid(ctx, width, height, view);
   if (signal) {
+    const hl = opts.highlights ?? [];
+    if (hl.length) drawHighlightBoxes(ctx, view, signal.duration_s, hl);
     drawCalibrationPulses(ctx, view);
     drawTraces(ctx, view, signal);
     if (opts.showLabels) drawLabels(ctx, view, signal.duration_s);
+    if (hl.length) drawHighlightTags(ctx, view, signal, hl, opts.beats ?? []);
   }
   if (opts.caliper.enabled) drawCaliper(ctx, height, view, opts.caliper);
 }
@@ -168,6 +176,91 @@ function drawLabels(ctx: CanvasRenderingContext2D, v: Viewport, durationS: numbe
   for (const seg of buildSegments(durationS)) {
     ctx.fillText(seg.lead, toScreenX(v, seg.xMm + 1.5), toScreenY(v, seg.baselineMm - 12));
   }
+}
+
+const TONE = {
+  wrong: { fill: 'rgba(220, 38, 38, 0.10)', stroke: 'rgba(220, 38, 38, 0.85)', tag: '#b91c1c' },
+  partial: { fill: 'rgba(217, 119, 6, 0.10)', stroke: 'rgba(217, 119, 6, 0.9)', tag: '#b45309' },
+};
+
+/** buildSegments mette la striscia del ritmo per ultima, dopo le 12 derivazioni. */
+const isStrip = (i: number) => i === 12;
+
+/** Segmenti (riquadri sulla carta) toccati da un'evidenziazione. */
+function highlightedSegments(durationS: number, h: Highlight) {
+  return buildSegments(durationS).filter((seg, i) => (isStrip(i) ? h.strip : h.leads.includes(seg.lead)));
+}
+
+function segmentBox(v: Viewport, seg: LeadSegment) {
+  const pad = 0.6;
+  const x = toScreenX(v, seg.xMm + pad);
+  const y = toScreenY(v, seg.baselineMm - ROW_HEIGHT_MM / 2 + pad);
+  return { x, y, w: secondsToMm(seg.endS - seg.startS - 0.05) * v.scale - pad * v.scale, h: (ROW_HEIGHT_MM - 2 * pad) * v.scale };
+}
+
+/** Riquadri colorati attorno alle derivazioni da guardare (sotto il tracciato). */
+function drawHighlightBoxes(ctx: CanvasRenderingContext2D, v: Viewport, durationS: number, hls: Highlight[]) {
+  ctx.save();
+  for (const h of hls) {
+    const t = TONE[h.tone];
+    for (const seg of highlightedSegments(durationS, h)) {
+      const b = segmentBox(v, seg);
+      ctx.fillStyle = t.fill;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = t.stroke;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+    }
+  }
+  ctx.restore();
+}
+
+/** Etichette delle voci, frecce ST e numerazione dei QRS (sopra il tracciato). */
+function drawHighlightTags(ctx: CanvasRenderingContext2D, v: Viewport, signal: EcgSignal, hls: Highlight[], beats: number[]) {
+  const fontPx = Math.max(10, Math.min(15, v.scale * 2.6));
+  ctx.save();
+  ctx.font = `700 ${fontPx}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.textBaseline = 'middle';
+  // Più voci sullo stesso riquadro: etichette affiancate
+  const used = new Map<string, number>();
+  for (const h of hls) {
+    const t = TONE[h.tone];
+    for (const seg of highlightedSegments(signal.duration_s, h)) {
+      const key = `${seg.lead}@${seg.xMm}@${seg.baselineMm}`;
+      const n = used.get(key) ?? 0;
+      used.set(key, n + 1);
+      const b = segmentBox(v, seg);
+      let text = h.label;
+      if (h.field === 'st_t' && h.stUp?.includes(seg.lead)) text = 'ST ↑';
+      else if (h.field === 'st_t' && h.stDown?.includes(seg.lead)) text = 'ST ↓';
+      const tw = ctx.measureText(text).width + fontPx;
+      const tx = b.x + b.w - tw - 4;
+      const ty = b.y + 4 + n * (fontPx + 6);
+      ctx.fillStyle = t.tag;
+      ctx.beginPath();
+      ctx.roundRect(tx, ty, tw, fontPx + 4, 4);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.fillText(text, tx + fontPx / 2, ty + (fontPx + 4) / 2 + 0.5);
+    }
+  }
+  // Numerazione dei QRS sulla striscia del ritmo
+  if (beats.length && hls.some((h) => h.beats)) {
+    const fs = signal.sampling_rate;
+    const y = toScreenY(v, rowBaselineMm(3) + ROW_HEIGHT_MM / 2 - 6);
+    ctx.textAlign = 'center';
+    beats.forEach((idx, k) => {
+      const x = toScreenX(v, LEFT_MARGIN_MM + secondsToMm(idx / fs));
+      ctx.fillStyle = TONE.wrong.tag;
+      ctx.beginPath();
+      ctx.arc(x, y + fontPx / 2, fontPx * 0.75, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.fillText(String(k + 1), x, y + fontPx / 2 + 0.5);
+    });
+  }
+  ctx.restore();
 }
 
 /** Calibro: due linee verticali e la misura dell'intervallo tra di esse. */

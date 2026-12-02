@@ -110,6 +110,22 @@
       "aha-ecg-3"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF",
+      "III",
+      "aVL"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",

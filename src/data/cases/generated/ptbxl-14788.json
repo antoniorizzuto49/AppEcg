@@ -117,6 +117,25 @@
       "aha-ecg-5"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V5",
+      "V6"
+    ],
+    "st_t": [
+      "V6"
+    ],
+    "st_up": [],
+    "st_down": [
+      "V6"
+    ]
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",

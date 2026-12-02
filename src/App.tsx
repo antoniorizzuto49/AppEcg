@@ -8,6 +8,8 @@ import { Footer } from './components/Footer';
 import { useSignal } from './lib/useSignal';
 import { EMPTY_REPORT, type GradeResult, gradeReport } from './lib/grading';
 import type { GradedField, UserReport } from './types/ecgCase';
+import { highlightsFor } from './lib/highlight';
+import { similarCases } from './lib/similar';
 
 export default function App() {
   const [caseId, setCaseId] = useState(CASES[0].case_id);
@@ -20,13 +22,35 @@ export default function App() {
   const [report, setReport] = useState<UserReport>(EMPTY_REPORT);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [tab, setTab] = useState<'referto' | 'correzione'>('referto');
+  const [focus, setFocus] = useState<GradedField | null>(null);
+  const [showMarks, setShowMarks] = useState(true);
 
   // Cambio caso: si riparte da un referto vuoto
   useEffect(() => {
     setReport(EMPTY_REPORT);
     setResult(null);
     setTab('referto');
+    setFocus(null);
   }, [caseId]);
+
+  const allMarks = useMemo(() => (result ? highlightsFor(result, ecgCase) : []), [result, ecgCase]);
+  const marks = useMemo(
+    () => (!showMarks || tab !== 'correzione' ? [] : focus ? allMarks.filter((h) => h.field === focus) : allMarks),
+    [allMarks, focus, showMarks, tab],
+  );
+  const suggestions = useMemo(() => (result ? similarCases(result, ecgCase, CASES, report) : []), [result, ecgCase, report]);
+
+  const showOnEcg = (field: GradedField | null) => {
+    setShowMarks(true);
+    setFocus((f) => (f === field ? null : field));
+    if (field && window.matchMedia('(max-width: 1023px)').matches)
+      document.getElementById('ecg-viewer')?.scrollIntoView({ behavior: 'smooth' });
+  };
+  const openCase = (id: string) => {
+    if (topic && !CASES.find((c) => c.case_id === id && c.category === topic)) setTopic('');
+    setCaseId(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const resultsByField = useMemo(
     () => (result ? (Object.fromEntries(result.fields.map((f) => [f.field, f])) as Record<GradedField, GradeResult['fields'][number]>) : null),
@@ -41,6 +65,7 @@ export default function App() {
     setReport(EMPTY_REPORT);
     setResult(null);
     setTab('referto');
+    setFocus(null);
   };
 
   return (
@@ -107,7 +132,45 @@ export default function App() {
       <main className="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex min-w-0 flex-col gap-4">
           <CaseHeader ecgCase={ecgCase} />
-          <EcgViewer signal={signal} loading={loading} error={error} />
+          <EcgViewer
+            signal={signal}
+            loading={loading}
+            error={error}
+            highlights={marks}
+            highlightBar={
+              result && tab === 'correzione' && allMarks.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-red-100 bg-red-50 px-3 py-2 text-xs">
+                  <span className="font-semibold text-red-900">Dove guardare:</span>
+                  {allMarks.map((h) => (
+                    <button
+                      key={h.field}
+                      type="button"
+                      onClick={() => showOnEcg(h.field)}
+                      className={`rounded-full px-2 py-0.5 font-semibold ${
+                        showMarks && (focus === h.field || !focus)
+                          ? h.tone === 'partial'
+                            ? 'bg-amber-600 text-white'
+                            : 'bg-red-700 text-white'
+                          : 'bg-white text-slate-600 ring-1 ring-slate-300'
+                      }`}
+                    >
+                      {h.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFocus(null);
+                      setShowMarks((v) => !v || !!focus);
+                    }}
+                    className="ml-auto text-red-900 underline"
+                  >
+                    {showMarks && !focus ? 'Nascondi' : 'Mostra tutte'}
+                  </button>
+                </div>
+              ) : null
+            }
+          />
         </div>
 
         <aside className="flex flex-col rounded-xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)]">
@@ -124,7 +187,14 @@ export default function App() {
               <ReportPanel report={report} onChange={setReport} onVerify={verify} onReset={retry} results={resultsByField} />
             ) : (
               <div className="pb-4">
-                <FeedbackPanel result={result} ecgCase={ecgCase} />
+                <FeedbackPanel
+                  result={result}
+                  ecgCase={ecgCase}
+                  focus={focus}
+                  onShowOnEcg={showOnEcg}
+                  suggestions={suggestions}
+                  onOpenCase={openCase}
+                />
               </div>
             )}
           </div>

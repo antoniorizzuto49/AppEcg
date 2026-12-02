@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { EcgSignal } from '../../types/ecgCase';
+import type { Highlight } from '../../lib/highlight';
+import { detectBeats } from '../../lib/beats';
+import { RHYTHM_STRIP_LEAD } from '../../lib/layout';
 import { PAPER_HEIGHT_MM, PAPER_WIDTH_MM } from '../../lib/layout';
 import { type CaliperState, type Viewport, caliperReadout, renderEcg, toPaperX, toScreenX } from '../../lib/render';
 import { ViewerToolbar } from './ViewerToolbar';
@@ -8,6 +11,10 @@ interface Props {
   signal: EcgSignal | null;
   loading: boolean;
   error: string | null;
+  /** Zone da evidenziare dopo la correzione (vuoto prima della verifica). */
+  highlights?: Highlight[];
+  /** Testo sopra il tracciato quando ci sono evidenziazioni. */
+  highlightBar?: React.ReactNode;
 }
 
 const MAX_SCALE = 40; // px per mm: abbastanza per misurare un PR al millisecondo
@@ -20,7 +27,7 @@ const HANDLE_HIT_PX = 14;
  * durante un trascinamento si ridisegna a 60 fps senza far renderizzare React.
  * Solo la lettura del calibro (ms/bpm) passa in uno state per la toolbar.
  */
-export function EcgViewer({ signal, loading, error }: Props) {
+export function EcgViewer({ signal, loading, error, highlights = [], highlightBar }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sizeRef = useRef({ width: 0, height: 0 });
@@ -30,6 +37,8 @@ export function EcgViewer({ signal, loading, error }: Props) {
   const showLabelsRef = useRef(true);
   const signalRef = useRef<EcgSignal | null>(signal);
   const frameRef = useRef<number | null>(null);
+  const highlightsRef = useRef<Highlight[]>(highlights);
+  const beatsRef = useRef<number[]>([]);
 
   const [showLabels, setShowLabels] = useState(true);
   const [caliperOn, setCaliperOn] = useState(false);
@@ -50,6 +59,8 @@ export function EcgViewer({ signal, loading, error }: Props) {
       renderEcg(ctx, width, height, viewRef.current, signalRef.current, {
         showLabels: showLabelsRef.current,
         caliper: caliperRef.current,
+        highlights: highlightsRef.current,
+        beats: beatsRef.current,
       });
     });
   }, []);
@@ -112,8 +123,14 @@ export function EcgViewer({ signal, loading, error }: Props) {
   // Nuovo caso: nuovo segnale, vista riadattata al foglio
   useEffect(() => {
     signalRef.current = signal;
+    beatsRef.current = signal ? detectBeats(signal.signals[RHYTHM_STRIP_LEAD], signal.sampling_rate) : [];
     fitToPaper();
   }, [signal, fitToPaper]);
+
+  useEffect(() => {
+    highlightsRef.current = highlights;
+    draw();
+  }, [highlights, draw]);
 
   // ---- Interazioni con puntatore (mouse, dito, penna) ----
   useEffect(() => {
@@ -238,7 +255,7 @@ export function EcgViewer({ signal, loading, error }: Props) {
   const zoomCenter = (factor: number) => zoomAt(factor, sizeRef.current.width / 2, sizeRef.current.height / 2);
 
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <section id="ecg-viewer" className="scroll-mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <ViewerToolbar
         zoomPct={zoomPct}
         showLabels={showLabels}
@@ -250,6 +267,7 @@ export function EcgViewer({ signal, loading, error }: Props) {
         onToggleLabels={toggleLabels}
         onToggleCaliper={toggleCaliper}
       />
+      {highlightBar}
       <div ref={containerRef} className="relative w-full">
         <canvas
           ref={canvasRef}

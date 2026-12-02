@@ -135,6 +135,12 @@ export interface EcgCase {
   field_feedback: Record<GradedField, string>;
   /** Fonti (id di src/data/references.ts) a sostegno di ogni spiegazione. */
   field_sources: Record<GradedField, string[]>;
+  /**
+   * Dove guardare sul tracciato per ogni voce, usato per evidenziare gli errori.
+   * `st_up` e `st_down`: derivazioni con ST spostato di almeno 1 mm secondo le misure
+   * 12SL di questo tracciato. Le voci mancanti usano `leads_to_inspect`.
+   */
+  field_leads?: Partial<Record<GradedField, LeadName[]>> & { st_up?: LeadName[]; st_down?: LeadName[] };
   /** Fonti generali del caso (dati, struttura didattica). */
   sources: string[];
   /**

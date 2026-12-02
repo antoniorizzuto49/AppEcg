@@ -132,6 +132,28 @@
       "litfl-rbbb"
     ]
   },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V2",
+      "I",
+      "V6"
+    ],
+    "st_t": [
+      "V2",
+      "V3"
+    ],
+    "st_up": [],
+    "st_down": [
+      "V2",
+      "V3"
+    ]
+  },
   "sources": [
     "ptbxl",
     "ptbxl-plus",
