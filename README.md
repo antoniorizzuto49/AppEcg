@@ -1,2 +1,102 @@
 # AppEcg
-Voglio sviluppare un'app didattica interattiva per esercitarmi nella refertazione di ECG a 12 derivazioni, che unisca un visualizzatore su griglia millimetrata con calibro digitale a una pipeline automatizzata capace di trasformare i tracciati reali del dataset pubblico PTB-XL in casi clinici
+
+Web app didattica per esercitarsi nella refertazione di ECG a 12 derivazioni:
+visualizzatore su carta millimetrata con calibro digitale, checklist di refertazione
+guidata e correzione con spiegazione degli errori tipici.
+
+> Strumento esclusivamente didattico per esercitazione. Non destinato all'uso clinico o diagnostico.
+
+## Avvio
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # test del motore di correzione
+npm run build      # build di produzione in dist/
+```
+
+## Cosa c'è
+
+- **Visualizzatore** (`src/components/viewer`, `src/lib/render.ts`): canvas con griglia 1/5 mm,
+  25 mm/s e 10 mm/mV, impaginazione 3×4 più striscia del ritmo in DII, impulso di taratura.
+  Zoom con rotella, pizzico o pulsanti; trascinamento per spostarsi; calibro con due linee
+  trascinabili (ms e bpm); etichette delle derivazioni attivabili.
+- **Referto guidato** (`src/components/report/ReportPanel.tsx`): ritmo, frequenza, asse, PR,
+  QRS, ST-T (scelta multipla), diagnosi principale (codici SCP-ECG di PTB-XL).
+- **Correzione** (`src/lib/grading.ts`): esito per voce (corretto, parziale, errato), punteggio,
+  referto modello, reperti chiave, derivazioni da guardare, insidie.
+- **Casi** (`src/data/cases/*.json` scritti a mano, `src/data/cases/generated/` dai modelli
+  per diagnosi; schema in `src/types/ecgCase.ts`): metadati didattici;
+  il segnale sta in `public/signals/` e viene caricato su richiesta.
+
+## Dati e fonti
+
+I casi usano **tracciati reali** del dataset pubblico PTB-XL (500 Hz, 10 s, 12 derivazioni),
+con le misure automatiche di PTB-XL+ (algoritmo GE 12SL). Entrambi sono su PhysioNet con
+licenza CC BY 4.0 e vanno citati:
+
+- Wagner P, et al. PTB-XL, a large publicly available electrocardiography dataset. Sci Data. 2020;7:154. doi:10.1038/s41597-020-0495-6
+- Strodthoff N, et al. PTB-XL+, a comprehensive electrocardiographic feature dataset. Sci Data. 2023;10:279. doi:10.1038/s41597-023-02153-8
+
+Per esportare nuovi record:
+
+```bash
+pip install wfdb pandas
+python3 pipeline/ptbxl/export_cases.py 178 12632 19067
+```
+
+Lo script scarica i file dal sito PhysioNet o dal suo mirror ufficiale AWS
+(`--mirror physionet|s3`), salva il segnale in `public/signals/` e una bozza del caso con
+metadati e misure in `pipeline/ptbxl/out/`. Vignetta, spiegazioni e chiave di correzione
+si scrivono a mano partendo dalla bozza.
+
+### Casi generati dai modelli per diagnosi
+
+```bash
+python3 pipeline/ptbxl/generate_cases.py            # 4 casi per diagnosi
+python3 pipeline/ptbxl/generate_cases.py --dry-run  # mostra solo i record scelti
+```
+
+`pipeline/ptbxl/templates.py` contiene un modello didattico per ogni diagnosi (ECG normale,
+tachicardia e bradicardia sinusale, fibrillazione e flutter atriale, BAV I grado, blocchi di
+branca destra e sinistra, emiblocco anteriore sinistro, ipertrofia ventricolare sinistra,
+STEMI anteriore e inferiore), con testi originali e fonti. Lo script:
+
+1. seleziona i record con diagnosi validata da un cardiologo in PTB-XL, senza rumore o
+   artefatti segnalati, e con misure 12SL coerenti con la diagnosi (per esempio QRS ≥ 120 ms
+   nei blocchi di branca, Sokolow-Lyon ≥ 35 mm nell'ipertrofia, ST sopraslivellato nelle
+   derivazioni giuste negli STEMI);
+2. tra i candidati tiene i tracciati meno disturbati (stima automatica del rumore);
+3. scrive i casi in `src/data/cases/generated/`, con frequenza, PR, QRS, QTc e asse reali.
+   Vicino ai limiti di una categoria (asse ±10°, PR ±10 ms) accetta anche quella adiacente.
+
+I file in `generated/` non vanno modificati a mano: si rigenerano. I casi scritti a mano
+restano in `src/data/cases/`.
+
+Ogni spiegazione cita le sue fonti (`field_sources`, elenco in `src/data/references.ts`):
+raccomandazioni AHA/ACCF/HRS per la standardizzazione e l'interpretazione dell'ECG,
+linee guida ESC 2023 sulle sindromi coronariche acute, ESC 2024 sulla fibrillazione atriale,
+quarta definizione universale di infarto. PMID e DOI sono verificati su PubMed.
+
+L'organizzazione a livelli (1-6) e il formato "storia clinica, poi interpretazione" sono
+ispirati a [ECG Made Simple](https://ecgmadesimple.ca/practice-ecg-cases/); nessun testo,
+immagine o caso è stato copiato.
+
+Le storie cliniche sono ricostruite (PTB-XL non contiene dati clinici) e tutti i testi sono
+in stato `bozza`: prima di qualsiasi distribuzione vanno revisionati da un cardiologo.
+
+## Licenze delle fonti
+
+Ogni fonte in `src/data/references.ts` dichiara `license`, `usage` e `commercial_use`.
+Oggi l'app è per uso personale e didattico, non commerciale.
+
+| Fonte | Licenza | Uso nell'app | Uso commerciale |
+|---|---|---|---|
+| PTB-XL, PTB-XL+ | CC BY 4.0 | dati (tracciati, misure) | sì, con attribuzione |
+| Linee guida e raccomandazioni AHA/ACCF/HRS, ESC, UDMI | copyright dell'editore | solo citazione | sì (citare è lecito) |
+| ECG Made Simple | nessuna licenza dichiarata | solo modello di struttura, nessun contenuto | sì, senza copiare |
+| LITFL (ECG Library, Top 150 ECG) | CC BY-NC-SA 4.0 | lettura consigliata, nessun testo copiato | **no** |
+
+Un'app gratuita con pubblicità conta come uso commerciale per le licenze NC.
+`caseLicenseSummary(caso)` elenca le fonti non commerciali di un caso: prima di una
+pubblicazione commerciale vanno rimosse o sostituite con fonti compatibili.

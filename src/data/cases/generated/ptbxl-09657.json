@@ -1,0 +1,141 @@
+{
+  "case_id": "ptbxl-09657",
+  "title": "Uomo di 76 anni, ECG di controllo",
+  "level": 2,
+  "category": "Disturbi della conduzione",
+  "signal_file": "signals/ptbxl-09657.json",
+  "ptbxl": {
+    "ecg_id": 9657,
+    "source": "ptb-xl",
+    "age": 76,
+    "sex": 0,
+    "scp_codes": {
+      "1AVB": 100.0,
+      "SR": 0.0
+    },
+    "heart_axis": "MID",
+    "infarction_stadium1": null,
+    "original_report": "sinusrhythmus a-v block i lagetyp normal 4.46                          unbestÄtigter bericht",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 75,
+    "pr_ms": 254,
+    "qrs_ms": 74,
+    "qt_ms": 376,
+    "qtc_bazett_ms": 419,
+    "qrs_axis_deg": 31
+  },
+  "clinical_vignette": {
+    "age": 76,
+    "sex": "M",
+    "presentation": "ECG pre-operatorio in un paziente senza disturbi cardiaci noti.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 75,
+    "axis": "Normale (circa 31°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "254 ms",
+    "qrs_complex": "Stretto (74 ms)",
+    "st_t_changes": "Nessuna alterazione significativa",
+    "qtc_ms": "Circa 419 ms (Bazett)",
+    "primary_diagnosis": "Blocco atrioventricolare di I grado"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "PR di circa 254 ms, oltre il limite di 200 ms.",
+      "Ogni P è seguita da un QRS (conduzione 1:1).",
+      "QRS stretto (74 ms)."
+    ],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "V1"
+    ],
+    "common_pitfalls": "Misura il PR dove la P è più evidente e dall'inizio della P all'inizio del QRS, non al picco della R. Se alcune P non sono seguite da QRS non è più un I grado: cerca il Mobitz. Con PR molto lunghi la P può nascondersi nella T precedente."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 75,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "allungato_bav1",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "1AVB"
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali regolari, ognuna seguita da un QRS.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 12) e moltiplica per 6, oppure misura un R-R con il calibro (circa 800 ms). L'algoritmo automatico misura 75 bpm.",
+    "axis": "L'asse QRS stimato è di circa 31°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 254 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
+    "qrs": "QRS di circa 74 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione.",
+    "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr",
+      "litfl-1avb"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-1avb"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "II"
+    ],
+    "st_up": [],
+    "st_down": [
+      "II"
+    ]
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

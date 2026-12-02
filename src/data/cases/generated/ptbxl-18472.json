@@ -1,0 +1,143 @@
+{
+  "case_id": "ptbxl-18472",
+  "title": "Uomo di 45 anni, ECG di controllo",
+  "level": 1,
+  "category": "Ritmi sinusali",
+  "signal_file": "signals/ptbxl-18472.json",
+  "ptbxl": {
+    "ecg_id": 18472,
+    "source": "ptb-xl",
+    "age": 45,
+    "sex": 0,
+    "scp_codes": {
+      "NORM": 100.0,
+      "SBRAD": 0.0
+    },
+    "heart_axis": "MID",
+    "infarction_stadium1": null,
+    "original_report": "sinusbradykardie lagetyp normal normales ekg",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 52,
+    "pr_ms": 136,
+    "qrs_ms": 84,
+    "qt_ms": 404,
+    "qtc_bazett_ms": 375,
+    "qrs_axis_deg": 52
+  },
+  "clinical_vignette": {
+    "age": 45,
+    "sex": "M",
+    "presentation": "Corridore amatoriale, ECG per il certificato sportivo. Asintomatico.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 52,
+    "axis": "Normale (circa 52°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "136 ms",
+    "qrs_complex": "Stretto (84 ms)",
+    "st_t_changes": "Nessuna alterazione significativa",
+    "qtc_ms": "Circa 375 ms (Bazett)",
+    "primary_diagnosis": "Bradicardia sinusale"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Frequenza di circa 52 bpm, sotto il limite di 60.",
+      "Onde P sinusali davanti a ogni QRS, con rapporto 1:1.",
+      "PR 136 ms e QRS 84 ms nella norma."
+    ],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "aVR"
+    ],
+    "common_pitfalls": "Prima di dire 'bradicardia sinusale' verifica che ogni P sia seguita da un QRS: P non condotte farebbero pensare a un blocco atrioventricolare. Controlla anche che le P siano sinusali e non un ritmo giunzionale lento."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 52,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "SBRAD"
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P positive in II e negative in aVR davanti a ogni QRS, solo più lente del normale.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 9) e moltiplica per 6, oppure misura un R-R con il calibro (circa 1154 ms). L'algoritmo automatico misura 52 bpm.",
+    "axis": "L'asse QRS stimato è di circa 52°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 136 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "qrs": "QRS di circa 84 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione.",
+    "diagnosis": "Bradicardia sinusale (frequenza sotto 60 bpm con ritmo sinusale). Negli sportivi e durante terapie che rallentano il cuore è spesso un reperto benigno; diventa importante se ci sono sintomi."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2",
+      "litfl-sbrad"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-sbrad"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "V2",
+      "V3"
+    ],
+    "st_up": [
+      "V2",
+      "V3"
+    ],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

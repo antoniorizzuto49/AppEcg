@@ -1,0 +1,172 @@
+{
+  "case_id": "ptbxl-19067",
+  "title": "Uomo di 59 anni con dolore toracico",
+  "level": 4,
+  "category": "Sindromi coronariche acute",
+  "signal_file": "signals/ptbxl-19067.json",
+  "ptbxl": {
+    "ecg_id": 19067,
+    "source": "ptb-xl",
+    "age": 59,
+    "sex": 0,
+    "scp_codes": {
+      "ASMI": 100,
+      "ALMI": 100,
+      "ABQRS": 0,
+      "SR": 0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": "Stadium I",
+    "original_report": "sinusrhythmus schwierig bestimmbare qrs-achse periphere niederspannung qrs(t) abnorm anteriorer infarkt mögl. akut t abnorm in lateralen ableitungen",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 65,
+    "pr_ms": 160,
+    "qrs_ms": 102,
+    "qt_ms": 416,
+    "qtc_bazett_ms": 432,
+    "qrs_axis_deg": -40
+  },
+  "clinical_vignette": {
+    "age": 59,
+    "sex": "M",
+    "presentation": "Arriva in Pronto Soccorso per un dolore al centro del petto, oppressivo, comparso circa due ore fa mentre spalava la neve e mai passato del tutto. È sudato e nauseato. Fuma da 35 anni, ha il colesterolo alto e non fa terapie.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 65,
+    "axis": "Difficile da stabilire per i bassi voltaggi periferici (stima automatica circa -40°)",
+    "p_wave": "Presenti e regolari, ampiezza ridotta nelle periferiche",
+    "pr_interval_ms": "160 ms",
+    "qrs_complex": "Durata 102 ms; complessi QS in V1-V3; bassi voltaggi nelle derivazioni periferiche",
+    "st_t_changes": "Sopraslivellamento ST in V1-V5, massimo in V3-V4 (circa 5 mm); onde T con parte terminale negativa in V2-V5",
+    "qtc_ms": "Circa 430 ms (Bazett)",
+    "primary_diagnosis": "Infarto miocardico anteriore (antero-settale) con sopraslivellamento ST, verosimilmente in fase acuta"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Sopraslivellamento del tratto ST in derivazioni contigue da V1 a V5: circa 1 mm in V1, 3,5 mm in V2, 5 mm in V3 e V4, 1,5 mm in V5.",
+      "Le soglie per V2-V3 in un uomo sopra i 40 anni (2 mm) e per le altre derivazioni (1 mm) sono ampiamente superate.",
+      "Complessi QS in V1-V3: la parete anteriore ha già perso forze elettriche, segno di necrosi in evoluzione.",
+      "Onde T con parte terminale negativa in V2-V5: l'infarto è probabilmente già in corso da alcune ore.",
+      "Bassi voltaggi nelle derivazioni periferiche: rendono difficile stimare l'asse e non vanno confusi con un tracciato normale in quelle derivazioni."
+    ],
+    "leads_to_inspect": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "I",
+      "aVL"
+    ],
+    "common_pitfalls": "Lo sguardo va subito alle precordiali, perché le periferiche quasi piatte possono far sembrare il tracciato poco significativo. Il sopraslivellamento si misura al punto J rispetto alla linea di base (tratto PR), non alla punta dell'onda T. La ripolarizzazione precoce dà un sopraslivellamento concavo, senza QS e senza T negative. Blocco di branca sinistra e ipertrofia ventricolare sinistra possono dare sopraslivellamento in V1-V3, ma con QRS largo o voltaggi molto aumentati, cosa che qui non c'è. Un aneurisma ventricolare dopo un vecchio infarto può dare QS con ST sopraslivellato persistente: la clinica e il confronto con ECG precedenti aiutano. Non aspettare la troponina: un quadro come questo richiede la riperfusione immediata."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 65,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "indeterminato",
+    "axis_accepted": [
+      "sinistra"
+    ],
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "sopra_st",
+      "inversione_t"
+    ],
+    "st_t_accepted": [
+      [
+        "sopra_st"
+      ]
+    ],
+    "diagnosis": "AMI",
+    "diagnosis_accepted": []
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P regolari davanti a ogni QRS. Nelle periferiche le P sono piccole per i bassi voltaggi, ma si vedono bene nella striscia in II.",
+    "heart_rate": "11 QRS in 10 secondi, cioè circa 66/min; con il calibro l'R-R è di circa 920 ms, cioè 65 bpm.",
+    "axis": "I complessi nelle periferiche sono molto piccoli e il cardiologo che ha refertato questo ECG ha scritto 'asse difficile da stabilire'. L'algoritmo automatico stima circa -40°, quindi accetto sia 'Indeterminato' sia 'Deviazione assiale sinistra'. In questo caso l'asse non cambia la diagnosi.",
+    "pr": "PR di circa 160 ms: normale.",
+    "qrs": "QRS di 102 ms: non è un blocco di branca completo, che richiede almeno 120 ms. È importante perché con un blocco di branca sinistra i criteri per lo STEMI sarebbero diversi.",
+    "st_t": "Il reperto chiave è il sopraslivellamento ST da V1 a V5 (fino a circa 5 mm in V3-V4). Le soglie al punto J sono 2 mm in V2-V3 per un uomo sopra i 40 anni e 1 mm nelle altre derivazioni, in almeno due derivazioni contigue. Le T con parte finale negativa in V2-V5 completano il quadro; segnalarle dà il punteggio pieno, ma anche il solo sopraslivellamento è corretto.",
+    "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore): sopraslivellamento in derivazioni contigue sopra le soglie, con QS in V1-V3, in un paziente con dolore toracico. Secondo le linee guida ESC 2023 richiede la riperfusione immediata."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "aha-ecg-3",
+      "litfl-axis",
+      "litfl-lowv"
+    ],
+    "pr": [
+      "aha-ecg-2"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "esc-acs-2023"
+    ],
+    "st_t": [
+      "aha-ecg-6",
+      "udmi-4",
+      "litfl-st",
+      "litfl-ant-mi"
+    ],
+    "diagnosis": [
+      "esc-acs-2023",
+      "udmi-4",
+      "aha-ecg-6",
+      "litfl-ant-mi"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "st_up": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Record PTB-XL validato (ASMI/ALMI, infarction_stadium1 = Stadium I). Misure da PTB-XL+ (GE 12SL). Storia clinica ricostruita. Testi da revisionare."
+  },
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia)",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  }
+}
