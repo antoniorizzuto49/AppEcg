@@ -127,11 +127,19 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results }: Pr
 
       <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur">
         {locked ? (
-          <button type="button" onClick={onReset} className="h-11 flex-1 rounded-lg bg-slate-800 font-semibold text-white hover:bg-slate-900">
+          <button
+            key="reset"
+            type="button"
+            onClick={(e) => {
+              // senza preventDefault il clic, finito il re-render, invierebbe il form vuoto
+              e.preventDefault();
+              onReset();
+            }}
+            className="h-11 flex-1 rounded-lg bg-slate-800 font-semibold text-white hover:bg-slate-900">
             Riprova questo caso
           </button>
         ) : (
-          <button type="submit" className="h-11 flex-1 rounded-lg bg-red-700 font-semibold text-white hover:bg-red-800">
+          <button key="submit" type="submit" className="h-11 flex-1 rounded-lg bg-red-700 font-semibold text-white hover:bg-red-800">
             Verifica referto
           </button>
         )}

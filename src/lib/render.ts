@@ -89,17 +89,22 @@ function drawGrid(ctx: CanvasRenderingContext2D, width: number, height: number, 
   const firstMmY = Math.max(0, Math.floor((y0 - v.offsetY) / v.scale));
   const lastMmY = Math.min(PAPER_HEIGHT_MM, Math.ceil((y1 - v.offsetY) / v.scale));
 
+  // Allineamento al pixel del dispositivo per linee nitide: floor + 0,5 sposta la linea di
+  // al massimo mezzo pixel fisico, in entrambe le direzioni (nessuno spostamento sistematico
+  // rispetto al tracciato, che non viene arrotondato).
+  const d = ctx.getTransform?.().a || 1;
+  const snap = (px: number) => (Math.floor(px * d) + 0.5) / d;
   const drawLines = (step: number, color: string, lineWidth: number, skipEvery?: number) => {
     ctx.beginPath();
     for (let mm = Math.ceil(firstMmX / step) * step; mm <= lastMmX; mm += step) {
       if (skipEvery && mm % skipEvery === 0) continue;
-      const x = Math.round(toScreenX(v, mm)) + 0.5;
+      const x = snap(toScreenX(v, mm));
       ctx.moveTo(x, y0);
       ctx.lineTo(x, y1);
     }
     for (let mm = Math.ceil(firstMmY / step) * step; mm <= lastMmY; mm += step) {
       if (skipEvery && mm % skipEvery === 0) continue;
-      const y = Math.round(toScreenY(v, mm)) + 0.5;
+      const y = snap(toScreenY(v, mm));
       ctx.moveTo(x0, y);
       ctx.lineTo(x1, y);
     }
