@@ -163,7 +163,8 @@
     "controlli": [
       "Etichetta PTB-XL AFLT: {'AFLT': 100.0} (validata da cardiologo: True)",
       "Referto originale: vorhofflattern mit wechselnder Überleitung llt t zeitweise spitz in v2-v4",
-      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: ST sottoslivellato di 0,5-1 mm in V3, V4, V5 (12SL), giudicato non significativo dal cardiologo"
     ]
   },
   "review": {

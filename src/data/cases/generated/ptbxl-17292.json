@@ -41,7 +41,7 @@
     "qrs_complex": "Stretto (90 ms)",
     "st_t_changes": "Nessuna alterazione significativa",
     "qtc_ms": "Circa 438 ms (Bazett), sovrastimato da Bazett a frequenze sopra 100",
-    "primary_diagnosis": "Tachicardia sinusale"
+    "primary_diagnosis": "Tachicardia sinusale; inoltre alterazioni aspecifiche st-t"
   },
   "didactic_explanation": {
     "key_findings": [
@@ -67,8 +67,16 @@
       "normale"
     ],
     "diagnosis": "STACH",
+    "diagnosis_also": [
+      "NDT"
+    ],
     "axis_accepted": [
       "normale"
+    ],
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
     ]
   },
   "field_feedback": {
@@ -77,8 +85,8 @@
     "axis": "L'asse QRS stimato è di circa 95°, cioè oltre +90°: deviazione assiale destra. Il segno rapido: QRS prevalentemente negativo in I e positivo in aVF. Il valore è vicino al limite tra due categorie, quindi accetto entrambe.",
     "pr": "PR di circa 136 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
     "qrs": "QRS di circa 90 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
-    "st_t": "Nessuna alterazione significativa della ripolarizzazione. Con frequenze alte le onde P possono avvicinarsi alla T precedente: non scambiarle per alterazioni della T.",
-    "diagnosis": "Tachicardia sinusale (frequenza sopra 100 bpm con ritmo sinusale). Quasi sempre è una risposta a una causa (febbre, dolore, disidratazione, ansia, anemia): nel referto va indicata, in clinica va cercata la causa."
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione. Con frequenze alte le onde P possono avvicinarsi alla T precedente: non scambiarle per alterazioni della T. In questo tracciato però ci sono anche alterazioni minori (ST sottoslivellato di 0,5-1 mm in V3, V4, V5, V6 (12SL), giudicato non significativo dal cardiologo): descriverle non è un errore.",
+    "diagnosis": "Tachicardia sinusale (frequenza sopra 100 bpm con ritmo sinusale). Quasi sempre è una risposta a una causa (febbre, dolore, disidratazione, ansia, anemia): nel referto va indicata, in clinica va cercata la causa. Nello stesso tracciato sono presenti anche: Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -138,7 +146,9 @@
     "controlli": [
       "Etichetta PTB-XL STACH: {'NORM': 80.0, 'STACH': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinustachykardie rechtstyp sonst normales ekg 4.46                          unbestÄtigter bericht",
-      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: NDT",
+      "Ripolarizzazione: ST sottoslivellato di 0,5-1 mm in V3, V4, V5, V6 (12SL), giudicato non significativo dal cardiologo"
     ]
   },
   "review": {

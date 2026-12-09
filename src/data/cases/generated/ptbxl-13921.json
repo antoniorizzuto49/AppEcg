@@ -41,7 +41,7 @@
     "qrs_complex": "Stretto (100 ms)",
     "st_t_changes": "Nessuna alterazione significativa",
     "qtc_ms": "Circa 455 ms (Bazett)",
-    "primary_diagnosis": "Emiblocco anteriore sinistro"
+    "primary_diagnosis": "Emiblocco anteriore sinistro; inoltre alterazioni aspecifiche st-t"
   },
   "didactic_explanation": {
     "key_findings": [
@@ -69,6 +69,9 @@
       "normale"
     ],
     "diagnosis": "LAFB",
+    "diagnosis_also": [
+      "NDT"
+    ],
     "st_t_accepted": [
       [
         "inversione_t"
@@ -82,7 +85,7 @@
     "pr": "PR di circa 172 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
     "qrs": "QRS di circa 100 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Nessuna alterazione significativa della ripolarizzazione. In questo tracciato però ci sono anche alterazioni minori (alterazioni della T citate nel referto originale): descriverle non è un errore.",
-    "diagnosis": "Emiblocco anteriore sinistro: asse tra -45° e -90°, qR in I e aVL, rS in II, III e aVF, QRS sotto i 120 ms."
+    "diagnosis": "Emiblocco anteriore sinistro: asse tra -45° e -90°, qR in I e aVL, rS in II, III e aVF, QRS sotto i 120 ms. Nello stesso tracciato sono presenti anche: Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -147,6 +150,7 @@
       "Etichetta PTB-XL LAFB: {'LAFB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinusrhythmus ueberdrehter linkstyp r-s #bergang in v ableitungen nach links verschoben linksanteriorer hemiblock t neg in v1-2",
       "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: NDT",
       "Ripolarizzazione: alterazioni della T citate nel referto originale"
     ]
   },

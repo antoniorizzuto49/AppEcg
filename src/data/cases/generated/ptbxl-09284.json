@@ -184,7 +184,7 @@
       "Etichetta PTB-XL CLBBB: {'CLBBB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinusrhythmus lagetyp normal linksschenkelblock",
       "Misure 12SL coerenti con la diagnosi (criteri in select())",
-      "Ripolarizzazione: T negativa ≥1 mm in I, V6 (12SL)"
+      "Ripolarizzazione: T negativa ≥1 mm in I, V6 (12SL); ST sottoslivellato di 0,5-1 mm in I, II, V5, V6 (12SL), giudicato non significativo dal cardiologo"
     ]
   },
   "review": {

@@ -1,0 +1,3231 @@
+{
+ "ptbxl-00178": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "73",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.18, II +1.04, aVF +0.97 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-12632": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "103",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.58, II +0.58, aVF +0.30 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "AFIB",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-19067": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.13, II -0.06, aVF -0.07 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-00330": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "64",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.64, II +1.01, aVF +0.83 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-00338": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.82, II +0.18, aVF -0.56 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-00389": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "74",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.45, II +0.71, aVF +0.45 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-00827": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "97",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "94",
+   "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.57, II +0.40, aVF +0.18 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-00866": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "89",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.55, II +0.71, aVF +0.39 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-01005": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.23, II -0.27, aVF -0.42 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-01773": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.80, II +0.43, aVF +0.10 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-02076": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.84, II +1.33, aVF +0.23 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LVH",
+    "SBRAD"
+   ],
+   "why": "FC 62 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-02277": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "114",
+   "why": "19 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "110",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.34, II +0.72, aVF +0.60 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-02329": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "49",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "50",
+   "why": "1500 / 30 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.30, II +0.77, aVF +0.62 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-02430": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "42",
+   "why": "7 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "47",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.12, II +0.51, aVF +0.37 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-02452": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "106",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.06, II +0.53, aVF +0.00 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "STACH",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-02940": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.51, II +0.33, aVF -0.14 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-03105": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "67",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "68",
+   "why": "1500 / 22 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.74, II +1.20, aVF +0.83 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-03155": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "1500 / 26 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.23, II +0.20, aVF -0.03 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CRBBB",
+    "SBRAD"
+   ],
+   "why": "FC 58 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-03252": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "63",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.65, II +0.98, aVF +0.22 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-03306": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "144",
+   "why": "24 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "138",
+   "why": "23 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "142",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.58, II +1.07, aVF +0.78 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-03496": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "73",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.01, II +0.58, aVF +0.07 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "1AVB",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-03507": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "50",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "50",
+   "why": "1500 / 30 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.50, II +0.35, aVF +0.03 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-03941": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "42",
+   "why": "7 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "43",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "43",
+   "why": "1500 / 35 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.45, II +0.48, aVF +0.15 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-03975": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "61",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.67, II +1.02, aVF +0.25 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LVH",
+    "SBRAD"
+   ],
+   "why": "FC 61 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-04347": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "68",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "68",
+   "why": "1500 / 22 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.00, II +1.34, aVF +0.81 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-04387": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "1500 / 28 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.65, II +0.65, aVF +0.32 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "1AVB",
+    "SBRAD"
+   ],
+   "why": "FC 54 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-04440": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "85",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "83",
+   "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.70, II +0.37, aVF +0.02 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "1AVB",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-04474": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "42",
+   "why": "7 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "1500 / 31 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.56, II +0.75, aVF +0.49 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-04619": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.25, II -0.31, aVF -0.41 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-06152": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "77",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.88, II +0.34, aVF -0.29 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-06179": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "114",
+   "why": "19 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.44, II +0.78, aVF +0.64 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-06727": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "64",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.93, II +0.99, aVF +0.49 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-07079": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "94",
+   "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.37, II +0.90, aVF +0.72 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "1AVB",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-07127": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "109",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.31, II +0.37, aVF +0.24 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-08049": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "86",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "83",
+   "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.68, II +1.37, aVF +0.89 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-08075": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "91",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "94",
+   "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.65, II +1.06, aVF -0.07 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-08215": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "81",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.41, II +0.19, aVF -0.03 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-08456": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "83",
+   "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +2.55, II +1.66, aVF +0.38 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-09108": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "55",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "1500 / 28 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.60, II +0.48, aVF +0.21 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "1AVB",
+    "SBRAD"
+   ],
+   "why": "FC 55 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-09284": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "76",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.42, II +0.54, aVF +0.32 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-09657": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.42, II +0.52, aVF +0.37 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "1AVB",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-09751": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "88",
+   "why": "1500 / 17 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.44, II -0.43, aVF -0.52 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LAFB",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-10016": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "106",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.55, II +1.42, aVF +1.16 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "STACH",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-10160": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "132",
+   "why": "22 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "138",
+   "why": "23 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "135",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.68, II +0.43, aVF +0.05 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-10956": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "50",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "50",
+   "why": "1500 / 30 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.85, II +0.87, aVF +0.48 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-11174": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "82",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "83",
+   "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.79, II -0.07, aVF -0.45 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-11353": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.52, II +0.42, aVF +0.09 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-11364": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "70",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.54, II +0.46, aVF +0.25 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-11727": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.88, II +1.30, aVF +0.84 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-11731": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "106",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.20, II +0.66, aVF +0.55 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-11940": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "67",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "68",
+   "why": "1500 / 22 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.66, II +0.15, aVF -0.08 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "AMI",
+    "1AVB"
+   ],
+   "why": "PR 214 ms (al limite o sopra 200)"
+  }
+ ],
+ "ptbxl-11944": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.66, II +0.16, aVF -0.08 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "AMI",
+    "SBRAD"
+   ],
+   "why": "FC 61 (al limite o sotto 60)"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "AMI",
+    "1AVB"
+   ],
+   "why": "PR 192 ms (al limite o sopra 200)"
+  }
+ ],
+ "ptbxl-11978": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "1500 / 26 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.32, II -0.08, aVF -0.10 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CRBBB",
+    "SBRAD"
+   ],
+   "why": "FC 58 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-12147": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "98",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.39, II +0.15, aVF -0.01 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-12627": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "1500 / 25 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.51, II +0.33, aVF +0.04 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CRBBB",
+    "SBRAD"
+   ],
+   "why": "FC 60 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-12781": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "59",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "1500 / 25 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.54, II +0.35, aVF -0.38 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LVH",
+    "SBRAD"
+   ],
+   "why": "FC 59 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-12899": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.00, II +0.85, aVF +0.62 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-12902": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "88",
+   "why": "1500 / 17 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "destra",
+   "why": "quadranti: QRS netto I -0.20, II +0.60, aVF +0.85 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-12986": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "144",
+   "why": "24 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "150",
+   "why": "25 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "151",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "indeterminato",
+   "why": "quadranti: QRS netto I -0.03, II -0.54, aVF -0.54 mV"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I -0.03, II -0.54, aVF -0.54 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-13441": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "indeterminato",
+   "why": "quadranti: QRS netto I +0.05, II +0.15, aVF -0.02 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-13807": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "70",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.90, II +0.29, aVF -0.13 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-13911": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "64",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.32, II +0.77, aVF +0.62 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-13921": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "91",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "94",
+   "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.24, II -0.20, aVF -0.35 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-13976": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "105",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.40, II +0.20, aVF +0.01 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-14788": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "1500 / 25 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.04, II +0.69, aVF +0.12 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LVH",
+    "SBRAD"
+   ],
+   "why": "FC 60 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-14822": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "68",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "68",
+   "why": "1500 / 22 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.55, II -0.38, aVF -0.57 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-14878": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "77",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.23, II +1.16, aVF +0.89 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-15438": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "74",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.81, II +0.28, aVF -0.37 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-15932": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "49",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "50",
+   "why": "1500 / 30 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.36, II +1.32, aVF +1.14 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-16100": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.10, II +0.62, aVF +0.12 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CLBBB",
+    "SBRAD"
+   ],
+   "why": "FC 61 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-16134": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "100",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "100",
+   "why": "1500 / 15 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.22, II -0.28, aVF -0.29 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LAFB",
+    "STACH"
+   ],
+   "why": "FC 100 (al limite o sopra 100)"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LAFB",
+    "1AVB"
+   ],
+   "why": "PR 204 ms (al limite o sopra 200)"
+  }
+ ],
+ "ptbxl-16182": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "93",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "94",
+   "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.96, II +0.82, aVF +0.33 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LVH",
+    "1AVB"
+   ],
+   "why": "PR 204 ms (al limite o sopra 200)"
+  }
+ ],
+ "ptbxl-16265": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.54, II +1.00, aVF +0.70 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-16531": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.40, II -0.41, aVF -0.49 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-17194": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "71",
+   "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.51, II +0.22, aVF +0.08 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-17292": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "102",
+   "why": "17 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "108",
+   "why": "18 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "106",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "107",
+   "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "destra",
+   "why": "quadranti: QRS netto I -0.17, II +0.71, aVF +0.67 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "STACH",
+    "NDT"
+   ],
+   "why": "alterazioni ST-T misurate: sotto_st"
+  }
+ ],
+ "ptbxl-17794": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "76",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.65, II -0.07, aVF -0.33 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-17953": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "1500 / 26 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +0.61, II -0.55, aVF -0.66 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LAFB",
+    "SBRAD"
+   ],
+   "why": "FC 58 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-18376": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "61",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +1.00, II +0.13, aVF -0.66 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CLBBB",
+    "SBRAD"
+   ],
+   "why": "FC 61 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-18472": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "52",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "52",
+   "why": "1500 / 29 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.44, II +0.71, aVF +0.54 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-18611": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "64",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "62",
+   "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.34, II +0.87, aVF +0.70 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-18640": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "74",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "75",
+   "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.43, II +1.29, aVF +1.09 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-19424": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "48",
+   "why": "8 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "42",
+   "why": "7 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "44",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "44",
+   "why": "1500 / 34 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.25, II +0.29, aVF +0.17 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-20139": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "83",
+   "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.15, II +1.24, aVF +1.16 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sopra_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "AMI",
+    "1AVB"
+   ],
+   "why": "PR 212 ms (al limite o sopra 200)"
+  }
+ ],
+ "ptbxl-20189": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "72",
+   "why": "12 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "69",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "68",
+   "why": "1500 / 22 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "sinistra",
+   "why": "quadranti: QRS netto I +1.13, II -0.68, aVF -1.16 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sopra_st",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-20243": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "78",
+   "why": "13 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "84",
+   "why": "14 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "80",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "79",
+   "why": "1500 / 19 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.10, II +0.82, aVF +0.87 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-20248": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "54",
+   "why": "9 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "58",
+   "why": "1500 / 26 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.67, II +0.47, aVF -0.06 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "inversione_t",
+    "sotto_st"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CRBBB",
+    "SBRAD"
+   ],
+   "why": "FC 58 (al limite o sotto 60)"
+  }
+ ],
+ "ptbxl-20889": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "96",
+   "why": "16 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "90",
+   "why": "15 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "93",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "94",
+   "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.50, II +0.74, aVF +0.50 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ]
+}

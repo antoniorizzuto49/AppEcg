@@ -152,7 +152,7 @@
       "Etichetta PTB-XL LVH: {'LVH': 50.0, 'VCLVH': 0.0, 'STD_': 0.0, 'SR': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinus rhythm. voltages are high in chest leads suggesting lvh. st segments are depressed in ii, iii, avf, v4,5,6. this may be due to lv strain or ischaemia.",
       "Misure 12SL coerenti con la diagnosi (criteri in select())",
-      "Ripolarizzazione: sottoslivellamento ST citato nel referto originale; alterazioni aspecifiche del tratto ST secondo il 12SL",
+      "Ripolarizzazione: ST sottoslivellato di 0,5-1 mm in II, III, aVF, V4, V5, V6 (12SL), giudicato non significativo dal cardiologo; sottoslivellamento ST citato nel referto originale; alterazioni aspecifiche del tratto ST secondo il 12SL",
       "Pattern da sovraccarico ventricolare sinistro: chiave ST-T adattata"
     ]
   },

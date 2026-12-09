@@ -125,3 +125,19 @@ Scelti con criteri più severi: validati da cardiologo, nessuna seconda lettura,
 Totale casi ora: 88 (47 nuovi).
 
 Ogni caso generato contiene anche il campo `audit` con i controlli fatti (etichetta, referto, diagnosi associate, ripolarizzazione).
+
+## Falsi errori (seconda verifica, 9 dicembre 2026)
+
+Per ogni caso `pipeline/ptbxl/alternative_answers.py` ricava dal tracciato, senza guardare la chiave, le risposte che darebbe un refertatore esperto misurando da sé: frequenza contata in 10 s (±1 complesso), da RR medio e da quadratini; asse con il metodo dei quadranti; ST-T dalle soglie della definizione universale in due derivazioni contigue; diagnosi associate misurabili (bradi/tachicardia, BAV I, voltaggi da ipertrofia, emiblocco, estensione laterale, alterazioni aspecifiche ST-T). Il test `src/lib/falseErrors.test.ts` (553 risposte) controlla che nessuna sia segnata sbagliata.
+
+Falsi errori trovati e corretti: 27, in 20 casi.
+
+| Tipo | Casi |
+|---|---|
+| Frequenza al limite (57-63 o 97-103 bpm): bradicardia o tachicardia sinusale aggiunta segnata sbagliata | 02076, 03975, 11944, 12627, 14788, 16100, 16134, 18376 |
+| PR al limite (191-200 ms): BAV I aggiunto segnato sbagliato | 11944 |
+| Sottoslivellamento ST di 0,5-1 mm in due derivazioni contigue: descriverlo era segnato sbagliato | 02452, 03496, 04347, 04440, 07079, 12632, 12781, 17292 |
+| Stesse alterazioni: "alterazioni aspecifiche ST-T" aggiunta alla diagnosi segnata sbagliata | 02452, 03496, 04440, 07079, 09657, 09751, 10016, 12632, 17292 |
+| Asse che il cardiologo giudica "difficile da stabilire": "Indeterminato" segnato sbagliato | 13441 |
+
+Limiti: PR (tolleranza ±10 ms), durata del QRS e ritmo non sono simulati con metodi alternativi; le soglie restano quelle delle fonti citate.

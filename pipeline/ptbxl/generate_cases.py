@@ -62,6 +62,9 @@ def norm_axis(deg):
 
 # Derivazioni in cui una T negativa non è di per sé patologica
 T_EXEMPT = {"aVR", "III", "V1"}
+# Derivazioni contigue: ordine di Cabrera per le periferiche, ordine naturale per le precordiali
+CONTIG = [("aVL", "I"), ("I", "II"), ("II", "aVF"), ("aVF", "III"),
+          ("V1", "V2"), ("V2", "V3"), ("V3", "V4"), ("V4", "V5"), ("V5", "V6"), ("V6", "I")]
 LATERAL = ["I", "aVL", "V5", "V6"]
 REPORT_T = re.compile(r"t[- ]?(neg|abnorm|abflach|ver[aä]nder|wave|inver|flat)|abnormales? t\b|repolari|t-v[aå]g", re.I)
 REPORT_STD = re.compile(r"st[- ]?(senkung|depress|s[aä]nkning)|st segments are depressed", re.I)
@@ -89,6 +92,12 @@ def repol_findings(f, report: str, stm: list[str] = ()) -> dict[str, list[str]]:
     std = [l for l in LEADS if l != "aVR" and f[f"ST_Amp_{l}"] <= -0.1]
     if len(std) >= 2:
         out.setdefault("sotto_st", []).append("ST sottoslivellato ≥1 mm in " + ", ".join(std) + " (12SL)")
+    # Soglia della definizione universale di infarto: 0,5 mm in due derivazioni contigue
+    mild = sorted({l for a, b in CONTIG for l in (a, b)
+                   if all(x != "aVR" and f[f"ST_Amp_{x}"] <= -0.05 for x in (a, b))}, key=LEADS.index)
+    if mild and not std[1:]:
+        out.setdefault("sotto_st", []).append("ST sottoslivellato di 0,5-1 mm in " + ", ".join(mild)
+                                              + " (12SL), giudicato non significativo dal cardiologo")
     if REPORT_STD.search(report):
         out.setdefault("sotto_st", []).append("sottoslivellamento ST citato nel referto originale")
     if STM_STD & set(stm):
@@ -323,7 +332,14 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
     # Asse: categoria dalla misura, con tolleranza di 10° vicino ai limiti
     axis = axis_category(ax)
     axis_acc = sorted({axis_category(ax + d) for d in (-10, 10)} - {axis, None})
-    axis_fb = fill(GENERIC_FEEDBACK["axis"][axis]) + (GENERIC_FEEDBACK["axis_border"] if axis_acc else "")
+    # Il cardiologo stesso scrive che l'asse è difficile da stabilire
+    hard_axis = bool(re.search(r"schwierig bestimmbare|indeterminate axis", str(row.report), re.I))
+    if hard_axis and axis != "indeterminato":
+        axis_acc = sorted(set(axis_acc) | {"indeterminato"})
+    border = {axis_category(ax + d) for d in (-10, 10)} - {axis, None}
+    axis_fb = fill(GENERIC_FEEDBACK["axis"][axis]) + (GENERIC_FEEDBACK["axis_border"] if border else "") + (
+        " Il cardiologo che ha refertato il tracciato lo giudica difficile da stabilire (derivazioni quasi"
+        " isodifasiche), quindi accetto anche 'Indeterminato'." if hard_axis and axis != "indeterminato" else "")
 
     # PR: non valutabile senza P organizzate; altrimenti categoria con tolleranza di 10 ms
     if t["rhythm"] in ("fa", "flutter") or pr is None:
@@ -339,12 +355,14 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
 
     # Altre diagnosi vere nello stesso tracciato: sceglierle insieme alla principale non è un errore.
     also: dict[str, str] = {}
-    if sinus and hr < 60 and key != "SBRAD":
-        also["SBRAD"] = f"frequenza sinusale di {hr} bpm, sotto 60"
-    if sinus and hr > 100 and key != "STACH":
-        also["STACH"] = f"frequenza sinusale di {hr} bpm, sopra 100"
-    if sinus and pr is not None and pr > 200 and key != "1AVB":
-        also["1AVB"] = f"PR di {pr} ms, oltre 200"
+    # Vicino alle soglie (±3 bpm, ±10 ms) chi misura poco diversamente arriva all'altra
+    # conclusione senza sbagliare: le diagnosi al limite sono accettate come aggiuntive.
+    if sinus and hr < 63 and key != "SBRAD":
+        also["SBRAD"] = f"frequenza sinusale di {hr} bpm, " + ("sotto 60" if hr < 60 else "al limite dei 60")
+    if sinus and hr > 97 and key != "STACH":
+        also["STACH"] = f"frequenza sinusale di {hr} bpm, " + ("sopra 100" if hr > 100 else "al limite dei 100")
+    if sinus and pr is not None and pr > 190 and key != "1AVB":
+        also["1AVB"] = f"PR di {pr} ms, " + ("oltre 200" if pr > 200 else "al limite dei 200")
     elif sinus and "LPR" in codes and key != "1AVB":
         also["1AVB"] = "PR allungato secondo il referto del cardiologo"
     for code, label in [("LAFB", "LAFB"), ("CRBBB", "CRBBB"), ("CLBBB", "CLBBB"), ("NDT", "NDT")]:
@@ -352,6 +370,10 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
             also[code] = f"codice {label} nell'etichetta PTB-XL"
     if ("LVH" in codes or "VCLVH" in codes) and key != "LVH":
         also["LVH"] = "criteri di voltaggio per ipertrofia nell'etichetta PTB-XL"
+    elif key != "LVH" and qrs < 120 and sokolow(f) >= 3.5:
+        also["LVH"] = f"criteri di voltaggio presenti (Sokolow-Lyon circa {sokolow(f) * 10:.0f} mm)"
+    if key not in ("LAFB", "IMI") and "LAFB" not in also and qrs < 120 and -90 <= ax <= -45:
+        also["LAFB"] = f"asse di circa {ax}° con QRS stretto"
     if key == "AMI" and ("ALMI" in codes or "LMI" in codes):
         also["LMI"] = "infarto anterolaterale (ALMI) nell'etichetta PTB-XL"
     if key == "IMI" and ("ILMI" in codes or "LMI" in codes):
@@ -379,6 +401,8 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
         found = sorted(repol)
         combos = [list(c) for n in range(1, len(found) + 1) for c in itertools.combinations(found, n)]
         st_accepted = st_accepted + [c for c in combos if c not in st_accepted]
+        if key != "NORM" and "NDT" not in also:
+            also["NDT"] = "alterazioni minori della ripolarizzazione documentate"
         st_fb += (" In questo tracciato però ci sono anche alterazioni minori (" + "; ".join(sum(repol.values(), []))
                   + "): descriverle non è un errore.")
     hr_fb = fill(GENERIC_FEEDBACK["heart_rate_irregular" if irregular else "heart_rate"])

@@ -41,7 +41,7 @@
     "qrs_complex": "Largo, morfologia da blocco di branca destra (134 ms)",
     "st_t_changes": "Alterazioni secondarie al blocco di branca (T negative in V1-V3)",
     "qtc_ms": "Circa 440 ms (Bazett)",
-    "primary_diagnosis": "Blocco di branca destra completo"
+    "primary_diagnosis": "Blocco di branca destra completo; inoltre bradicardia sinusale"
   },
   "didactic_explanation": {
     "key_findings": [
@@ -68,6 +68,9 @@
       "normale"
     ],
     "diagnosis": "CRBBB",
+    "diagnosis_also": [
+      "SBRAD"
+    ],
     "st_t_accepted": [
       [
         "sopra_st"
@@ -104,7 +107,7 @@
     "pr": "PR di circa 168 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
     "qrs": "QRS di circa 134 ms (almeno 120 ms) con aspetto rSR' in V1 e S larga in I e V6: blocco di branca destra completo.",
     "st_t": "Nel blocco di branca destra la T è spesso negativa in V1-V3: è un'alterazione secondaria al disturbo di conduzione, non un segno di ischemia. Accetto sia 'Normale' (nessuna alterazione primaria) sia la descrizione delle alterazioni secondarie.",
-    "diagnosis": "Blocco di branca destra completo: QRS di almeno 120 ms, rSR' in V1-V2 e S larga in I e V6."
+    "diagnosis": "Blocco di branca destra completo: QRS di almeno 120 ms, rSR' in V1-V2 e S larga in I e V6. Nello stesso tracciato sono presenti anche: Bradicardia sinusale (frequenza sinusale di 60 bpm, al limite dei 60). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -169,6 +172,7 @@
       "Etichetta PTB-XL CRBBB: {'CRBBB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinusrhythmus linkstyp rechtsschenkelblock pathologisch",
       "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: SBRAD",
       "Ripolarizzazione: T negativa ≥1 mm in V2 (12SL)"
     ]
   },

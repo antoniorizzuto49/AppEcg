@@ -70,7 +70,15 @@
       "normale"
     ],
     "diagnosis": "AFIB",
-    "diagnosis_accepted": []
+    "diagnosis_accepted": [],
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
+    ],
+    "diagnosis_also": [
+      "NDT"
+    ]
   },
   "field_feedback": {
     "rhythm": "Fibrillazione atriale: R-R irregolarmente irregolari e assenza di onde P distinte. Le linee guida ESC 2024 richiedono proprio questi due elementi su un ECG a 12 derivazioni (o su una registrazione di almeno 30 secondi) per porre la diagnosi.",
@@ -78,8 +86,8 @@
     "axis": "QRS positivo in I e in aVF: asse normale (circa +20°). I voltaggi bassi nelle periferiche rendono la stima meno immediata, ma il quadrante è chiaro.",
     "pr": "Senza onde P non esiste un PR: la risposta corretta è 'Non valutabile'. Segnare 'Normale' è un errore tipico di chi compila la checklist in automatico.",
     "qrs": "QRS stretto (80 ms). Una FA con QRS largo farebbe pensare a blocco di branca, conduzione aberrante o pre-eccitazione.",
-    "st_t": "Nessuna alterazione significativa della ripolarizzazione: il tratto ST resta vicino alla linea isoelettrica in tutte le derivazioni.",
-    "diagnosis": "Fibrillazione atriale con risposta ventricolare elevata (circa 100/min). Nella pratica si valuta subito anche il rischio tromboembolico, che le linee guida ESC 2024 stimano con il punteggio CHA2DS2-VA."
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione: il tratto ST resta vicino alla linea isoelettrica in tutte le derivazioni. Le misure automatiche trovano un sottoslivellamento di circa 0,5 mm in alcune derivazioni contigue, che il cardiologo non ha giudicato significativo: descriverlo non è un errore.",
+    "diagnosis": "Fibrillazione atriale con risposta ventricolare elevata (circa 100/min). Nella pratica si valuta subito anche il rischio tromboembolico, che le linee guida ESC 2024 stimano con il punteggio CHA2DS2-VA. Indicare anche 'alterazioni aspecifiche ST-T' per il lieve sottoslivellamento non è un errore."
   },
   "field_sources": {
     "rhythm": [

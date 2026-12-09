@@ -41,7 +41,7 @@
     "qrs_complex": "Stretto (90 ms)",
     "st_t_changes": "Nessuna alterazione significativa",
     "qtc_ms": "Circa 440 ms (Bazett)",
-    "primary_diagnosis": "Blocco atrioventricolare di I grado"
+    "primary_diagnosis": "Blocco atrioventricolare di I grado; inoltre alterazioni aspecifiche st-t"
   },
   "didactic_explanation": {
     "key_findings": [
@@ -65,7 +65,15 @@
     "st_t": [
       "normale"
     ],
-    "diagnosis": "1AVB"
+    "diagnosis": "1AVB",
+    "diagnosis_also": [
+      "NDT"
+    ],
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P sinusali regolari, ognuna seguita da un QRS.",
@@ -73,8 +81,8 @@
     "axis": "L'asse QRS stimato è di circa 5°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
     "pr": "PR di circa 320 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
     "qrs": "QRS di circa 90 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
-    "st_t": "Nessuna alterazione significativa della ripolarizzazione.",
-    "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso."
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione. In questo tracciato però ci sono anche alterazioni minori (ST sottoslivellato di 0,5-1 mm in V3, V4 (12SL), giudicato non significativo dal cardiologo): descriverle non è un errore.",
+    "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso. Nello stesso tracciato sono presenti anche: Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -134,7 +142,9 @@
     "controlli": [
       "Etichetta PTB-XL 1AVB: {'1AVB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinusrhythmus a-v block i verdacht auf p-sinistrocardiale lagetyp normal",
-      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: NDT",
+      "Ripolarizzazione: ST sottoslivellato di 0,5-1 mm in V3, V4 (12SL), giudicato non significativo dal cardiologo"
     ]
   },
   "review": {

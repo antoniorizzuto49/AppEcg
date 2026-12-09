@@ -68,6 +68,9 @@
       "normale"
     ],
     "diagnosis": "CRBBB",
+    "axis_accepted": [
+      "indeterminato"
+    ],
     "st_t_accepted": [
       [
         "sopra_st"
@@ -100,7 +103,7 @@
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 12) e moltiplica per 6, oppure misura un R-R con il calibro (circa 845 ms). L'algoritmo automatico misura 71 bpm.",
-    "axis": "L'asse QRS stimato è di circa -7°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "axis": "L'asse QRS stimato è di circa -7°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II. Il cardiologo che ha refertato il tracciato lo giudica difficile da stabilire (derivazioni quasi isodifasiche), quindi accetto anche 'Indeterminato'.",
     "pr": "PR di circa 142 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
     "qrs": "QRS di circa 138 ms (almeno 120 ms) con aspetto rSR' in V1 e S larga in I e V6: blocco di branca destra completo.",
     "st_t": "Nel blocco di branca destra la T è spesso negativa in V1-V3: è un'alterazione secondaria al disturbo di conduzione, non un segno di ischemia. Accetto sia 'Normale' (nessuna alterazione primaria) sia la descrizione delle alterazioni secondarie.",

@@ -40,7 +40,7 @@
     "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
     "pr_interval_ms": "158 ms",
     "qrs_complex": "Stretto (90 ms)",
-    "st_t_changes": "Nessuna alterazione primaria segnalata",
+    "st_t_changes": "Pattern da sovraccarico: T negative e ST sottoslivellato nelle derivazioni laterali",
     "qtc_ms": "Circa 419 ms (Bazett)",
     "primary_diagnosis": "Ipertrofia ventricolare sinistra (criteri di voltaggio); inoltre bradicardia sinusale"
   },
@@ -67,7 +67,7 @@
     "pr": "normale",
     "qrs": "stretto",
     "st_t": [
-      "normale"
+      "sotto_st"
     ],
     "diagnosis": "LVH",
     "diagnosis_also": [
@@ -75,11 +75,10 @@
     ],
     "st_t_accepted": [
       [
-        "inversione_t"
+        "sotto_st"
       ],
       [
-        "sotto_st",
-        "inversione_t"
+        "normale"
       ]
     ]
   },
@@ -89,7 +88,7 @@
     "axis": "L'asse QRS stimato è di circa -17°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
     "pr": "PR di circa 158 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
     "qrs": "QRS di circa 90 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
-    "st_t": "Il cardiologo non ha segnalato alterazioni della ripolarizzazione. Nell'ipertrofia può comparire il pattern da sovraccarico (ST sottoslivellato e T negativa asimmetrica in V5-V6), per questo accetto anche quella descrizione.",
+    "st_t": "Qui c'è il pattern da sovraccarico (strain): T negative asimmetriche, a volte con ST lievemente sottoslivellato, nelle derivazioni laterali (I, aVL, V5-V6). È un'alterazione secondaria all'ipertrofia, ma va descritta. Qui le alterazioni sono descritte nel referto originale ma restano sotto 1 mm nelle misure automatiche, quindi accetto anche 'Normale'.",
     "diagnosis": "Ipertrofia ventricolare sinistra: aumento dei voltaggi del QRS (per esempio con l'indice di Sokolow-Lyon, S in V1 più R in V5 o V6 ≥ 35 mm). I criteri di voltaggio sono specifici ma poco sensibili. Nello stesso tracciato sono presenti anche: Bradicardia sinusale (frequenza sinusale di 59 bpm, sotto 60). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
@@ -152,7 +151,9 @@
       "Etichetta PTB-XL LVH: {'LVH': 80.0, 'VCLVH': 0.0, 'SR': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinus rhythm voltages of left ventricular hypertrophy. otherwise normal.",
       "Misure 12SL coerenti con la diagnosi (criteri in select())",
-      "Diagnosi associate accettate: SBRAD"
+      "Diagnosi associate accettate: SBRAD",
+      "Ripolarizzazione: ST sottoslivellato di 0,5-1 mm in II, III, aVF (12SL), giudicato non significativo dal cardiologo",
+      "Pattern da sovraccarico ventricolare sinistro: chiave ST-T adattata"
     ]
   },
   "review": {
