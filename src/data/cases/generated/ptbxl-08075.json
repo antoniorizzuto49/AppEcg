@@ -93,7 +93,7 @@
     "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS. Nell'infarto inferiore controlla con cura PR e P: bradicardie e blocchi atrioventricolari sono frequenti.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 15) e moltiplica per 6, oppure misura un R-R con il calibro (circa 659 ms). L'algoritmo automatico misura 91 bpm.",
     "axis": "L'asse QRS stimato è di circa 3°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
-    "pr": "PR di circa 128 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è vicino al limite, quindi accetto anche la categoria adiacente.",
+    "pr": "PR di circa 128 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": "QRS di circa 84 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Il reperto chiave è il sopraslivellamento ST in almeno due derivazioni inferiori (II, III, aVF), con soglia di 1 mm al punto J. Spesso c'è un sottoslivellamento speculare in I e aVL: segnalarlo non è un errore, anzi rafforza la diagnosi.",
     "diagnosis": "Infarto inferiore con sopraslivellamento ST (STEMI inferiore). Con un quadro clinico compatibile richiede la riperfusione immediata secondo le linee guida ESC 2023."

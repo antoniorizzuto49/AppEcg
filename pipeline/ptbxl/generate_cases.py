@@ -187,7 +187,7 @@ def select(db: pd.DataFrame, feats: pd.DataFrame, stm: pd.Series) -> dict[str, l
             add("AFLT", diag <= {"NORM"} and rhy == {"AFLT"} and has(s, "FLUT") and between(qrs, 0, 109)
                 and flut_word and not fib_word and "tachycardia" not in rep)
             add("1AVB", diag == {"1AVB"} and sure("1AVB") and rhy <= {"SR", "SBRAD"} and bool(rhy) and has(s, "FAV")
-                and between(pr, 220, 600) and between(qrs, 0, 109))
+                and between(pr, 225, 600) and between(qrs, 0, 109))
             add("CRBBB", diag == {"CRBBB"} and sure("CRBBB") and rhy <= SINUS and bool(rhy) and has(s, "RBBB")
                 and between(qrs, 125, 250) and between(pr, 120, 200))
             add("CLBBB", diag == {"CLBBB"} and sure("CLBBB") and rhy <= SINUS and bool(rhy) and has(s, "LBBB")
@@ -346,7 +346,9 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
         pr_cat, pr_acc = "non_valutabile", []
     else:
         pr_cat = pr_category(pr)
-        pr_acc = sorted({pr_category(pr + d) for d in (-10, 10)} - {pr_cat})
+        # La carta si legge a mezzo quadratino (20 ms): entro 20 ms da una soglia
+        # accetto anche la categoria adiacente
+        pr_acc = sorted({pr_category(pr + d) for d in (-20, 20)} - {pr_cat})
     pr_fb = fill(GENERIC_FEEDBACK["pr"][pr_cat]) + (GENERIC_FEEDBACK["pr_border"] if pr_acc else "")
 
     qrs_cat = {"CRBBB": "largo_bbd", "CLBBB": "largo_bbs"}.get(key, "stretto")
@@ -361,7 +363,7 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
         also["SBRAD"] = f"frequenza sinusale di {hr} bpm, " + ("sotto 60" if hr < 60 else "al limite dei 60")
     if sinus and hr > 97 and key != "STACH":
         also["STACH"] = f"frequenza sinusale di {hr} bpm, " + ("sopra 100" if hr > 100 else "al limite dei 100")
-    if sinus and pr is not None and pr > 190 and key != "1AVB":
+    if sinus and pr is not None and pr > 180 and key != "1AVB":
         also["1AVB"] = f"PR di {pr} ms, " + ("oltre 200" if pr > 200 else "al limite dei 200")
     elif sinus and "LPR" in codes and key != "1AVB":
         also["1AVB"] = "PR allungato secondo il referto del cardiologo"
@@ -378,6 +380,12 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
         also["LMI"] = "infarto anterolaterale (ALMI) nell'etichetta PTB-XL"
     if key == "IMI" and ("ILMI" in codes or "LMI" in codes):
         also["LMI"] = "infarto inferolaterale (ILMI) nell'etichetta PTB-XL"
+
+    # T alte, piatte o assenti nel referto: non sono "inversione", ma la diagnosi di
+    # alterazioni aspecifiche ST-T è corretta
+    if key not in ("NORM", "CRBBB", "CLBBB", "AMI", "IMI") and "NDT" not in also and re.search(
+            r"t (vergr|fehlend|flach|abgeflacht)|t waves? (are )?(flat|tall|peaked)|t abnorm|abnormales t", str(row.report), re.I):
+        also["NDT"] = "alterazioni dell'onda T descritte nel referto originale"
 
     # Ripolarizzazione: la chiave del modello si adatta a ciò che c'è davvero nel tracciato
     st_expected = list(t["st_t"])

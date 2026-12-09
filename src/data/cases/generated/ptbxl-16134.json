@@ -88,10 +88,10 @@
     "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 17) e moltiplica per 6, oppure misura un R-R con il calibro (circa 600 ms). L'algoritmo automatico misura 100 bpm.",
     "axis": "L'asse QRS stimato è di circa -65°, cioè oltre -30°: deviazione assiale sinistra. Il segno rapido: QRS positivo in I ma prevalentemente negativo in II e aVF.",
-    "pr": "PR di circa 204 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS. Il valore è vicino al limite, quindi accetto anche la categoria adiacente.",
+    "pr": "PR di circa 204 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": "QRS di circa 94 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Nessuna alterazione significativa della ripolarizzazione. In questo tracciato però ci sono anche alterazioni minori (T negativa ≥1 mm in aVL (12SL); alterazioni della T citate nel referto originale): descriverle non è un errore.",
-    "diagnosis": "Emiblocco anteriore sinistro: asse tra -45° e -90°, qR in I e aVL, rS in II, III e aVF, QRS sotto i 120 ms. Nello stesso tracciato sono presenti anche: Tachicardia sinusale (frequenza sinusale di 100 bpm, al limite dei 100); BAV di I grado (PR di 204 ms, oltre 200); Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
+    "diagnosis": "Emiblocco anteriore sinistro: asse tra -45° e -90°, qR in I e aVL, rS in II, III e aVF, QRS sotto i 120 ms. Nello stesso tracciato sono presenti anche: Tachicardia sinusale (frequenza sinusale di 100 bpm, al limite dei 100); BAV di I grado (PR di 204 ms, oltre 200); Alterazioni aspecifiche ST-T (alterazioni dell'onda T descritte nel referto originale). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [

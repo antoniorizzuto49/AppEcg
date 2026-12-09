@@ -1,53 +1,53 @@
 {
-  "case_id": "ptbxl-09108",
-  "title": "Uomo di 83 anni, ECG di controllo",
+  "case_id": "ptbxl-19931",
+  "title": "Donna di 72 anni, ECG di controllo",
   "level": 2,
   "category": "Disturbi della conduzione",
-  "signal_file": "signals/ptbxl-09108.json",
+  "signal_file": "signals/ptbxl-19931.json",
   "ptbxl": {
-    "ecg_id": 9108,
+    "ecg_id": 19931,
     "source": "ptb-xl",
-    "age": 83,
-    "sex": 0,
+    "age": 72,
+    "sex": 1,
     "scp_codes": {
       "1AVB": 100.0,
       "SR": 0.0
     },
-    "heart_axis": "MID",
+    "heart_axis": "LAD",
     "infarction_stadium1": null,
-    "original_report": "sinusrhythmus a-v block i lagetyp normal periphere niederspannung",
+    "original_report": "sinusrhythmus a-v block i linkstyp t vergrÖssert in ii,avf t fehlend in avl,v1 pathologisches ekg",
     "sampling_rate": 500
   },
   "measurements": {
-    "hr_bpm": 55,
-    "pr_ms": 224,
-    "qrs_ms": 92,
-    "qt_ms": 456,
-    "qtc_bazett_ms": 436,
-    "qrs_axis_deg": 30
+    "hr_bpm": 65,
+    "pr_ms": 226,
+    "qrs_ms": 98,
+    "qt_ms": 414,
+    "qtc_bazett_ms": 430,
+    "qrs_axis_deg": -10
   },
   "clinical_vignette": {
-    "age": 83,
-    "sex": "M",
+    "age": 72,
+    "sex": "F",
     "presentation": "Visita cardiologica di controllo per ipertensione. Asintomatico.",
     "reconstructed": true
   },
   "ground_truth_report": {
     "rhythm": "Ritmo sinusale",
-    "heart_rate_bpm": 55,
-    "axis": "Normale (circa 30°)",
+    "heart_rate_bpm": 65,
+    "axis": "Normale (circa -10°)",
     "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
-    "pr_interval_ms": "224 ms",
-    "qrs_complex": "Stretto (92 ms)",
+    "pr_interval_ms": "226 ms",
+    "qrs_complex": "Stretto (98 ms)",
     "st_t_changes": "Nessuna alterazione significativa",
-    "qtc_ms": "Circa 436 ms (Bazett)",
-    "primary_diagnosis": "Blocco atrioventricolare di I grado; inoltre bradicardia sinusale"
+    "qtc_ms": "Circa 430 ms (Bazett)",
+    "primary_diagnosis": "Blocco atrioventricolare di I grado; inoltre alterazioni aspecifiche st-t"
   },
   "didactic_explanation": {
     "key_findings": [
-      "PR di circa 224 ms, oltre il limite di 200 ms.",
+      "PR di circa 226 ms, oltre il limite di 200 ms.",
       "Ogni P è seguita da un QRS (conduzione 1:1).",
-      "QRS stretto (92 ms)."
+      "QRS stretto (98 ms)."
     ],
     "leads_to_inspect": [
       "II (striscia del ritmo)",
@@ -57,7 +57,7 @@
   },
   "answer_key": {
     "rhythm": "sinusale",
-    "heart_rate_bpm": 55,
+    "heart_rate_bpm": 65,
     "heart_rate_tolerance_pct": 10,
     "axis": "normale",
     "pr": "allungato_bav1",
@@ -67,17 +67,17 @@
     ],
     "diagnosis": "1AVB",
     "diagnosis_also": [
-      "SBRAD"
+      "NDT"
     ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P sinusali regolari, ognuna seguita da un QRS.",
-    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 9) e moltiplica per 6, oppure misura un R-R con il calibro (circa 1091 ms). L'algoritmo automatico misura 55 bpm.",
-    "axis": "L'asse QRS stimato è di circa 30°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
-    "pr": "PR di circa 224 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
-    "qrs": "QRS di circa 92 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 11) e moltiplica per 6, oppure misura un R-R con il calibro (circa 923 ms). L'algoritmo automatico misura 65 bpm.",
+    "axis": "L'asse QRS stimato è di circa -10°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 226 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
+    "qrs": "QRS di circa 98 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Nessuna alterazione significativa della ripolarizzazione.",
-    "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso. Nello stesso tracciato sono presenti anche: Bradicardia sinusale (frequenza sinusale di 55 bpm, sotto 60). Indicarle insieme alla diagnosi principale è corretto."
+    "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso. Nello stesso tracciato sono presenti anche: Alterazioni aspecifiche ST-T (alterazioni dell'onda T descritte nel referto originale). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -136,9 +136,9 @@
     "esito": "coerente",
     "controlli": [
       "Etichetta PTB-XL 1AVB: {'1AVB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
-      "Referto originale: sinusrhythmus a-v block i lagetyp normal periphere niederspannung",
+      "Referto originale: sinusrhythmus a-v block i linkstyp t vergrÖssert in ii,avf t fehlend in avl,v1 pathologisches ekg",
       "Misure 12SL coerenti con la diagnosi (criteri in select())",
-      "Diagnosi associate accettate: SBRAD"
+      "Diagnosi associate accettate: NDT"
     ]
   },
   "review": {

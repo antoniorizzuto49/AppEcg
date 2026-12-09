@@ -41,7 +41,7 @@
     "qrs_complex": "Stretto (98 ms)",
     "st_t_changes": "Nessuna alterazione primaria segnalata",
     "qtc_ms": "Circa 442 ms (Bazett)",
-    "primary_diagnosis": "Ipertrofia ventricolare sinistra (criteri di voltaggio); inoltre bradicardia sinusale, alterazioni aspecifiche st-t"
+    "primary_diagnosis": "Ipertrofia ventricolare sinistra (criteri di voltaggio); inoltre bradicardia sinusale, bav di i grado, alterazioni aspecifiche st-t"
   },
   "didactic_explanation": {
     "key_findings": [
@@ -71,6 +71,7 @@
     "diagnosis": "LVH",
     "diagnosis_also": [
       "SBRAD",
+      "1AVB",
       "NDT"
     ],
     "st_t_accepted": [
@@ -84,16 +85,19 @@
       [
         "sopra_st"
       ]
+    ],
+    "pr_accepted": [
+      "allungato_bav1"
     ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 10) e moltiplica per 6, oppure misura un R-R con il calibro (circa 968 ms). L'algoritmo automatico misura 62 bpm.",
     "axis": "L'asse QRS stimato è di circa 11°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
-    "pr": "PR di circa 184 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "pr": "PR di circa 184 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": "QRS di circa 98 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Il cardiologo non ha segnalato alterazioni della ripolarizzazione. Nell'ipertrofia può comparire il pattern da sovraccarico (ST sottoslivellato e T negativa asimmetrica in V5-V6), per questo accetto anche quella descrizione. In questo tracciato però ci sono anche alterazioni minori (sopraslivellamento ST citato nel referto originale): descriverle non è un errore.",
-    "diagnosis": "Ipertrofia ventricolare sinistra: aumento dei voltaggi del QRS (per esempio con l'indice di Sokolow-Lyon, S in V1 più R in V5 o V6 ≥ 35 mm). I criteri di voltaggio sono specifici ma poco sensibili. Nello stesso tracciato sono presenti anche: Bradicardia sinusale (frequenza sinusale di 62 bpm, al limite dei 60); Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
+    "diagnosis": "Ipertrofia ventricolare sinistra: aumento dei voltaggi del QRS (per esempio con l'indice di Sokolow-Lyon, S in V1 più R in V5 o V6 ≥ 35 mm). I criteri di voltaggio sono specifici ma poco sensibili. Nello stesso tracciato sono presenti anche: Bradicardia sinusale (frequenza sinusale di 62 bpm, al limite dei 60); BAV di I grado (PR di 184 ms, al limite dei 200); Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -161,7 +165,7 @@
       "Etichetta PTB-XL LVH: {'LVH': 80.0, 'SR': 0.0} (validata da cardiologo: True)",
       "Referto originale: sinus rhythm. left ventricular hypertrophy. non-specific st segment elevation in i, avl, v2,3,4. suggest repeat if clinically indicated.",
       "Misure 12SL coerenti con la diagnosi (criteri in select())",
-      "Diagnosi associate accettate: SBRAD, NDT",
+      "Diagnosi associate accettate: SBRAD, 1AVB, NDT",
       "Ripolarizzazione: sopraslivellamento ST citato nel referto originale"
     ]
   },

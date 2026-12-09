@@ -11,7 +11,7 @@ import { gradeReport } from './grading';
 
 type Alt = { field: keyof UserReport; value: string | string[]; why: string };
 const ALT = alternatives as Record<string, Alt[]>;
-const FIELD = { heart_rate_bpm: 'heart_rate', axis: 'axis', st_t: 'st_t', diagnosis: 'diagnosis' } as const;
+const FIELD = { rhythm: 'rhythm', heart_rate_bpm: 'heart_rate', axis: 'axis', pr: 'pr', qrs: 'qrs', st_t: 'st_t', diagnosis: 'diagnosis' } as const;
 
 describe.each(CASES.map((c) => [c.case_id, c] as const))('%s', (id, c) => {
   const k = c.answer_key;

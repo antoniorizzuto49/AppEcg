@@ -65,13 +65,16 @@
     "st_t": [
       "normale"
     ],
-    "diagnosis": "SBRAD"
+    "diagnosis": "SBRAD",
+    "pr_accepted": [
+      "corto"
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P positive in II e negative in aVR davanti a ogni QRS, solo più lente del normale.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 9) e moltiplica per 6, oppure misura un R-R con il calibro (circa 1154 ms). L'algoritmo automatico misura 52 bpm.",
     "axis": "L'asse QRS stimato è di circa 52°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
-    "pr": "PR di circa 136 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "pr": "PR di circa 136 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": "QRS di circa 84 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Nessuna alterazione significativa della ripolarizzazione.",
     "diagnosis": "Bradicardia sinusale (frequenza sotto 60 bpm con ritmo sinusale). Negli sportivi e durante terapie che rallentano il cuore è spesso un reperto benigno; diventa importante se ci sono sintomi."

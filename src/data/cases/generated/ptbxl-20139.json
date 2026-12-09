@@ -90,13 +90,16 @@
         "sotto_st",
         "inversione_t"
       ]
+    ],
+    "pr_accepted": [
+      "normale"
     ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 14) e moltiplica per 6, oppure misura un R-R con il calibro (circa 714 ms). L'algoritmo automatico misura 84 bpm.",
     "axis": "L'asse QRS stimato è di circa 83°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II. Il valore è vicino al limite tra due categorie, quindi accetto entrambe.",
-    "pr": "PR di circa 212 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
+    "pr": "PR di circa 212 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": "QRS di circa 104 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Il reperto chiave è il sopraslivellamento ST nelle precordiali anteriori (V1-V4). Le soglie al punto J sono 2 mm in V2-V3 nell'uomo sopra i 40 anni (2,5 mm sotto i 40, 1,5 mm nella donna) e 1 mm nelle altre derivazioni, in almeno due derivazioni contigue. Segnalare anche sottoslivellamenti speculari o T negative non è un errore.",
     "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore). Con un quadro clinico compatibile richiede la riperfusione immediata secondo le linee guida ESC 2023. Nello stesso tracciato sono presenti anche: BAV di I grado (PR di 212 ms, oltre 200). Indicarle insieme alla diagnosi principale è corretto."

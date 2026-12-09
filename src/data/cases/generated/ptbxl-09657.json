@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 76,
     "sex": "M",
-    "presentation": "ECG di controllo in un paziente in terapia con beta-bloccante. Nessun sintomo.",
+    "presentation": "ECG pre-operatorio in un paziente senza disturbi cardiaci noti.",
     "reconstructed": true
   },
   "ground_truth_report": {

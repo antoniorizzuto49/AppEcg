@@ -25,6 +25,7 @@ import math
 from pathlib import Path
 
 import pandas as pd
+import re
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = Path(__file__).resolve().parent / "cache"
@@ -58,6 +59,8 @@ def ste_threshold(lead, age, sex):
 
 def main():
     feats = pd.read_csv(CACHE / "ptb-xl-plus/1.0.1/features/12sl_features.csv", index_col="ecg_id")
+    stm = pd.read_csv(CACHE / "ptb-xl-plus/1.0.1/labels/12sl_statements.csv", usecols=["ecg_id", "statements"],
+                      index_col="ecg_id")["statements"].map(ast.literal_eval)
     cases = [json.loads(p.read_text()) for p in sorted((ROOT / "src/data/cases").glob("*.json"))]
     cases += [json.loads(p.read_text()) for p in sorted((ROOT / "src/data/cases/generated").glob("*.json"))]
     out = {}
@@ -85,6 +88,35 @@ def main():
         add("heart_rate_bpm", str(round(60000 / rr)), "60000 / RR medio")
         if rhythm == "sinusale":
             add("heart_rate_bpm", str(round(1500 / round(rr / 40))), f"1500 / {round(rr / 40)} quadratini")
+
+        # Ritmo: come lo chiamano l'algoritmo 12SL e il cardiologo nel referto
+        st12 = set(stm.loc[ecg_id])
+        rep = str(c["ptbxl"].get("original_report") or "").lower()
+        if st12 & {"NSR", "SRTH", "SBRAD", "MSBRAD", "STACH", "SAR", "MSAR"} or re.search(r"sinus", rep):
+            add("rhythm", "sinusale", "ritmo sinusale secondo 12SL o referto")
+        if "AFIB" in st12 or re.search(r"flimmer|fibrill", rep):
+            add("rhythm", "fa", "fibrillazione atriale secondo 12SL o referto")
+        if "FLUT" in st12 or re.search(r"flatter|flutter|fladder", rep):
+            add("rhythm", "flutter", "flutter atriale secondo 12SL o referto")
+
+        # PR misurato a mano: la carta si legge a mezzo quadratino (±20 ms)
+        if rhythm == "sinusale" and pr is not None:
+            for d in (-20, 0, 20):
+                v = pr + d
+                cat = "allungato_bav1" if v > 200 else "corto" if v < 120 else "normale"
+                add("pr", cat, f"PR misurato {v:.0f} ms (12SL {pr:.0f} ms {d:+d})")
+        elif rhythm != "sinusale":
+            add("pr", "non_valutabile", "senza onde P organizzate il PR non si misura")
+
+        # Durata del QRS misurata a mano (±10 ms: inizio e fine del QRS sono netti), morfologia secondo 12SL
+        for d in (-10, 0, 10):
+            v = qrs + d
+            if v < 120:
+                add("qrs", "stretto", f"QRS misurato {v:.0f} ms")
+            elif st12 & {"RBBB", "IRBBB"} or "rechtsschenkel" in rep or "right bundle" in rep:
+                add("qrs", "largo_bbd", f"QRS misurato {v:.0f} ms con morfologia da BBD")
+            elif st12 & {"LBBB", "ILBBB"} or "linksschenkel" in rep or "left bundle" in rep:
+                add("qrs", "largo_bbs", f"QRS misurato {v:.0f} ms con morfologia da BBS")
 
         # Asse con il metodo dei quadranti
         nI, nII, naVF = net_qrs(f, "I"), net_qrs(f, "II"), net_qrs(f, "aVF")
@@ -129,7 +161,7 @@ def main():
             extra["SBRAD"] = f"FC {hr:.0f} (al limite o sotto 60)"
         if sinus and hr > 97 and dx != "STACH":
             extra["STACH"] = f"FC {hr:.0f} (al limite o sopra 100)"
-        if sinus and pr is not None and pr > 190 and dx != "1AVB":
+        if sinus and pr is not None and pr > 180 and dx != "1AVB":
             extra["1AVB"] = f"PR {pr:.0f} ms (al limite o sopra 200)"
         sok = abs(num(f["S_Amp_V1"]) or 0) + max(num(f["R_Amp_V5"]) or 0, num(f["R_Amp_V6"]) or 0)
         if sok >= 3.5 and qrs < 120 and dx != "LVH":

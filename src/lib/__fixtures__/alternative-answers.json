@@ -21,6 +21,41 @@
    "why": "1500 / 21 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 130 ms (12SL 150 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 150 ms (12SL 150 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 170 ms (12SL 150 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 72 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 82 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.18, II +1.04, aVF +0.97 mV"
@@ -48,6 +83,31 @@
    "field": "heart_rate_bpm",
    "value": "103",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 70 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
   },
   {
    "field": "axis",
@@ -92,6 +152,41 @@
    "why": "1500 / 23 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 140 ms (12SL 160 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 160 ms (12SL 160 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 180 ms (12SL 160 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 102 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 112 ms"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.13, II -0.06, aVF -0.07 mV"
@@ -120,6 +215,31 @@
    "field": "heart_rate_bpm",
    "value": "64",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -156,6 +276,41 @@
    "why": "1500 / 20 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 164 ms (12SL 184 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 184 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 204 ms (12SL 184 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 136 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 146 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 156 ms con morfologia da BBS"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.82, II +0.18, aVF -0.56 mV"
@@ -168,6 +323,14 @@
     "sotto_st"
    ],
    "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CLBBB",
+    "1AVB"
+   ],
+   "why": "PR 184 ms (al limite o sopra 200)"
   }
  ],
  "ptbxl-00389": [
@@ -190,6 +353,41 @@
    "field": "heart_rate_bpm",
    "value": "75",
    "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 132 ms (12SL 152 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 152 ms (12SL 152 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 172 ms (12SL 152 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 82 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 102 ms"
   },
   {
    "field": "axis",
@@ -221,6 +419,41 @@
    "why": "1500 / 16 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 126 ms (12SL 146 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 146 ms (12SL 146 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 166 ms (12SL 146 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 72 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 82 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.57, II +0.40, aVF +0.18 mV"
@@ -249,6 +482,31 @@
    "field": "heart_rate_bpm",
    "value": "89",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 106 ms"
   },
   {
    "field": "axis",
@@ -285,6 +543,41 @@
    "why": "1500 / 23 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 150 ms (12SL 170 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 170 ms (12SL 170 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 190 ms (12SL 170 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.23, II -0.27, aVF -0.42 mV"
@@ -317,6 +610,31 @@
    "field": "heart_rate_bpm",
    "value": "54",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "flutter",
+   "why": "flutter atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 104 ms"
   },
   {
    "field": "axis",
@@ -353,6 +671,41 @@
    "why": "1500 / 24 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 164 ms (12SL 184 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 184 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 204 ms (12SL 184 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 108 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +1.84, II +1.33, aVF +0.23 mV"
@@ -371,6 +724,14 @@
     "SBRAD"
    ],
    "why": "FC 62 (al limite o sotto 60)"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LVH",
+    "1AVB"
+   ],
+   "why": "PR 184 ms (al limite o sopra 200)"
   }
  ],
  "ptbxl-02277": [
@@ -393,6 +754,41 @@
    "field": "heart_rate_bpm",
    "value": "107",
    "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 112 ms (12SL 132 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 132 ms (12SL 132 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 152 ms (12SL 132 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
   },
   {
    "field": "axis",
@@ -429,6 +825,41 @@
    "why": "1500 / 30 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 122 ms (12SL 142 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 142 ms (12SL 142 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 162 ms (12SL 142 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.30, II +0.77, aVF +0.62 mV"
@@ -456,6 +887,31 @@
    "field": "heart_rate_bpm",
    "value": "47",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "flutter",
+   "why": "flutter atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 74 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
   },
   {
    "field": "axis",
@@ -490,6 +946,41 @@
    "field": "heart_rate_bpm",
    "value": "107",
    "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 116 ms (12SL 136 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 136 ms (12SL 136 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 156 ms (12SL 136 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 58 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 68 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 78 ms"
   },
   {
    "field": "axis",
@@ -534,6 +1025,41 @@
    "why": "1500 / 23 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 158 ms (12SL 178 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 178 ms (12SL 178 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 198 ms (12SL 178 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 134 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 144 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 154 ms con morfologia da BBS"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.51, II +0.33, aVF -0.14 mV"
@@ -570,6 +1096,41 @@
    "why": "1500 / 22 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 114 ms (12SL 134 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 134 ms (12SL 134 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 154 ms (12SL 134 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 82 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 102 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.74, II +1.20, aVF +0.83 mV"
@@ -602,6 +1163,41 @@
    "field": "heart_rate_bpm",
    "value": "58",
    "why": "1500 / 26 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 160 ms (12SL 180 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 180 ms (12SL 180 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 200 ms (12SL 180 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 128 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 138 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 148 ms con morfologia da BBD"
   },
   {
    "field": "axis",
@@ -646,6 +1242,41 @@
    "why": "1500 / 24 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 114 ms (12SL 134 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 134 ms (12SL 134 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 154 ms (12SL 134 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 104 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +1.65, II +0.98, aVF +0.22 mV"
@@ -673,6 +1304,31 @@
    "field": "heart_rate_bpm",
    "value": "142",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "flutter",
+   "why": "flutter atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 66 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
   },
   {
    "field": "axis",
@@ -707,6 +1363,41 @@
    "field": "heart_rate_bpm",
    "value": "71",
    "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 300 ms (12SL 320 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 320 ms (12SL 320 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 340 ms (12SL 320 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -751,6 +1442,41 @@
    "why": "1500 / 30 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 148 ms (12SL 168 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 168 ms (12SL 168 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 188 ms (12SL 168 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.50, II +0.35, aVF +0.03 mV"
@@ -783,6 +1509,41 @@
    "field": "heart_rate_bpm",
    "value": "43",
    "why": "1500 / 35 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 138 ms (12SL 158 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 158 ms (12SL 158 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 178 ms (12SL 158 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
   },
   {
    "field": "axis",
@@ -819,6 +1580,41 @@
    "why": "1500 / 24 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 170 ms (12SL 190 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 190 ms (12SL 190 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 210 ms (12SL 190 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 106 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +1.67, II +1.02, aVF +0.25 mV"
@@ -837,6 +1633,14 @@
     "SBRAD"
    ],
    "why": "FC 61 (al limite o sotto 60)"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "LVH",
+    "1AVB"
+   ],
+   "why": "PR 190 ms (al limite o sopra 200)"
   }
  ],
  "ptbxl-04347": [
@@ -859,6 +1663,41 @@
    "field": "heart_rate_bpm",
    "value": "68",
    "why": "1500 / 22 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 132 ms (12SL 152 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 152 ms (12SL 152 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 172 ms (12SL 152 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
   },
   {
    "field": "axis",
@@ -898,6 +1737,41 @@
    "field": "heart_rate_bpm",
    "value": "54",
    "why": "1500 / 28 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 220 ms (12SL 240 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 240 ms (12SL 240 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 260 ms (12SL 240 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 82 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 102 ms"
   },
   {
    "field": "axis",
@@ -940,6 +1814,41 @@
    "field": "heart_rate_bpm",
    "value": "83",
    "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 234 ms (12SL 254 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 254 ms (12SL 254 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 274 ms (12SL 254 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 104 ms"
   },
   {
    "field": "axis",
@@ -989,6 +1898,41 @@
    "why": "1500 / 31 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 128 ms (12SL 148 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 148 ms (12SL 148 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 168 ms (12SL 148 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 106 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.56, II +0.75, aVF +0.49 mV"
@@ -1023,6 +1967,41 @@
    "why": "1500 / 23 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 142 ms (12SL 162 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 162 ms (12SL 162 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 182 ms (12SL 162 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 108 ms"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.25, II -0.31, aVF -0.41 mV"
@@ -1050,6 +2029,31 @@
    "field": "heart_rate_bpm",
    "value": "77",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -1086,6 +2090,31 @@
    "why": "60000 / RR medio"
   },
   {
+   "field": "rhythm",
+   "value": "flutter",
+   "why": "flutter atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 72 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 82 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.44, II +0.78, aVF +0.64 mV"
@@ -1094,40 +2123,6 @@
    "field": "st_t",
    "value": [
     "sopra_st"
-   ],
-   "why": "alterazioni misurate in due derivazioni contigue"
-  }
- ],
- "ptbxl-06727": [
-  {
-   "field": "heart_rate_bpm",
-   "value": "60",
-   "why": "10 QRS contati in 10 s x 6"
-  },
-  {
-   "field": "heart_rate_bpm",
-   "value": "66",
-   "why": "11 QRS contati in 10 s x 6"
-  },
-  {
-   "field": "heart_rate_bpm",
-   "value": "64",
-   "why": "60000 / RR medio"
-  },
-  {
-   "field": "heart_rate_bpm",
-   "value": "65",
-   "why": "1500 / 23 quadratini"
-  },
-  {
-   "field": "axis",
-   "value": "normale",
-   "why": "quadranti: QRS netto I +0.93, II +0.99, aVF +0.49 mV"
-  },
-  {
-   "field": "st_t",
-   "value": [
-    "normale"
    ],
    "why": "alterazioni misurate in due derivazioni contigue"
   }
@@ -1157,6 +2152,41 @@
    "field": "heart_rate_bpm",
    "value": "94",
    "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 214 ms (12SL 234 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 234 ms (12SL 234 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 254 ms (12SL 234 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
   },
   {
    "field": "axis",
@@ -1196,6 +2226,41 @@
    "why": "1500 / 14 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 124 ms (12SL 144 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 144 ms (12SL 144 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 164 ms (12SL 144 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 108 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.31, II +0.37, aVF +0.24 mV"
@@ -1228,6 +2293,41 @@
    "field": "heart_rate_bpm",
    "value": "83",
    "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 108 ms (12SL 128 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 128 ms (12SL 128 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 148 ms (12SL 128 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 78 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
   },
   {
    "field": "axis",
@@ -1264,6 +2364,41 @@
    "why": "1500 / 16 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 108 ms (12SL 128 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 128 ms (12SL 128 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 148 ms (12SL 128 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 74 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +1.65, II +1.06, aVF -0.07 mV"
@@ -1291,6 +2426,31 @@
    "field": "heart_rate_bpm",
    "value": "81",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -1332,6 +2492,41 @@
    "why": "1500 / 18 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 128 ms (12SL 148 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 148 ms (12SL 148 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 168 ms (12SL 148 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 106 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +2.55, II +1.66, aVF +0.38 mV"
@@ -1342,43 +2537,6 @@
     "normale"
    ],
    "why": "alterazioni misurate in due derivazioni contigue"
-  }
- ],
- "ptbxl-09108": [
-  {
-   "field": "heart_rate_bpm",
-   "value": "54",
-   "why": "9 QRS contati in 10 s x 6"
-  },
-  {
-   "field": "heart_rate_bpm",
-   "value": "55",
-   "why": "60000 / RR medio"
-  },
-  {
-   "field": "heart_rate_bpm",
-   "value": "54",
-   "why": "1500 / 28 quadratini"
-  },
-  {
-   "field": "axis",
-   "value": "normale",
-   "why": "quadranti: QRS netto I +0.60, II +0.48, aVF +0.21 mV"
-  },
-  {
-   "field": "st_t",
-   "value": [
-    "normale"
-   ],
-   "why": "alterazioni misurate in due derivazioni contigue"
-  },
-  {
-   "field": "diagnosis",
-   "value": [
-    "1AVB",
-    "SBRAD"
-   ],
-   "why": "FC 55 (al limite o sotto 60)"
   }
  ],
  "ptbxl-09284": [
@@ -1401,6 +2559,41 @@
    "field": "heart_rate_bpm",
    "value": "75",
    "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 144 ms (12SL 164 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 164 ms (12SL 164 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 164 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 124 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 134 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 144 ms con morfologia da BBS"
   },
   {
    "field": "axis",
@@ -1437,6 +2630,41 @@
    "field": "heart_rate_bpm",
    "value": "75",
    "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 234 ms (12SL 254 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 254 ms (12SL 254 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 274 ms (12SL 254 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 64 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 74 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
   },
   {
    "field": "axis",
@@ -1486,6 +2714,41 @@
    "why": "1500 / 17 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 116 ms (12SL 136 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 136 ms (12SL 136 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 156 ms (12SL 136 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 78 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.44, II -0.43, aVF -0.52 mV"
@@ -1528,6 +2791,41 @@
    "why": "1500 / 14 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 162 ms (12SL 182 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 182 ms (12SL 182 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 202 ms (12SL 182 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 66 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.55, II +1.42, aVF +1.16 mV"
@@ -1538,6 +2836,14 @@
     "sotto_st"
    ],
    "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "STACH",
+    "1AVB"
+   ],
+   "why": "PR 182 ms (al limite o sopra 200)"
   },
   {
    "field": "diagnosis",
@@ -1563,6 +2869,31 @@
    "field": "heart_rate_bpm",
    "value": "135",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "flutter",
+   "why": "flutter atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 74 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
   },
   {
    "field": "axis",
@@ -1599,6 +2930,41 @@
    "why": "1500 / 30 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 146 ms (12SL 166 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 166 ms (12SL 166 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 186 ms (12SL 166 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 104 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.85, II +0.87, aVF +0.48 mV"
@@ -1631,6 +2997,41 @@
    "field": "heart_rate_bpm",
    "value": "83",
    "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 142 ms (12SL 162 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 162 ms (12SL 162 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 182 ms (12SL 162 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 132 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 142 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 152 ms con morfologia da BBS"
   },
   {
    "field": "axis",
@@ -1673,6 +3074,41 @@
    "why": "1500 / 23 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 126 ms (12SL 146 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 146 ms (12SL 146 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 166 ms (12SL 146 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 110 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.52, II +0.42, aVF +0.09 mV"
@@ -1705,6 +3141,41 @@
    "field": "heart_rate_bpm",
    "value": "71",
    "why": "1500 / 21 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 154 ms (12SL 174 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 174 ms (12SL 174 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 194 ms (12SL 174 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 110 ms"
   },
   {
    "field": "axis",
@@ -1741,6 +3212,41 @@
    "why": "1500 / 14 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 132 ms (12SL 152 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 152 ms (12SL 152 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 172 ms (12SL 152 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 70 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.88, II +1.30, aVF +0.84 mV"
@@ -1775,6 +3281,41 @@
    "why": "1500 / 14 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 126 ms (12SL 146 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 146 ms (12SL 146 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 166 ms (12SL 146 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 74 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.20, II +0.66, aVF +0.55 mV"
@@ -1807,6 +3348,41 @@
    "field": "heart_rate_bpm",
    "value": "68",
    "why": "1500 / 22 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 194 ms (12SL 214 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 214 ms (12SL 214 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 234 ms (12SL 214 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 106 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 116 ms"
   },
   {
    "field": "axis",
@@ -1850,6 +3426,41 @@
    "field": "heart_rate_bpm",
    "value": "62",
    "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 172 ms (12SL 192 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 192 ms (12SL 192 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 212 ms (12SL 192 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 106 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 116 ms"
   },
   {
    "field": "axis",
@@ -1903,6 +3514,41 @@
    "why": "1500 / 26 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 120 ms (12SL 140 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 140 ms (12SL 140 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 160 ms (12SL 140 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 160 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 170 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 180 ms con morfologia da BBD"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.32, II -0.08, aVF -0.10 mV"
@@ -1938,6 +3584,31 @@
    "field": "heart_rate_bpm",
    "value": "98",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
   },
   {
    "field": "axis",
@@ -1977,6 +3648,41 @@
    "field": "heart_rate_bpm",
    "value": "60",
    "why": "1500 / 25 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 148 ms (12SL 168 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 168 ms (12SL 168 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 188 ms (12SL 168 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 124 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 134 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 144 ms con morfologia da BBD"
   },
   {
    "field": "axis",
@@ -2019,6 +3725,41 @@
    "field": "heart_rate_bpm",
    "value": "60",
    "why": "1500 / 25 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 138 ms (12SL 158 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 158 ms (12SL 158 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 178 ms (12SL 158 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -2068,6 +3809,41 @@
    "why": "1500 / 21 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 156 ms (12SL 176 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 176 ms (12SL 176 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 196 ms (12SL 176 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +1.00, II +0.85, aVF +0.62 mV"
@@ -2109,6 +3885,41 @@
    "why": "1500 / 17 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 156 ms (12SL 176 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 176 ms (12SL 176 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 196 ms (12SL 176 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 144 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 154 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 164 ms con morfologia da BBD"
+  },
+  {
    "field": "axis",
    "value": "destra",
    "why": "quadranti: QRS netto I -0.20, II +0.60, aVF +0.85 mV"
@@ -2137,6 +3948,31 @@
    "field": "heart_rate_bpm",
    "value": "151",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "flutter",
+   "why": "flutter atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 106 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 116 ms"
   },
   {
    "field": "axis",
@@ -2178,6 +4014,41 @@
    "why": "1500 / 21 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 122 ms (12SL 142 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 142 ms (12SL 142 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 162 ms (12SL 142 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 128 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 138 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 148 ms con morfologia da BBD"
+  },
+  {
    "field": "axis",
    "value": "indeterminato",
    "why": "quadranti: QRS netto I +0.05, II +0.15, aVF -0.02 mV"
@@ -2212,6 +4083,41 @@
    "why": "1500 / 21 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 142 ms (12SL 162 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 162 ms (12SL 162 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 182 ms (12SL 162 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.90, II +0.29, aVF -0.13 mV"
@@ -2239,6 +4145,31 @@
    "field": "heart_rate_bpm",
    "value": "64",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 78 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
   },
   {
    "field": "axis",
@@ -2275,6 +4206,41 @@
    "why": "1500 / 16 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 152 ms (12SL 172 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 172 ms (12SL 172 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 192 ms (12SL 172 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 110 ms"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.24, II -0.20, aVF -0.35 mV"
@@ -2302,6 +4268,31 @@
    "field": "heart_rate_bpm",
    "value": "105",
    "why": "60000 / RR medio"
+  },
+  {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
   },
   {
    "field": "axis",
@@ -2341,6 +4332,41 @@
    "field": "heart_rate_bpm",
    "value": "60",
    "why": "1500 / 25 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 160 ms (12SL 180 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 180 ms (12SL 180 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 200 ms (12SL 180 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 102 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 112 ms"
   },
   {
    "field": "axis",
@@ -2386,6 +4412,41 @@
    "why": "1500 / 22 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 136 ms (12SL 156 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 156 ms (12SL 156 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 176 ms (12SL 156 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 108 ms"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.55, II -0.38, aVF -0.57 mV"
@@ -2420,6 +4481,41 @@
    "why": "1500 / 20 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 140 ms (12SL 160 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 160 ms (12SL 160 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 180 ms (12SL 160 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 110 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.23, II +1.16, aVF +0.89 mV"
@@ -2452,6 +4548,41 @@
    "field": "heart_rate_bpm",
    "value": "75",
    "why": "1500 / 20 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 160 ms (12SL 180 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 180 ms (12SL 180 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 200 ms (12SL 180 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 152 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 162 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 172 ms con morfologia da BBS"
   },
   {
    "field": "axis",
@@ -2490,6 +4621,41 @@
    "why": "1500 / 30 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 132 ms (12SL 152 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 152 ms (12SL 152 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 172 ms (12SL 152 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.36, II +1.32, aVF +1.14 mV"
@@ -2522,6 +4688,41 @@
    "field": "heart_rate_bpm",
    "value": "62",
    "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 150 ms (12SL 170 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 170 ms (12SL 170 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 190 ms (12SL 170 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 150 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 160 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 170 ms con morfologia da BBS"
   },
   {
    "field": "axis",
@@ -2566,6 +4767,41 @@
    "field": "heart_rate_bpm",
    "value": "100",
    "why": "1500 / 15 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 204 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 204 ms (12SL 204 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 224 ms (12SL 204 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 104 ms"
   },
   {
    "field": "axis",
@@ -2618,6 +4854,41 @@
    "why": "1500 / 16 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 204 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 204 ms (12SL 204 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 224 ms (12SL 204 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 78 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.96, II +0.82, aVF +0.33 mV"
@@ -2661,6 +4932,41 @@
    "why": "1500 / 14 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 128 ms (12SL 148 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 148 ms (12SL 148 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 168 ms (12SL 148 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 70 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.54, II +1.00, aVF +0.70 mV"
@@ -2693,6 +4999,41 @@
    "field": "heart_rate_bpm",
    "value": "65",
    "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 144 ms (12SL 164 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 164 ms (12SL 164 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 164 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -2729,6 +5070,41 @@
    "why": "1500 / 21 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 160 ms (12SL 180 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 180 ms (12SL 180 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 200 ms (12SL 180 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 82 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 92 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 102 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.51, II +0.22, aVF +0.08 mV"
@@ -2761,6 +5137,41 @@
    "field": "heart_rate_bpm",
    "value": "107",
    "why": "1500 / 14 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 116 ms (12SL 136 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 136 ms (12SL 136 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 156 ms (12SL 136 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -2800,6 +5211,31 @@
    "why": "60000 / RR medio"
   },
   {
+   "field": "rhythm",
+   "value": "fa",
+   "why": "fibrillazione atriale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "non_valutabile",
+   "why": "senza onde P organizzate il PR non si misura"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +0.65, II -0.07, aVF -0.33 mV"
@@ -2832,6 +5268,41 @@
    "field": "heart_rate_bpm",
    "value": "58",
    "why": "1500 / 26 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 144 ms (12SL 164 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 164 ms (12SL 164 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 164 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
   },
   {
    "field": "axis",
@@ -2874,6 +5345,41 @@
    "field": "heart_rate_bpm",
    "value": "62",
    "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 154 ms (12SL 174 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 174 ms (12SL 174 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 194 ms (12SL 174 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 154 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 164 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 174 ms con morfologia da BBS"
   },
   {
    "field": "axis",
@@ -2920,6 +5426,41 @@
    "why": "1500 / 29 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 116 ms (12SL 136 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 136 ms (12SL 136 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 156 ms (12SL 136 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 74 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 84 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.44, II +0.71, aVF +0.54 mV"
@@ -2952,6 +5493,41 @@
    "field": "heart_rate_bpm",
    "value": "62",
    "why": "1500 / 24 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 144 ms (12SL 164 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 164 ms (12SL 164 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 184 ms (12SL 164 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 132 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 142 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 152 ms con morfologia da BBD"
   },
   {
    "field": "axis",
@@ -2988,6 +5564,41 @@
    "why": "1500 / 20 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 130 ms (12SL 150 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 150 ms (12SL 150 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 170 ms (12SL 150 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 80 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 90 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 100 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.43, II +1.29, aVF +1.09 mV"
@@ -3022,9 +5633,113 @@
    "why": "1500 / 34 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 132 ms (12SL 152 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 152 ms (12SL 152 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 172 ms (12SL 152 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 108 ms"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.25, II +0.29, aVF +0.17 mV"
+  },
+  {
+   "field": "st_t",
+   "value": [
+    "normale"
+   ],
+   "why": "alterazioni misurate in due derivazioni contigue"
+  }
+ ],
+ "ptbxl-19931": [
+  {
+   "field": "heart_rate_bpm",
+   "value": "60",
+   "why": "10 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "66",
+   "why": "11 QRS contati in 10 s x 6"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "60000 / RR medio"
+  },
+  {
+   "field": "heart_rate_bpm",
+   "value": "65",
+   "why": "1500 / 23 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 206 ms (12SL 226 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 226 ms (12SL 226 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 246 ms (12SL 226 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 88 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 98 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 108 ms"
+  },
+  {
+   "field": "axis",
+   "value": "normale",
+   "why": "quadranti: QRS netto I +0.44, II +0.15, aVF -0.08 mV"
   },
   {
    "field": "st_t",
@@ -3059,6 +5774,41 @@
    "field": "heart_rate_bpm",
    "value": "83",
    "why": "1500 / 18 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 192 ms (12SL 212 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 212 ms (12SL 212 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 232 ms (12SL 212 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 94 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 104 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 114 ms"
   },
   {
    "field": "axis",
@@ -3104,6 +5854,41 @@
    "why": "1500 / 22 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 168 ms (12SL 188 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 188 ms (12SL 188 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 208 ms (12SL 188 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 144 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 154 ms con morfologia da BBS"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbs",
+   "why": "QRS misurato 164 ms con morfologia da BBS"
+  },
+  {
    "field": "axis",
    "value": "sinistra",
    "why": "quadranti: QRS netto I +1.13, II -0.68, aVF -1.16 mV"
@@ -3115,6 +5900,14 @@
     "sotto_st"
    ],
    "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CLBBB",
+    "1AVB"
+   ],
+   "why": "PR 188 ms (al limite o sopra 200)"
   }
  ],
  "ptbxl-20243": [
@@ -3139,6 +5932,41 @@
    "why": "1500 / 19 quadratini"
   },
   {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 168 ms (12SL 188 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 188 ms (12SL 188 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 208 ms (12SL 188 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 134 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 144 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 154 ms con morfologia da BBD"
+  },
+  {
    "field": "axis",
    "value": "normale",
    "why": "quadranti: QRS netto I +0.10, II +0.82, aVF +0.87 mV"
@@ -3149,6 +5977,14 @@
     "sotto_st"
    ],
    "why": "alterazioni misurate in due derivazioni contigue"
+  },
+  {
+   "field": "diagnosis",
+   "value": [
+    "CRBBB",
+    "1AVB"
+   ],
+   "why": "PR 188 ms (al limite o sopra 200)"
   }
  ],
  "ptbxl-20248": [
@@ -3171,6 +6007,41 @@
    "field": "heart_rate_bpm",
    "value": "58",
    "why": "1500 / 26 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "corto",
+   "why": "PR misurato 110 ms (12SL 130 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 130 ms (12SL 130 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "normale",
+   "why": "PR misurato 150 ms (12SL 130 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 138 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 148 ms con morfologia da BBD"
+  },
+  {
+   "field": "qrs",
+   "value": "largo_bbd",
+   "why": "QRS misurato 158 ms con morfologia da BBD"
   },
   {
    "field": "axis",
@@ -3214,6 +6085,41 @@
    "field": "heart_rate_bpm",
    "value": "94",
    "why": "1500 / 16 quadratini"
+  },
+  {
+   "field": "rhythm",
+   "value": "sinusale",
+   "why": "ritmo sinusale secondo 12SL o referto"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 208 ms (12SL 228 ms -20)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 228 ms (12SL 228 ms +0)"
+  },
+  {
+   "field": "pr",
+   "value": "allungato_bav1",
+   "why": "PR misurato 248 ms (12SL 228 ms +20)"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 76 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 86 ms"
+  },
+  {
+   "field": "qrs",
+   "value": "stretto",
+   "why": "QRS misurato 96 ms"
   },
   {
    "field": "axis",

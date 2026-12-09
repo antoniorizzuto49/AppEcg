@@ -140,4 +140,13 @@ Falsi errori trovati e corretti: 27, in 20 casi.
 | Stesse alterazioni: "alterazioni aspecifiche ST-T" aggiunta alla diagnosi segnata sbagliata | 02452, 03496, 04440, 07079, 09657, 09751, 10016, 12632, 17292 |
 | Asse che il cardiologo giudica "difficile da stabilire": "Indeterminato" segnato sbagliato | 13441 |
 
-Limiti: PR (tolleranza ±10 ms), durata del QRS e ritmo non sono simulati con metodi alternativi; le soglie restano quelle delle fonti citate.
+### Terzo giro: PR, durata del QRS e ritmo
+
+Il simulatore ora prova anche il PR misurato a mano (±20 ms, cioè mezzo quadratino, la risoluzione di lettura della carta), la durata del QRS (±10 ms, perché inizio e fine del QRS sono netti) con la morfologia indicata dal 12SL, e il ritmo come lo chiamano il 12SL e il cardiologo. In totale ci sono 1132 risposte alternative su 87 casi.
+
+- **PR**: 16 falsi errori. Con un PR entro 20 ms da 120 o da 200 ms, la categoria adiacente era segnata sbagliata. Casi: 00338, 02076, 02277, 02452, 03105, 03252, 03975, 09751, 10016, 11940, 17292, 18472, 20139, 20189, 20243, 20248. Ora la tolleranza è di 20 ms. I casi di BAV I restano solo con PR ≥ 225 ms, così "Normale" non diventa mai accettabile in un BAV I: tolti 06727 (PR 220) e 09108 (PR 224), aggiunto 19931 (PR 226).
+- **Durata del QRS**: nessun falso errore.
+- **Ritmo**: nessun falso errore.
+- **19931 (nuovo)**: il referto descrive onde T alte o assenti, quindi "alterazioni aspecifiche ST-T" è accettata insieme alla diagnosi.
+
+Con ±20 ms sul QRS, 3 blocchi di branca completi (QRS 134-138 ms) sarebbero risultati "stretti": non l'ho considerato corretto, perché il cardiologo li refertava come blocchi completi.

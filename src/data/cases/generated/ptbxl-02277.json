@@ -66,13 +66,16 @@
     "st_t": [
       "normale"
     ],
-    "diagnosis": "STACH"
+    "diagnosis": "STACH",
+    "pr_accepted": [
+      "corto"
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P positive in II e negative in aVR davanti a ogni QRS, solo più frequenti del normale.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 18) e moltiplica per 6, oppure misura un R-R con il calibro (circa 545 ms). L'algoritmo automatico misura 110 bpm.",
     "axis": "L'asse QRS stimato è di circa 70°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
-    "pr": "PR di circa 132 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "pr": "PR di circa 132 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": "QRS di circa 86 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Nessuna alterazione significativa della ripolarizzazione. Con frequenze alte le onde P possono avvicinarsi alla T precedente: non scambiarle per alterazioni della T.",
     "diagnosis": "Tachicardia sinusale (frequenza sopra 100 bpm con ritmo sinusale). Quasi sempre è una risposta a una causa (febbre, dolore, disidratazione, ansia, anemia): nel referto va indicata, in clinica va cercata la causa."

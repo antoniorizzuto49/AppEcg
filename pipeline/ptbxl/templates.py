@@ -37,7 +37,7 @@ GENERIC_FEEDBACK = {
         "corto": "PR di circa {pr} ms, sotto i 120 ms: corto. In questi casi cerca un'onda delta, segno di pre-eccitazione.",
         "non_valutabile": "Senza onde P organizzate non esiste un intervallo PR da misurare: la risposta corretta è 'Non valutabile'.",
     },
-    "pr_border": " Il valore è vicino al limite, quindi accetto anche la categoria adiacente.",
+    "pr_border": " Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": {
         "stretto": "QRS di circa {qrs} ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
         "largo_bbd": "QRS di circa {qrs} ms (almeno 120 ms) con aspetto rSR' in V1 e S larga in I e V6: blocco di branca destra completo.",

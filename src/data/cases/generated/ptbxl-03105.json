@@ -69,13 +69,16 @@
     "st_t": [
       "normale"
     ],
-    "diagnosis": "NORM"
+    "diagnosis": "NORM",
+    "pr_accepted": [
+      "corto"
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: ogni QRS è preceduto da un'onda P con la stessa morfologia, positiva in II e negativa in aVR.",
     "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 11) e moltiplica per 6, oppure misura un R-R con il calibro (circa 896 ms). L'algoritmo automatico misura 67 bpm.",
     "axis": "L'asse QRS stimato è di circa 52°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
-    "pr": "PR di circa 134 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "pr": "PR di circa 134 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
     "qrs": "QRS di circa 92 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Il tratto ST è sulla linea isoelettrica e le onde T sono concordanti con il QRS. Una T negativa isolata in V1 o in III è una variante normale.",
     "diagnosis": "Tutti i parametri rientrano nella norma: ECG normale. Nel referto: ritmo sinusale a 67 bpm, asse normale, conduzione e ripolarizzazione regolari."
