@@ -75,6 +75,10 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results, subm
     report.diagnosis.length > 0,
   ];
   const FIELDS: GradedField[] = ['rhythm', 'heart_rate', 'axis', 'pr', 'qrs', 'st_t', 'diagnosis'];
+  const submit = () => {
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    onVerify();
+  };
   /** Su smartphone, prima della verifica, si vede solo la voce corrente. */
   const stepCls = (i: number) => (locked || i === step ? '' : 'max-lg:hidden');
 
@@ -102,8 +106,7 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results, subm
       className="flex scroll-mt-16 flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
-        if (advanceTimer.current) clearTimeout(advanceTimer.current);
-        onVerify();
+        submit();
       }}
     >
       {!locked && (
@@ -235,6 +238,12 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results, subm
             <button
               key="submit"
               type="submit"
+              onClick={(e) => {
+                // Gestito qui e non dall'invio del form: in un iframe senza "allow-forms"
+                // (es. anteprima incorporata) il browser bloccherebbe l'evento submit
+                e.preventDefault();
+                submit();
+              }}
               className={`h-12 flex-1 rounded-xl bg-brand-700 font-semibold text-white hover:bg-brand-800 active:bg-brand-900 lg:h-11 ${step < STEPS - 1 ? 'max-lg:hidden' : ''}`}
             >
               {submitLabel}
