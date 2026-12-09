@@ -87,7 +87,9 @@ const noOverflow = async (p, name) => {
     await p.getByRole('link', { name: 'Inizia il primo caso' }).click();
     await p.waitForURL(/#caso-/);
     const first = byId(p.url().split('#caso-')[1]);
-    check(!!first && (await p.locator('main h2').first().innerText()).startsWith('Caso 1 ·'), 'primo caso suggerito = caso 1 dell\'ordine mescolato');
+    // Attende che la schermata del caso sia disegnata (prima c'è ancora la home)
+    const h = await p.locator(`main [data-case-id="${first?.case_id}"] h2`).innerText({ timeout: 10000 }).catch(() => '');
+    check(!!first && h.startsWith('Caso 1 ·'), 'primo caso suggerito = caso 1 dell\'ordine mescolato');
     await fill(p, first);
     check((await score(p)) === '100', 'punteggio 100 con risposte esatte');
     await p.getByRole('link', { name: 'Successivo →' }).click();
