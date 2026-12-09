@@ -53,13 +53,13 @@ const fail = (msg) => {
 
 /** Unico punto che sa come si apre un caso: se cambia la navigazione, si cambia qui. */
 async function openCase(page, id) {
-  const title = CASES.find((c) => c.case_id === id).title;
   await page.goto(new URL(`#caso-${id}`, BASE).href);
   // Caso giusto a schermo e tracciato caricato
   await page.waitForFunction(
-    ([hash, t]) =>
-      location.hash === hash && document.querySelector('main h2')?.textContent === t && !document.body.innerText.includes('Caricamento del tracciato'),
-    [`#caso-${id}`, title],
+    (caseId) =>
+      document.querySelector('main [data-case-id]')?.getAttribute('data-case-id') === caseId &&
+      !document.body.innerText.includes('Caricamento del tracciato'),
+    id,
     { timeout: 10000 },
   );
 }

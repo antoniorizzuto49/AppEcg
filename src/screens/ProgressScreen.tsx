@@ -91,19 +91,7 @@ export function ProgressScreen({ now }: { now: number }) {
 
       <Card>
         <SectionTitle>Impostazioni</SectionTitle>
-        <label className="flex min-h-12 cursor-pointer items-center gap-3">
-          <input
-            type="checkbox"
-            className="size-5 accent-brand-700"
-            checked={p.settings.unlockAll}
-            onChange={(e) => setProgress((x) => ({ ...x, settings: { ...x.settings, unlockAll: e.target.checked } }))}
-          />
-          <span>
-            <span className="block font-medium text-slate-800">Sblocca tutti i livelli</span>
-            <span className="block text-sm text-slate-500">Per chi rivede i casi o vuole saltare il percorso.</span>
-          </span>
-        </label>
-        <div className="mt-4 border-t border-slate-100 pt-4">
+        <div>
           <p className="mb-2 text-sm text-slate-600">
             {isPersistent() ? 'I progressi sono salvati solo su questo dispositivo e browser.' : 'Questo browser non salva i dati: i progressi si perdono chiudendo la pagina.'}
           </p>

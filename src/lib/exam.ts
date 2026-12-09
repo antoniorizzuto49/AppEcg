@@ -13,8 +13,6 @@ export interface ExamState {
   finishedAt: number | null;
   /** true quando i risultati sono già stati salvati nei progressi (una volta sola). */
   recorded?: boolean;
-  /** Livelli da cui sono stati presi i casi (per il riepilogo). */
-  levels?: number[];
 }
 
 export const EXAM_KEY = 'appecg.exam.v1';
@@ -35,12 +33,11 @@ export function rng(seed: number) {
 }
 
 /**
- * Sceglie i casi dell'esame tra i livelli indicati, alternando le diagnosi:
+ * Sceglie i casi dell'esame tra tutti quelli disponibili, alternando le diagnosi:
  * prima un caso per diagnosi (a caso), poi si ricomincia, così un esame
  * da 10 non contiene 4 fibrillazioni atriali.
  */
-export function pickExamCases(cases: EcgCase[], levels: number[], n: number, random: () => number): string[] {
-  const pool = cases.filter((c) => levels.includes(c.level));
+export function pickExamCases(pool: EcgCase[], n: number, random: () => number): string[] {
   const shuffle = <T,>(arr: T[]) => {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {

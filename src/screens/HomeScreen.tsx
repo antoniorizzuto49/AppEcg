@@ -1,17 +1,18 @@
 import { useMemo } from 'react';
 import { CASES } from '../data/cases';
 import { DIAGNOSIS_OPTIONS, labelOf } from '../data/options';
-import { levelStatuses, nextDue, nextSuggestedCase, overview, statsByDiagnosis, weakestDiagnoses } from '../lib/progress';
+import { nextDue, nextSuggestedCase, overview, statsByDiagnosis, weakestDiagnoses } from '../lib/progress';
+import { anonLabel } from '../lib/order';
+import { ORDERED_CASES, caseNumber } from '../state/order';
 import { useProgress } from '../state/progressStore';
-import { Bar, Card, LEVEL_NAMES, SectionTitle, Stat, btnPrimary, dayLabel } from '../components/ui';
+import { Bar, Card, SectionTitle, Stat, btnPrimary, dayLabel } from '../components/ui';
 import { isPersistent } from '../lib/storage';
 
 /** Home: cosa fare adesso, a che punto sei, dove sbagli di più. */
 export function HomeScreen({ now }: { now: number }) {
   const p = useProgress();
   const o = useMemo(() => overview(p, CASES, now), [p, now]);
-  const levels = useMemo(() => levelStatuses(p, CASES), [p]);
-  const next = useMemo(() => nextSuggestedCase(p, CASES, now), [p, now]);
+  const next = useMemo(() => nextSuggestedCase(p, ORDERED_CASES, now), [p, now]);
   const weak = useMemo(() => weakestDiagnoses(statsByDiagnosis(p, CASES)), [p]);
   const nextCase = next ? CASES.find((c) => c.case_id === next.caseId) : null;
   const upcoming = nextDue(p, now);
@@ -28,8 +29,8 @@ export function HomeScreen({ now }: { now: number }) {
           </h1>
           {nextCase && (
             <p className="mt-2 max-w-xl text-brand-100">
-              {next?.reason === 'ripasso' ? 'Ripasso: ' : next?.reason === 'migliora' ? 'Da migliorare: ' : `Nuovo caso, livello ${nextCase.level}: `}
-              {nextCase.title}
+              {next?.reason === 'ripasso' ? 'Ripasso: ' : next?.reason === 'migliora' ? 'Da migliorare: ' : 'Nuovo caso: '}
+              caso {caseNumber(nextCase.case_id)}, {anonLabel(nextCase).toLowerCase()}
             </p>
           )}
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
@@ -51,53 +52,6 @@ export function HomeScreen({ now }: { now: number }) {
         <Stat value={o.recentAvg ?? '—'} label="Media recente" hint="ultimi 20 tentativi" />
         <Stat value={o.streak} label={o.streak === 1 ? 'Giorno di fila' : 'Giorni di fila'} />
       </div>
-
-      <Card>
-        <SectionTitle aside={<a href="#casi" className="text-sm font-semibold text-brand-700 underline-offset-2 hover:underline">Tutti i casi</a>}>
-          Percorso a livelli
-        </SectionTitle>
-        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {levels.map((l, i) => {
-            const cats = [...new Set(CASES.filter((c) => c.level === l.level).map((c) => c.category))];
-            const nextLevel = levels[i + 1];
-            return (
-              <li
-                key={l.level}
-                className={`rounded-xl border p-4 ${l.unlocked ? 'border-brand-200 bg-brand-50/60' : 'border-slate-200 bg-slate-50 text-slate-500'}`}
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`flex size-9 items-center justify-center rounded-full text-sm font-bold ${
-                      l.unlocked ? 'bg-brand-700 text-white' : 'bg-slate-200 text-slate-500'
-                    }`}
-                  >
-                    {l.unlocked ? l.level : <LockIcon />}
-                  </span>
-                  <div className="min-w-0">
-                    <div className={`font-semibold ${l.unlocked ? 'text-brand-950' : ''}`}>
-                      Livello {l.level} · {LEVEL_NAMES[l.level] ?? ''}
-                    </div>
-                    <div className="truncate text-xs">{cats.join(' · ')}</div>
-                  </div>
-                </div>
-                <div className="mt-3 flex items-center gap-3">
-                  <Bar value={l.passed / l.total} label={`Livello ${l.level}: casi superati`} tone={l.unlocked ? 'brand' : 'brand'} />
-                  <span className="shrink-0 text-xs font-semibold tabular-nums">
-                    {l.passed}/{l.total}
-                  </span>
-                </div>
-                <p className="mt-2 text-xs">
-                  {!l.unlocked
-                    ? `Si sblocca superando ${levels[i - 1]?.toUnlockNext ?? 0} ${levels[i - 1]?.toUnlockNext === 1 ? 'altro caso' : 'altri casi'} del livello ${levels[i - 1]?.level}.`
-                    : nextLevel && !nextLevel.unlocked
-                      ? `Supera ancora ${l.toUnlockNext} ${l.toUnlockNext === 1 ? 'caso' : 'casi'} per sbloccare il livello ${nextLevel.level}.`
-                      : `${l.done} casi svolti su ${l.total}.`}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
-      </Card>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
@@ -148,15 +102,6 @@ export function HomeScreen({ now }: { now: number }) {
         </p>
       )}
     </main>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-label="Bloccato">
-      <rect x="5" y="11" width="14" height="10" rx="2" />
-      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-    </svg>
   );
 }
 

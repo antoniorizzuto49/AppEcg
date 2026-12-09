@@ -31,16 +31,10 @@ export interface CardState {
   attempts: number;
 }
 
-export interface Settings {
-  /** Sblocca tutti i livelli (utile per chi rivede i casi). */
-  unlockAll: boolean;
-}
-
 export interface Progress {
   version: 1;
   attempts: Attempt[];
   cards: Record<string, CardState>;
-  settings: Settings;
 }
 
 export const STORAGE_KEY = 'appecg.progress.v1';
@@ -49,12 +43,10 @@ export const STORAGE_KEY = 'appecg.progress.v1';
 export const BOX_DAYS = [1, 3, 7, 16, 35] as const;
 /** Punteggio da cui un caso conta come superato. */
 export const PASS_SCORE = 80;
-/** Casi superati in un livello per sbloccare il successivo. */
-export const UNLOCK_PASSED = 5;
 /** Storico massimo conservato (i tentativi più vecchi vengono scartati). */
 export const MAX_ATTEMPTS = 3000;
 
-export const emptyProgress = (): Progress => ({ version: 1, attempts: [], cards: {}, settings: { unlockAll: false } });
+export const emptyProgress = (): Progress => ({ version: 1, attempts: [], cards: {} });
 
 /** Accetta solo dati con la forma attesa: un salvataggio rovinato non deve bloccare l'app. */
 export function sanitizeProgress(raw: unknown): Progress {
@@ -68,7 +60,6 @@ export function sanitizeProgress(raw: unknown): Progress {
   if (r.cards && typeof r.cards === 'object')
     for (const [id, c] of Object.entries(r.cards))
       if (c && typeof c.box === 'number' && typeof c.due === 'number') p.cards[id] = c;
-  if (r.settings && typeof r.settings === 'object') p.settings.unlockAll = !!r.settings.unlockAll;
   return p;
 }
 
@@ -180,38 +171,6 @@ export function weakestDiagnoses(stats: DiagnosisStat[], n = 3): DiagnosisStat[]
     .slice(0, n);
 }
 
-export interface LevelStatus {
-  level: number;
-  total: number;
-  /** Casi diversi svolti almeno una volta. */
-  done: number;
-  /** Casi con miglior punteggio ≥ PASS_SCORE. */
-  passed: number;
-  unlocked: boolean;
-  /** Casi superati che mancano per sbloccare il livello successivo (0 = già fatto). */
-  toUnlockNext: number;
-}
-
-/** Percorso a livelli: il primo è aperto, gli altri si sbloccano superando casi del precedente. */
-export function levelStatuses(p: Progress, cases: EcgCase[]): LevelStatus[] {
-  const levels = [...new Set(cases.map((c) => c.level))].sort((a, b) => a - b);
-  const out: LevelStatus[] = [];
-  levels.forEach((level, i) => {
-    const inLevel = cases.filter((c) => c.level === level);
-    const done = inLevel.filter((c) => p.cards[c.case_id]).length;
-    const passed = inLevel.filter((c) => isPassed(p.cards[c.case_id]?.bestScore ?? 0)).length;
-    const need = Math.min(UNLOCK_PASSED, inLevel.length);
-    const prev = out[i - 1];
-    const unlocked = i === 0 || p.settings.unlockAll || (!!prev && prev.unlocked && prev.toUnlockNext === 0);
-    out.push({ level, total: inLevel.length, done, passed, unlocked, toUnlockNext: Math.max(0, need - passed) });
-  });
-  return out;
-}
-
-export function isCaseUnlocked(p: Progress, cases: EcgCase[], c: EcgCase): boolean {
-  return levelStatuses(p, cases).find((l) => l.level === c.level)?.unlocked ?? false;
-}
-
 /** Riepilogo generale per la home. */
 export function overview(p: Progress, cases: EcgCase[], now: number) {
   const ids = new Set(cases.map((c) => c.case_id));
@@ -238,18 +197,18 @@ export function overview(p: Progress, cases: EcgCase[], now: number) {
   };
 }
 
-/** Il prossimo caso consigliato: prima i ripassi, poi il primo caso nuovo del livello più alto aperto. */
-export function nextSuggestedCase(p: Progress, cases: EcgCase[], now: number): { caseId: string; reason: 'ripasso' | 'nuovo' | 'migliora' } | null {
-  const ids = new Set(cases.map((c) => c.case_id));
+/**
+ * Il prossimo caso consigliato: prima i ripassi, poi il primo caso mai svolto nell'ordine
+ * mescolato, infine il caso col punteggio migliore più basso.
+ */
+export function nextSuggestedCase(p: Progress, ordered: EcgCase[], now: number): { caseId: string; reason: 'ripasso' | 'nuovo' | 'migliora' } | null {
+  const ids = new Set(ordered.map((c) => c.case_id));
   const due = dueCaseIds(p, now, ids);
   if (due.length) return { caseId: due[0], reason: 'ripasso' };
-  const open = levelStatuses(p, cases).filter((l) => l.unlocked);
-  const fresh = (levels: number[]) => cases.find((c) => levels.includes(c.level) && !p.cards[c.case_id]);
-  // Prima i livelli ancora da completare per sbloccare il successivo, poi qualunque livello aperto
-  const pick = fresh(open.filter((l) => l.toUnlockNext > 0).map((l) => l.level)) ?? fresh(open.map((l) => l.level));
-  if (pick) return { caseId: pick.case_id, reason: 'nuovo' };
-  const worst = cases
-    .filter((c) => p.cards[c.case_id] && !isPassed(p.cards[c.case_id].bestScore))
+  const fresh = ordered.find((c) => !p.cards[c.case_id]);
+  if (fresh) return { caseId: fresh.case_id, reason: 'nuovo' };
+  const worst = ordered
+    .filter((c) => !isPassed(p.cards[c.case_id].bestScore))
     .sort((a, b) => p.cards[a.case_id].bestScore - p.cards[b.case_id].bestScore)[0];
   return worst ? { caseId: worst.case_id, reason: 'migliora' } : null;
 }

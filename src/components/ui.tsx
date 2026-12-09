@@ -57,13 +57,3 @@ export function dayLabel(t: number, now: number) {
   if (diff === 1) return 'domani';
   return dayFmt.format(new Date(t));
 }
-
-/** Descrizione dei livelli (schema ECG Made Simple). */
-export const LEVEL_NAMES: Record<number, string> = {
-  1: 'Basi',
-  2: 'Aritmie e blocchi AV',
-  3: 'Conduzione e ipertrofie',
-  4: 'Ischemia e infarto',
-  5: 'Ragionamento avanzato',
-  6: 'Elettrofisiologia',
-};

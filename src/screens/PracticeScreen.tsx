@@ -9,10 +9,10 @@ import { useSignal } from '../lib/useSignal';
 import { EMPTY_REPORT, type GradeResult, gradeReport } from '../lib/grading';
 import type { EcgCase, GradedField, UserReport } from '../types/ecgCase';
 import { highlightsFor } from '../lib/highlight';
-import { similarCases } from '../lib/similar';
 import { comparisonTargets } from '../lib/typical';
 import { type AttemptMode, recordAttempt } from '../lib/progress';
 import { setProgress } from '../state/progressStore';
+import { caseNumber } from '../state/order';
 
 interface Props {
   ecgCase: EcgCase;
@@ -49,7 +49,6 @@ export function PracticeScreen({ ecgCase, mode, topBar, review, onOpenCase, onGr
     () => (!showMarks || tab !== 'correzione' ? [] : focus ? allMarks.filter((h) => h.field === focus) : allMarks),
     [allMarks, focus, showMarks, tab],
   );
-  const suggestions = useMemo(() => (result ? similarCases(result, ecgCase, CASES, report) : []), [result, ecgCase, report]);
   const compareTargets = useMemo(() => (result ? comparisonTargets(ecgCase, report.diagnosis, CASES) : []), [result, ecgCase, report.diagnosis]);
 
   const showOnEcg = (field: GradedField | null) => {
@@ -86,7 +85,7 @@ export function PracticeScreen({ ecgCase, mode, topBar, review, onOpenCase, onGr
     <main className="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_420px]">
       <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
         {topBar}
-        <CaseHeader ecgCase={ecgCase} />
+        <CaseHeader key={result ? 'svelato' : 'anonimo'} ecgCase={ecgCase} number={caseNumber(ecgCase.case_id)} revealed={!!result} />
         <EcgViewer
           signal={signal}
           loading={loading}
@@ -151,7 +150,8 @@ export function PracticeScreen({ ecgCase, mode, topBar, review, onOpenCase, onGr
                 ecgCase={ecgCase}
                 focus={focus}
                 onShowOnEcg={showOnEcg}
-                suggestions={suggestions}
+                // Niente "ECG simili": etichetterebbero in anticipo altri casi con la loro diagnosi
+                suggestions={[]}
                 onOpenCase={onOpenCase}
                 onCompare={compareTargets.length ? () => setComparing(true) : undefined}
               />

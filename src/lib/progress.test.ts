@@ -4,11 +4,9 @@ import { EMPTY_REPORT, type GradeResult, gradeReport } from './grading';
 import {
   BOX_DAYS,
   type Progress,
-  UNLOCK_PASSED,
   addDays,
   dueCaseIds,
   emptyProgress,
-  levelStatuses,
   nextCard,
   nextDue,
   nextSuggestedCase,
@@ -21,6 +19,7 @@ import {
 } from './progress';
 import { answerCurrent, finishExam, gradeExam, pickExamCases, remainingMs, rng, sanitizeExam, startExam } from './exam';
 import { acceptedDiagnoses, comparisonTargets, typicalCase } from './typical';
+import { anonLabel, practiceOrder } from './order';
 import type { UserReport } from '../types/ecgCase';
 
 const NOW = new Date(2026, 11, 9, 10, 30).getTime(); // 9 dicembre 2026, 10:30 locali
@@ -120,61 +119,55 @@ describe('progressi', () => {
   it('dati salvati rovinati non bloccano l\'app', () => {
     expect(sanitizeProgress(null)).toEqual(emptyProgress());
     expect(sanitizeProgress('x')).toEqual(emptyProgress());
-    const p = sanitizeProgress({ attempts: [{ caseId: 1 }, { caseId: a, at: 1, score: 50, fields: {} }], cards: { x: { box: 'a' } }, settings: { unlockAll: 1 } });
+    const p = sanitizeProgress({ attempts: [{ caseId: 1 }, { caseId: a, at: 1, score: 50, fields: {} }], cards: { x: { box: 'a' } } });
     expect(p.attempts).toHaveLength(1);
     expect(p.cards).toEqual({});
-    expect(p.settings.unlockAll).toBe(true);
   });
 });
 
-describe('percorso a livelli', () => {
-  const levels = [...new Set(CASES.map((c) => c.level))].sort();
-  it('all\'inizio è aperto solo il primo livello', () => {
-    const s = levelStatuses(emptyProgress(), CASES);
-    expect(s.map((l) => l.unlocked)).toEqual(levels.map((_, i) => i === 0));
-    expect(s[0].toUnlockNext).toBe(UNLOCK_PASSED);
+describe('niente indizi prima della risposta', () => {
+  const ids = (cs: { case_id: string }[]) => cs.map((c) => c.case_id);
+  it('ordine mescolato: tutti i casi, una volta sola, stabile per lo stesso seme', () => {
+    const o = practiceOrder(CASES, 7);
+    expect([...ids(o)].sort()).toEqual([...ids(CASES)].sort());
+    expect(ids(practiceOrder(CASES, 7))).toEqual(ids(o));
+    expect(ids(practiceOrder(CASES, 8))).not.toEqual(ids(o));
+    // non segue l'ordine per livello (e quindi per diagnosi) dei dati
+    expect(ids(o)).not.toEqual(ids(CASES));
   });
-  it(`${UNLOCK_PASSED} casi superati sbloccano il livello successivo, non oltre`, () => {
-    const first = CASES.filter((c) => c.level === levels[0]);
-    let p = emptyProgress();
-    first.slice(0, UNLOCK_PASSED - 1).forEach((c) => (p = recordAttempt(p, c.case_id, fake(100), 'pratica', NOW)));
-    p = recordAttempt(p, first[UNLOCK_PASSED].case_id, fake(60), 'pratica', NOW); // non superato
-    expect(levelStatuses(p, CASES)[1].unlocked).toBe(false);
-    p = recordAttempt(p, first[UNLOCK_PASSED - 1].case_id, fake(80), 'pratica', NOW);
-    const s = levelStatuses(p, CASES);
-    expect(s[0]).toMatchObject({ passed: UNLOCK_PASSED, done: UNLOCK_PASSED + 1, toUnlockNext: 0 });
-    expect(s[1].unlocked).toBe(true);
-    expect(s[2].unlocked).toBe(false);
-  });
-  it('"sblocca tutti" apre ogni livello', () => {
-    const p = { ...emptyProgress(), settings: { unlockAll: true } };
-    expect(levelStatuses(p, CASES).every((l) => l.unlocked)).toBe(true);
-  });
-  it('il caso consigliato: prima i ripassi, poi un caso nuovo di un livello aperto', () => {
-    expect(nextSuggestedCase(emptyProgress(), CASES, NOW)).toEqual({ caseId: CASES[0].case_id, reason: 'nuovo' });
-    const p = recordAttempt(emptyProgress(), CASES[3].case_id, fake(20), 'pratica', NOW);
-    expect(nextSuggestedCase(p, CASES, NOW)?.caseId).toBe(CASES[0].case_id);
-    expect(nextSuggestedCase(p, CASES, addDays(NOW, 1))).toEqual({ caseId: CASES[3].case_id, reason: 'ripasso' });
-    // Il caso suggerito è sempre di un livello aperto
-    for (let k = 0; k < 40; k++) {
-      const s = nextSuggestedCase(p, CASES, NOW)!;
-      expect(levelStatuses(p, CASES).find((l) => l.level === CASES.find((c) => c.case_id === s.caseId)!.level)!.unlocked).toBe(true);
+  it('mai due diagnosi uguali di fila (con questi casi è sempre possibile)', () => {
+    for (const seed of [1, 2, 3, 42, 1234, 99999]) {
+      const o = practiceOrder(CASES, seed);
+      for (let i = 1; i < o.length; i++) expect(o[i].answer_key.diagnosis, `seme ${seed}, posizione ${i}`).not.toBe(o[i - 1].answer_key.diagnosis);
     }
+  });
+  it('l\'etichetta anonima contiene solo sesso ed età', () => {
+    for (const c of CASES) {
+      const l = anonLabel(c);
+      expect(l).toMatch(/^(Uomo|Donna), \d+ anni$/);
+      expect(l).not.toContain(c.title);
+      expect(l).not.toContain(c.category);
+    }
+  });
+  it('il caso consigliato: prima i ripassi, poi il primo caso nuovo nell\'ordine mescolato', () => {
+    const o = practiceOrder(CASES, 5);
+    expect(nextSuggestedCase(emptyProgress(), o, NOW)).toEqual({ caseId: o[0].case_id, reason: 'nuovo' });
+    const p = recordAttempt(emptyProgress(), o[0].case_id, fake(20), 'pratica', NOW);
+    expect(nextSuggestedCase(p, o, NOW)).toEqual({ caseId: o[1].case_id, reason: 'nuovo' });
+    expect(nextSuggestedCase(p, o, addDays(NOW, 1))).toEqual({ caseId: o[0].case_id, reason: 'ripasso' });
   });
 });
 
 describe('modalità esame', () => {
-  it('sceglie casi diversi, dei livelli indicati, alternando le diagnosi', () => {
-    const ids = pickExamCases(CASES, [1, 2], 10, rng(42));
-    expect(new Set(ids).size).toBe(10);
-    const picked = ids.map((id) => CASES.find((c) => c.case_id === id)!);
-    expect(picked.every((c) => c.level <= 2)).toBe(true);
-    const dx = picked.map((c) => c.answer_key.diagnosis);
-    const nDx = new Set(CASES.filter((c) => c.level <= 2).map((c) => c.answer_key.diagnosis)).size;
+  it('sceglie casi diversi da tutti gli argomenti, alternando le diagnosi', () => {
+    const ids = pickExamCases(CASES, 15, rng(42));
+    expect(new Set(ids).size).toBe(15);
+    const dx = ids.map((id) => CASES.find((c) => c.case_id === id)!.answer_key.diagnosis);
+    const nDx = new Set(CASES.map((c) => c.answer_key.diagnosis)).size;
     // Nessuna diagnosi ripetuta prima di averle usate tutte
-    expect(new Set(dx.slice(0, nDx)).size).toBe(Math.min(nDx, 10));
-    expect(pickExamCases(CASES, [1, 2], 10, rng(42))).toEqual(ids);
-    expect(pickExamCases(CASES, [1], 1000, rng(1))).toHaveLength(CASES.filter((c) => c.level === 1).length);
+    expect(new Set(dx.slice(0, nDx)).size).toBe(Math.min(nDx, 15));
+    expect(pickExamCases(CASES, 15, rng(42))).toEqual(ids);
+    expect(pickExamCases(CASES, 1000, rng(1))).toHaveLength(CASES.length);
   });
   it('risposte, tempo e punteggio finale', () => {
     const ids = CASES.slice(0, 3).map((c) => c.case_id);

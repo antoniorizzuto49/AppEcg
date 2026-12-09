@@ -3,7 +3,8 @@
  * Test end-to-end dei flussi (Playwright), sull'app compilata e servita da `vite preview`:
  *  1. caso perfetto, progressi salvati, confronto guidato, "Riprova" che non cambia i progressi,
  *     ripasso del caso sbagliato il giorno dopo (orologio simulato);
- *  2. percorso a livelli: sblocco dopo 5 casi superati, "Sblocca tutti", azzeramento;
+ *  2. nessun indizio prima della risposta: elenco anonimo e mescolato, niente titolo, livello,
+ *     argomento, id PTB-XL o storia clinica finché non si verifica; azzeramento dei progressi;
  *  3. esame a tempo: risposta, ricarica della pagina, scadenza del tempo, risultati e revisione;
  *  4. smartphone (iPhone SE, iPhone 13, Pixel 7): una voce alla volta, avanzamento automatico,
  *     referto completo, nessuna pagina più larga dello schermo;
@@ -57,6 +58,8 @@ async function fill(p, c, { wrongDx, mobile, skip = [] } = {}) {
   if (mobile) await p.locator('[aria-label^="Voce 7"]').click();
   await p.getByRole('button', { name: 'Verifica referto' }).click();
 }
+const byId = (id) => cases.find((c) => c.case_id === id);
+const currentCase = async (p) => byId(await p.locator('main [data-case-id]').first().getAttribute('data-case-id'));
 const score = async (p) => (await p.getByRole('tablist').innerText()).match(/· (\d+)/)?.[1];
 const noOverflow = async (p, name) => {
   const o = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -83,13 +86,15 @@ const noOverflow = async (p, name) => {
     check(await p.getByText(`0/${cases.length}`).isVisible(), 'home: nessun caso svolto');
     await p.getByRole('link', { name: 'Inizia il primo caso' }).click();
     await p.waitForURL(/#caso-/);
-    const id = p.url().split('#caso-')[1];
-    check(id === cases[0].case_id, 'primo caso suggerito = primo dell\'elenco');
-    await fill(p, cases[0]);
+    const first = byId(p.url().split('#caso-')[1]);
+    check(!!first && (await p.locator('main h2').first().innerText()).startsWith('Caso 1 ·'), 'primo caso suggerito = caso 1 dell\'ordine mescolato');
+    await fill(p, first);
     check((await score(p)) === '100', 'punteggio 100 con risposte esatte');
     await p.getByRole('link', { name: 'Successivo →' }).click();
-    await p.waitForURL('**#caso-' + cases[1].case_id);
-    await fill(p, cases[1], { wrongDx: cases[1].answer_key.diagnosis === 'NORM' ? 'AFIB' : 'NORM', skip: [1, 2] });
+    await p.waitForFunction((id) => !location.hash.endsWith(id), first.case_id);
+    await p.locator('main h2', { hasText: 'Caso 2 ·' }).waitFor();
+    const second = await currentCase(p);
+    await fill(p, second, { wrongDx: second.answer_key.diagnosis === 'NORM' ? 'AFIB' : 'NORM', skip: [1, 2] });
     const s2 = Number(await score(p));
     check(s2 < 100, 'diagnosi sbagliata abbassa il punteggio');
     // Confronto guidato
@@ -104,13 +109,13 @@ const noOverflow = async (p, name) => {
     // Riprova: non cambia i progressi
     await p.getByRole('tab', { name: 'Referto' }).click();
     await p.getByRole('button', { name: 'Riprova questo caso' }).click();
-    await fill(p, cases[1]);
+    await fill(p, second);
     check((await score(p)) === '100', 'riprova: 100');
     await p.goto(base + '#home');
     await p.reload();
     check(await p.getByText(`2/${cases.length}`).isVisible(), 'progressi salvati dopo ricarica');
     await p.goto(base + '#casi');
-    const row = p.locator(`a[href="#caso-${cases[1].case_id}"]`);
+    const row = p.locator(`a[href="#caso-${second.case_id}"]`);
     check((await row.innerText()).includes(String(s2)), 'elenco: miglior punteggio = primo tentativo');
     // Il giorno dopo
     await p.clock.setSystemTime(T0 + 26 * 3600e3);
@@ -120,8 +125,8 @@ const noOverflow = async (p, name) => {
     check((await p.getByLabel('1 da ripassare').count()) >= 1, 'badge ripasso');
     await p.getByRole('link', { name: 'Inizia il ripasso' }).click();
     await p.getByText('Ripasso · 1 di 1').waitFor({ timeout: 5000 }).then(() => check(true), () => check(false, 'sessione di ripasso'));
-    check(await p.getByText(cases[1].title).first().isVisible(), 'ripasso: caso sbagliato');
-    await fill(p, cases[1]);
+    check((await currentCase(p))?.case_id === second.case_id, 'ripasso: caso sbagliato');
+    await fill(p, second);
     await p.getByRole('button', { name: 'Fine →' }).click();
     check(await p.getByText('Ripasso completato').isVisible(), 'ripasso completato');
     await p.goto(base + '#progressi');
@@ -130,26 +135,56 @@ const noOverflow = async (p, name) => {
     await ctx.close();
   }
 
-  // 2) Sblocco del livello 2 dopo 5 casi superati del livello 1
-  console.log('Fase 2: Sblocco del livello 2 dopo 5 casi superati del livello 1');
+  // 2) Nessun indizio prima della risposta
+  console.log('Fase 2: Nessun indizio prima della risposta');
   {
     const ctx = await ctxFor({ viewport: { width: 1280, height: 900 } });
     const p = await ctx.newPage();
+    const categories = [...new Set(cases.map((c) => c.category))];
     await p.goto(base + '#casi');
-    const l2 = cases.find((c) => c.level === 2);
-    check((await p.locator(`a[href="#caso-${l2.case_id}"]`).count()) === 0, 'livello 2 bloccato all\'inizio');
-    for (const c of cases.filter((c) => c.level === 1).slice(0, 5)) {
-      await p.goto(base + '#caso-' + c.case_id);
-      await fill(p, c);
+    const listText = await p.locator('main').innerText();
+    check(categories.every((cat) => !listText.includes(cat)), 'elenco: nessun argomento');
+    check(!/Livello/.test(listText), 'elenco: nessun livello');
+    check(cases.every((c) => !listText.includes(c.title)), 'elenco: nessun titolo');
+    // Ordine mescolato: casi consecutivi con diagnosi diverse
+    const hrefs = await p.locator('main a[href^="#caso-"]').evaluateAll((els) => els.map((e) => e.getAttribute('href').slice(6)));
+    check(hrefs.length === cases.length && new Set(hrefs).size === cases.length, 'elenco: tutti i casi, una volta');
+    let same = 0;
+    for (let i = 1; i < hrefs.length; i++) if (byId(hrefs[i]).answer_key.diagnosis === byId(hrefs[i - 1]).answer_key.diagnosis) same++;
+    check(same === 0, `elenco: ${same} coppie consecutive con la stessa diagnosi`);
+    // L'ordine resta lo stesso dopo una ricarica
+    await p.reload();
+    const again = await p.locator('main a[href^="#caso-"]').evaluateAll((els) => els.map((e) => e.getAttribute('href').slice(6)));
+    check(JSON.stringify(again) === JSON.stringify(hrefs), 'ordine stabile sul dispositivo');
+    // Pagina del caso prima e dopo la correzione
+    for (const id of hrefs.slice(0, 6)) {
+      const c = byId(id);
+      await p.goto(base + '#caso-' + id);
+      await p.locator(`main [data-case-id="${id}"]`).waitFor();
+      // L'argomento si cerca solo nell'intestazione: "ECG normale" è anche una risposta del referto
+      const before = await p.locator('main').innerText();
+      const header = await p.locator('main [data-case-id]').innerText();
+      const leaks = [
+        before.includes(c.title) && 'titolo',
+        header.includes(c.category) && 'argomento',
+        /Livello/.test(before) && 'livello',
+        /ecg_id/.test(before) && 'id PTB-XL',
+        before.includes(c.clinical_vignette.presentation) && 'storia clinica',
+      ].filter(Boolean);
+      check(leaks.length === 0, `${id}: prima della risposta si vede ${leaks.join(', ')}`);
+      await p.getByText('Mostra la storia clinica').click();
+      check(await p.getByText(c.clinical_vignette.presentation).isVisible(), `${id}: storia clinica su richiesta`);
+      await p.getByRole('button', { name: 'Verifica referto' }).click();
+      const after = await p.locator('main').innerText();
+      check(after.includes(c.title) && after.includes(c.category) && /Livello/.test(after) && /ecg_id/.test(after), `${id}: dopo la correzione si vedono titolo, argomento, livello e id`);
+      check(!after.includes('Esercitati su ECG simili'), `${id}: nessun elenco di casi già etichettati`);
     }
-    await p.goto(base + '#casi');
-    check((await p.locator(`a[href="#caso-${l2.case_id}"]`).count()) === 1, 'livello 2 sbloccato dopo 5 casi');
-    const l3 = cases.find((c) => c.level === 3);
-    check((await p.locator(`a[href="#caso-${l3.case_id}"]`).count()) === 0, 'livello 3 ancora bloccato');
-    await p.goto(base + '#progressi');
-    await p.getByText('Sblocca tutti i livelli').click();
-    await p.goto(base + '#casi');
-    check((await p.locator(`a[href="#caso-${l3.case_id}"]`).count()) === 1, 'sblocca tutti');
+    await p.goto(base + '#esame');
+    check(!(await p.getByText(/Livell/).count()), 'esame: nessuna scelta per livello');
+    await p.getByRole('button', { name: /^Inizia/ }).click();
+    const exText = await p.locator('main').innerText();
+    const exHeader = await p.locator('main [data-case-id]').innerText();
+    check(!/Livello|ecg_id/.test(exText) && categories.every((cat) => !exHeader.includes(cat)), 'esame: nessun indizio sul caso');
     // Azzera
     await p.goto(base + '#progressi');
     await p.getByRole('button', { name: 'Azzera i progressi' }).click();
@@ -174,8 +209,7 @@ const noOverflow = async (p, name) => {
     await p.reload(); // l'esame sopravvive alla ricarica
     check(await p.getByRole('timer').isVisible(), 'esame ripreso dopo ricarica');
     // trova il caso dall'ecg_id mostrato
-    const ecgId = Number((await p.getByText(/ecg_id/).innerText()).match(/\d+/)[0]);
-    const c = cases.find((x) => x.ptbxl.ecg_id === ecgId);
+    const c = await currentCase(p);
     const k = c.answer_key; const fs_ = p.locator('form fieldset');
     await fs_.nth(0).getByText(L.rhythm[k.rhythm], { exact: true }).click();
     await fs_.nth(1).locator('input').fill(String(k.heart_rate_bpm));
@@ -258,7 +292,7 @@ const noOverflow = async (p, name) => {
     await p.goto(base + '#caso-' + cases[4].case_id);
     await p.waitForTimeout(1500);
     check(!(await p.getByText(/Impossibile caricare/).isVisible()), 'offline: tracciato già aperto disponibile');
-    check(await p.getByText(cases[4].title).first().isVisible(), 'offline: app caricata senza rete');
+    check((await currentCase(p))?.case_id === cases[4].case_id, 'offline: app caricata senza rete');
     await p.goto(base + '#progressi');
     check(await p.getByRole('button', { name: /Scarica tutti i casi|Tutti i casi sono disponibili/ }).isVisible(), 'offline: pulsante download');
     await ctx.close();

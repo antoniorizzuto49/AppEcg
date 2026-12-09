@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CASES } from '../data/cases';
 import { EMPTY_REPORT } from '../lib/grading';
 import {
@@ -15,9 +15,9 @@ import {
   sanitizeExam,
   startExam,
 } from '../lib/exam';
-import { levelStatuses, recordAttempt } from '../lib/progress';
+import { recordAttempt } from '../lib/progress';
 import { readJson, removeKey, writeJson } from '../lib/storage';
-import { setProgress, useProgress } from '../state/progressStore';
+import { setProgress } from '../state/progressStore';
 import { navigate } from '../state/router';
 import type { UserReport } from '../types/ecgCase';
 import { EcgViewer } from '../components/viewer/EcgViewer';
@@ -25,7 +25,7 @@ import { ReportPanel } from '../components/report/ReportPanel';
 import { CaseHeader } from '../components/CaseHeader';
 import { PracticeScreen } from './PracticeScreen';
 import { TopBar, nextBtn } from '../components/TopBar';
-import { LEVEL_NAMES, btnPrimary, btnSecondary, scoreText } from '../components/ui';
+import { btnPrimary, btnSecondary, scoreText } from '../components/ui';
 import { useSignal } from '../lib/useSignal';
 
 const load = () => sanitizeExam(readJson(EXAM_KEY, null), CASES);
@@ -137,20 +137,15 @@ function gradeEmpty(caseId: string) {
 }
 
 function ExamSetup({ onStart }: { onStart: (e: ExamState) => void }) {
-  const p = useProgress();
-  const open = useMemo(() => levelStatuses(p, CASES).filter((l) => l.unlocked), [p]);
-  const [levels, setLevels] = useState<number[]>(() => open.map((l) => l.level));
   const [size, setSize] = useState<number>(10);
-  const chosen = levels.filter((l) => open.some((o) => o.level === l));
-  const pool = CASES.filter((c) => chosen.includes(c.level)).length;
-  const n = Math.min(size, pool);
+  const n = Math.min(size, CASES.length);
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-5 p-3 sm:p-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-brand-950 sm:text-3xl">Simulazione d'esame</h1>
         <p className="mt-1 text-slate-600">
-          Casi misti a tempo, {EXAM_MINUTES_PER_CASE} minuti a caso. Niente correzione fino alla fine: come in un esame vero.
+          Casi presi a caso da tutti gli argomenti, {EXAM_MINUTES_PER_CASE} minuti a caso. Niente correzione fino alla fine: come in un esame vero.
         </p>
       </div>
 
@@ -172,37 +167,12 @@ function ExamSetup({ onStart }: { onStart: (e: ExamState) => void }) {
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend className="mb-2 font-semibold text-slate-800">Livelli</legend>
-        <div className="flex flex-col gap-2">
-          {open.map((l) => (
-            <label key={l.level} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 bg-white px-4">
-              <input
-                type="checkbox"
-                className="size-5 accent-brand-700"
-                checked={levels.includes(l.level)}
-                onChange={() => setLevels((v) => (v.includes(l.level) ? v.filter((x) => x !== l.level) : [...v, l.level]))}
-              />
-              <span className="flex-1 font-medium text-slate-800">
-                Livello {l.level} · {LEVEL_NAMES[l.level]}
-              </span>
-              <span className="text-sm text-slate-500 tabular-nums">{l.total} casi</span>
-            </label>
-          ))}
-        </div>
-        {open.length < levelStatuses(p, CASES).length && <p className="mt-2 text-sm text-slate-500">Gli altri livelli entrano nell'esame quando li sblocchi.</p>}
-      </fieldset>
-
       <button
         type="button"
-        disabled={n === 0}
-        onClick={() => {
-          const ids = pickExamCases(CASES, chosen, n, rng(Date.now()));
-          onStart({ ...startExam(ids, Date.now()), levels: chosen });
-        }}
+        onClick={() => onStart(startExam(pickExamCases(CASES, n, rng(Date.now())), Date.now()))}
         className={`${btnPrimary} w-full`}
       >
-        {n === 0 ? 'Scegli almeno un livello' : `Inizia: ${n} casi, ${n * EXAM_MINUTES_PER_CASE} minuti`}
+        {`Inizia: ${n} casi, ${n * EXAM_MINUTES_PER_CASE} minuti`}
       </button>
     </main>
   );
@@ -280,7 +250,7 @@ function ExamRunning({ exam, onChange }: { exam: ExamState; onChange: (e: ExamSt
             </button>
           )}
         </div>
-        <CaseHeader ecgCase={c} />
+        <CaseHeader key={caseId} ecgCase={c} number={exam.index + 1} revealed={false} />
         <EcgViewer signal={signal} loading={loading} error={error} />
       </div>
       <aside className="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-18 lg:max-h-[calc(100dvh-5.5rem)]">

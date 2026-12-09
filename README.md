@@ -32,15 +32,17 @@ npm run build      # build di produzione in dist/
 
 ## Allenamento
 
-- **Home** (`src/screens/HomeScreen.tsx`): caso consigliato, casi svolti e superati, giorni di fila,
-  percorso a livelli e diagnosi su cui si sbaglia di più.
+- **Nessun indizio prima della risposta**: i casi sono mescolati con un seme proprio del
+  dispositivo (`src/lib/order.ts`, mai due diagnosi uguali di fila) e anonimi ("Caso 12 · Uomo,
+  61 anni"). Titolo, livello, argomento, id PTB-XL e storia clinica compaiono solo dopo la
+  correzione (la storia si può aprire prima, con l'avviso che può suggerire la diagnosi).
+- **Home** (`src/screens/HomeScreen.tsx`): caso consigliato, casi svolti e superati, giorni di fila
+  e diagnosi su cui si sbaglia di più.
 - **Ripasso a intervalli** (`src/lib/progress.ts`): sistema di Leitner. Un caso con punteggio
   sotto 80 torna il giorno dopo; ogni risposta giusta lo sposta a 3, 7, 16, 35 giorni. Conta solo
   il primo tentativo su un caso (dopo la correzione le risposte sono note).
-- **Livelli**: il livello 1 è aperto, ogni livello successivo si sblocca con 5 casi superati
-  (≥ 80) del precedente. "Sblocca tutti i livelli" nei Progressi, per chi rivede i casi.
 - **Esame a tempo** (`src/lib/exam.ts`, `src/screens/ExamScreen.tsx`): 5, 10 o 15 casi misti,
-  3 minuti a caso, diagnosi alternate, correzione solo alla fine; sopravvive alla ricarica.
+  3 minuti a caso, casi da tutti gli argomenti con diagnosi alternate, correzione solo alla fine; sopravvive alla ricarica.
 - **Confronto guidato** (`src/lib/typical.ts`, `src/components/CompareView.tsx`): dopo la
   correzione il caso è affiancato all'ECG tipico della diagnosi giusta (e di quella scelta per
   errore), con le derivazioni chiave evidenziate e le voci che cambiano in risalto.
