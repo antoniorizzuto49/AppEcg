@@ -1,0 +1,190 @@
+{
+  "case_id": "ptbxl-10160",
+  "title": "Uomo di 72 anni, palpitazioni",
+  "level": 2,
+  "category": "Aritmie sopraventricolari",
+  "signal_file": "signals/ptbxl-10160.json",
+  "ptbxl": {
+    "ecg_id": 10160,
+    "source": "ptb-xl",
+    "age": 72,
+    "sex": 0,
+    "scp_codes": {
+      "AFLT": 100.0,
+      "NST_": 0.0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": null,
+    "original_report": "rhythm is atrial flutter with 2:1 av block. the flutter rate is slower than usual. this arrhythmia is usually associated with organic heart disease. non-specific st-t wave changes.",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 135,
+    "pr_ms": null,
+    "qrs_ms": 84,
+    "qt_ms": 344,
+    "qtc_bazett_ms": 516,
+    "qrs_axis_deg": 7
+  },
+  "clinical_vignette": {
+    "age": 72,
+    "sex": "M",
+    "presentation": "ECG eseguito per cardiopalmo in un paziente operato di bypass anni fa.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Flutter atriale",
+    "heart_rate_bpm": 135,
+    "axis": "Normale (circa 7°)",
+    "p_wave": "Assenti; onde F di flutter regolari, meglio visibili in II, III, aVF e V1",
+    "pr_interval_ms": "Non valutabile",
+    "qrs_complex": "Stretto (84 ms)",
+    "st_t_changes": "Non valutabile con precisione per la sovrapposizione delle onde F",
+    "qtc_ms": "Circa 516 ms (Bazett), poco affidabile con R-R irregolari",
+    "primary_diagnosis": "Flutter atriale"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Onde F regolari a dente di sega, senza linea isoelettrica tra un'onda e l'altra.",
+      "Frequenza ventricolare di circa 135 bpm.",
+      "QRS stretti (84 ms)."
+    ],
+    "leads_to_inspect": [
+      "II",
+      "III",
+      "aVF",
+      "V1"
+    ],
+    "common_pitfalls": "Con conduzione 2:1 una onda F cade dentro il QRS o la T e il tracciato può sembrare una tachicardia sinusale a circa 150/min: cerca la seconda onda F. Se la conduzione è variabile gli R-R diventano irregolari e si rischia di dire fibrillazione atriale: guarda la regolarità delle onde atriali, non solo dei QRS."
+  },
+  "answer_key": {
+    "rhythm": "flutter",
+    "heart_rate_bpm": 135,
+    "heart_rate_tolerance_pct": 12,
+    "axis": "normale",
+    "pr": "non_valutabile",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "AFLT",
+    "st_t_accepted": [
+      [
+        "sopra_st"
+      ],
+      [
+        "sotto_st"
+      ],
+      [
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st"
+      ],
+      [
+        "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
+        "inversione_t"
+      ]
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Flutter atriale: al posto delle P ci sono onde F regolari 'a dente di sega', circa 300 al minuto, meglio visibili in II, III, aVF e V1. Il rapporto con i QRS può essere fisso o variabile.",
+    "heart_rate": "Con R-R irregolari un singolo intervallo non basta: conta i QRS nei 10 secondi (circa 22) e moltiplica per 6. L'algoritmo automatico misura una media di 135 bpm; la tolleranza qui è un po' più ampia.",
+    "axis": "L'asse QRS stimato è di circa 7°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "Senza onde P organizzate non esiste un intervallo PR da misurare: la risposta corretta è 'Non valutabile'.",
+    "qrs": "QRS di circa 84 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Le onde F si sovrappongono al tratto ST e alla T e possono simulare alterazioni della ripolarizzazione: qui non si giudica il tratto ST come se fosse un ritmo sinusale, quindi accetto le diverse descrizioni.",
+    "diagnosis": "Flutter atriale. Nel referto indica il tipo di conduzione (per esempio 2:1, 4:1 o variabile) e la frequenza ventricolare."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2",
+      "litfl-flutter"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-flutter"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "II",
+      "aVF",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "st_up": [],
+    "st_down": [
+      "II",
+      "aVF",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AFLT: {'AFLT': 100.0, 'NST_': 0.0} (validata da cardiologo: True)",
+      "Referto originale: rhythm is atrial flutter with 2:1 av block. the flutter rate is slower than usual. this arrhythmia is usually associated with organic heart disease. non-specific st-t wave changes.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: alterazioni della T citate nel referto originale; ST sottoslivellato ≥1 mm in II, aVF, V3, V4, V5, V6 (12SL); alterazioni aspecifiche del tratto ST secondo il 12SL"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

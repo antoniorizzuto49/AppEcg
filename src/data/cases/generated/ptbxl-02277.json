@@ -1,0 +1,149 @@
+{
+  "case_id": "ptbxl-02277",
+  "title": "Uomo di 59 anni, palpitazioni regolari",
+  "level": 1,
+  "category": "Ritmi sinusali",
+  "signal_file": "signals/ptbxl-02277.json",
+  "ptbxl": {
+    "ecg_id": 2277,
+    "source": "ptb-xl",
+    "age": 59,
+    "sex": 0,
+    "scp_codes": {
+      "NORM": 80.0,
+      "STACH": 0.0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": null,
+    "original_report": "sinus tachycardia. otherwise normal ecg.",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 110,
+    "pr_ms": 132,
+    "qrs_ms": 86,
+    "qt_ms": 336,
+    "qtc_bazett_ms": 454,
+    "qrs_axis_deg": 70
+  },
+  "clinical_vignette": {
+    "age": 59,
+    "sex": "M",
+    "presentation": "Si presenta con febbre da due giorni e brividi. Nessun dolore toracico.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 110,
+    "axis": "Normale (circa 70°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "132 ms",
+    "qrs_complex": "Stretto (86 ms)",
+    "st_t_changes": "Nessuna alterazione significativa",
+    "qtc_ms": "Circa 454 ms (Bazett), sovrastimato da Bazett a frequenze sopra 100",
+    "primary_diagnosis": "Tachicardia sinusale"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Frequenza di circa 110 bpm, oltre il limite di 100.",
+      "Onde P sinusali davanti a ogni QRS.",
+      "PR 132 ms e QRS 86 ms nella norma."
+    ],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "aVR",
+      "V1"
+    ],
+    "common_pitfalls": "A frequenze elevate la P può fondersi con la T precedente e far pensare a un'altra tachicardia sopraventricolare: cerca le P nella striscia lunga e nelle derivazioni dove sono più evidenti. Un flutter con conduzione 2:1 dà spesso una frequenza fissa intorno a 150/min: diffida di una 'tachicardia sinusale' che non varia mai."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 110,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "STACH",
+    "pr_accepted": [
+      "corto"
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P positive in II e negative in aVR davanti a ogni QRS, solo più frequenti del normale.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 18) e moltiplica per 6, oppure misura un R-R con il calibro (circa 545 ms). L'algoritmo automatico misura 110 bpm.",
+    "axis": "L'asse QRS stimato è di circa 70°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 132 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
+    "qrs": "QRS di circa 86 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione. Con frequenze alte le onde P possono avvicinarsi alla T precedente: non scambiarle per alterazioni della T.",
+    "diagnosis": "Tachicardia sinusale (frequenza sopra 100 bpm con ritmo sinusale). Quasi sempre è una risposta a una causa (febbre, dolore, disidratazione, ansia, anemia): nel referto va indicata, in clinica va cercata la causa."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2",
+      "litfl-stach"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-stach"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL STACH: {'NORM': 80.0, 'STACH': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus tachycardia. otherwise normal ecg.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

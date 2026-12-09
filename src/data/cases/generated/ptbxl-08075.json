@@ -1,0 +1,181 @@
+{
+  "case_id": "ptbxl-08075",
+  "title": "Uomo di 51 anni, dolore toracico",
+  "level": 4,
+  "category": "Sindromi coronariche acute",
+  "signal_file": "signals/ptbxl-08075.json",
+  "ptbxl": {
+    "ecg_id": 8075,
+    "source": "ptb-xl",
+    "age": 51,
+    "sex": 0,
+    "scp_codes": {
+      "IMI": 100.0,
+      "STD_": 0.0,
+      "SR": 0.0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": "Stadium I",
+    "original_report": "sinus rhythm. st segments are elevated in ii, iii, avf. st segments are depressed in i, avl. t waves are flat in i and inverted in avl. appearances are consistent with early inferior myocardial infarction. suggest enzyme studies and repeat.",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 91,
+    "pr_ms": 128,
+    "qrs_ms": 84,
+    "qt_ms": 340,
+    "qtc_bazett_ms": 418,
+    "qrs_axis_deg": 3
+  },
+  "clinical_vignette": {
+    "age": 51,
+    "sex": "M",
+    "presentation": "Arriva per dolore toracico oppressivo comparso a riposo, con un episodio di vomito.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 91,
+    "axis": "Normale (circa 3°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "128 ms",
+    "qrs_complex": "Stretto (84 ms)",
+    "st_t_changes": "Sopraslivellamento ST in II, III e aVF",
+    "qtc_ms": "Circa 418 ms (Bazett)",
+    "primary_diagnosis": "Infarto miocardico inferiore con sopraslivellamento ST (STEMI inferiore)"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Sopraslivellamento ST in II, III e aVF.",
+      "Possibile sottoslivellamento speculare in I e aVL.",
+      "QRS di 84 ms: nessun blocco di branca che confonda la lettura."
+    ],
+    "leads_to_inspect": [
+      "II",
+      "III",
+      "aVF",
+      "I",
+      "aVL"
+    ],
+    "common_pitfalls": "Se il sopraslivellamento in III è maggiore che in II, pensa alla coronaria destra e valuta il ventricolo destro con le derivazioni destre (V4R). Nella pericardite il sopraslivellamento è diffuso, senza reciproco (tranne aVR) e spesso con PR sottoslivellato."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 91,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "sopra_st"
+    ],
+    "diagnosis": "IMI",
+    "st_t_accepted": [
+      [
+        "sopra_st",
+        "sotto_st"
+      ],
+      [
+        "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
+        "inversione_t"
+      ]
+    ],
+    "pr_accepted": [
+      "corto"
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS. Nell'infarto inferiore controlla con cura PR e P: bradicardie e blocchi atrioventricolari sono frequenti.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 15) e moltiplica per 6, oppure misura un R-R con il calibro (circa 659 ms). L'algoritmo automatico misura 91 bpm.",
+    "axis": "L'asse QRS stimato è di circa 3°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 128 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
+    "qrs": "QRS di circa 84 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Il reperto chiave è il sopraslivellamento ST in almeno due derivazioni inferiori (II, III, aVF), con soglia di 1 mm al punto J. Spesso c'è un sottoslivellamento speculare in I e aVL: segnalarlo non è un errore, anzi rafforza la diagnosi.",
+    "diagnosis": "Infarto inferiore con sopraslivellamento ST (STEMI inferiore). Con un quadro clinico compatibile richiede la riperfusione immediata secondo le linee guida ESC 2023."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st",
+      "aha-ecg-6",
+      "udmi-4",
+      "litfl-inf-stemi"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "esc-acs-2023",
+      "udmi-4",
+      "litfl-inf-stemi"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "II",
+      "III",
+      "aVL",
+      "aVF"
+    ],
+    "st_up": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL IMI: {'IMI': 100.0, 'STD_': 0.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus rhythm. st segments are elevated in ii, iii, avf. st segments are depressed in i, avl. t waves are flat in i and inverted in avl. appearances are consistent with early inferior myocardial infarction. suggest enzyme studies and repeat.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: T negativa ≥1 mm in aVL (12SL); alterazioni della T citate nel referto originale; sottoslivellamento ST citato nel referto originale; alterazioni aspecifiche del tratto ST secondo il 12SL; sopraslivellamento ST citato nel referto originale"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

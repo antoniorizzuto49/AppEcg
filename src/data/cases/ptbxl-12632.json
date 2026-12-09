@@ -1,0 +1,149 @@
+{
+  "case_id": "ptbxl-12632",
+  "title": "Donna di 61 anni con palpitazioni",
+  "level": 2,
+  "category": "Aritmie sopraventricolari",
+  "signal_file": "signals/ptbxl-12632.json",
+  "ptbxl": {
+    "ecg_id": 12632,
+    "source": "ptb-xl",
+    "age": 61,
+    "sex": 1,
+    "scp_codes": {
+      "AFIB": 100,
+      "LVOLT": 0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": null,
+    "original_report": "atrial fibrillation with rapid ventricular response. low limb lead voltage. otherwise normal ecg.",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 103,
+    "pr_ms": null,
+    "qrs_ms": 80,
+    "qt_ms": 300,
+    "qtc_bazett_ms": 393,
+    "qrs_axis_deg": 21
+  },
+  "clinical_vignette": {
+    "age": 61,
+    "sex": "F",
+    "presentation": "Da ieri sera avverte il cuore che batte veloce e in modo disordinato, con lieve affanno salendo le scale. È ipertesa in terapia. Nessun dolore toracico né svenimenti. Al polso radiale il battito è irregolare.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Fibrillazione atriale",
+    "heart_rate_bpm": 103,
+    "axis": "Normale (circa +20°)",
+    "p_wave": "Assenti: nessuna onda P organizzata, linea di base irregolare",
+    "pr_interval_ms": "Non valutabile",
+    "qrs_complex": "Stretto (80 ms)",
+    "st_t_changes": "Nessuna alterazione significativa",
+    "qtc_ms": "Non affidabile con R-R irregolari (circa 390 ms sulla media)",
+    "primary_diagnosis": "Fibrillazione atriale a elevata risposta ventricolare (circa 100/min)"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Gli intervalli R-R cambiano di continuo senza uno schema che si ripete (da circa 470 a 760 ms): ritmo irregolarmente irregolare.",
+      "Non si riconoscono onde P organizzate in nessuna derivazione; al loro posto la linea di base è irregolare.",
+      "I QRS sono stretti (80 ms): gli impulsi raggiungono i ventricoli attraverso le vie di conduzione normali.",
+      "Ci sono 17 QRS in 10 secondi, quindi circa 100-105/min: risposta ventricolare elevata.",
+      "Voltaggi piuttosto bassi nelle derivazioni periferiche, segnalati come possibili nel referto originale."
+    ],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "V1",
+      "V2",
+      "I"
+    ],
+    "common_pitfalls": "A frequenze alte gli R-R possono sembrare regolari a colpo d'occhio: confronta con il calibro almeno 4-5 intervalli consecutivi. Il flutter atriale mostra onde a dente di sega regolari (circa 300/min), spesso con conduzione fissa e quindi R-R regolari. Le extrasistoli atriali frequenti rendono il ritmo irregolare ma le P restano visibili. Un artefatto da tremore può imitare la linea di base della FA: cerca le P nelle altre derivazioni. Infine, in FA il QTc calcolato su R-R irregolari non è affidabile."
+  },
+  "answer_key": {
+    "rhythm": "fa",
+    "heart_rate_bpm": 103,
+    "heart_rate_tolerance_pct": 12,
+    "axis": "normale",
+    "pr": "non_valutabile",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "AFIB",
+    "diagnosis_accepted": [],
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
+    ],
+    "diagnosis_also": [
+      "NDT"
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Fibrillazione atriale: R-R irregolarmente irregolari e assenza di onde P distinte. Le linee guida ESC 2024 richiedono proprio questi due elementi su un ECG a 12 derivazioni (o su una registrazione di almeno 30 secondi) per porre la diagnosi.",
+    "heart_rate": "Con R-R irregolari un singolo intervallo non basta. Conta i QRS nei 10 secondi della striscia (17) e moltiplica per 6: circa 102/min. L'algoritmo automatico misura 103 bpm. La tolleranza qui è un po' più ampia (±12%).",
+    "axis": "QRS positivo in I e in aVF: asse normale (circa +20°). I voltaggi bassi nelle periferiche rendono la stima meno immediata, ma il quadrante è chiaro.",
+    "pr": "Senza onde P non esiste un PR: la risposta corretta è 'Non valutabile'. Segnare 'Normale' è un errore tipico di chi compila la checklist in automatico.",
+    "qrs": "QRS stretto (80 ms). Una FA con QRS largo farebbe pensare a blocco di branca, conduzione aberrante o pre-eccitazione.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione: il tratto ST resta vicino alla linea isoelettrica in tutte le derivazioni. Le misure automatiche trovano un sottoslivellamento di circa 0,5 mm in alcune derivazioni contigue, che il cardiologo non ha giudicato significativo: descriverlo non è un errore.",
+    "diagnosis": "Fibrillazione atriale con risposta ventricolare elevata (circa 100/min). Nella pratica si valuta subito anche il rischio tromboembolico, che le linee guida ESC 2024 stimano con il punteggio CHA2DS2-VA. Indicare anche 'alterazioni aspecifiche ST-T' per il lieve sottoslivellamento non è un errore."
+  },
+  "field_sources": {
+    "rhythm": [
+      "esc-af-2024",
+      "aha-ecg-2",
+      "litfl-af"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3"
+    ],
+    "st_t": [
+      "aha-ecg-4"
+    ],
+    "diagnosis": [
+      "esc-af-2024",
+      "litfl-af"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Record PTB-XL validato (AFIB 100). Misure da PTB-XL+ (GE 12SL). Storia clinica ricostruita. Testi da revisionare."
+  },
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia)",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  }
+}

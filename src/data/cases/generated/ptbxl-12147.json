@@ -1,0 +1,153 @@
+{
+  "case_id": "ptbxl-12147",
+  "title": "Uomo di 61 anni, battito irregolare",
+  "level": 2,
+  "category": "Aritmie sopraventricolari",
+  "signal_file": "signals/ptbxl-12147.json",
+  "ptbxl": {
+    "ecg_id": 12147,
+    "source": "ptb-xl",
+    "age": 61,
+    "sex": 0,
+    "scp_codes": {
+      "NORM": 50.0,
+      "AFIB": 0.0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": null,
+    "original_report": "atrial fibrillation with rapid ventricular response. low limb lead voltage. otherwise no definite pathology.",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 98,
+    "pr_ms": null,
+    "qrs_ms": 86,
+    "qt_ms": 340,
+    "qtc_bazett_ms": 434,
+    "qrs_axis_deg": 4
+  },
+  "clinical_vignette": {
+    "age": 61,
+    "sex": "M",
+    "presentation": "ECG di controllo in un paziente con affanno lieve da qualche settimana. Polso radiale irregolare.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Fibrillazione atriale",
+    "heart_rate_bpm": 98,
+    "axis": "Normale (circa 4°)",
+    "p_wave": "Assenti; linea di base irregolare per l'attività fibrillatoria",
+    "pr_interval_ms": "Non valutabile",
+    "qrs_complex": "Stretto (86 ms)",
+    "st_t_changes": "Nessuna alterazione primaria",
+    "qtc_ms": "Circa 434 ms (Bazett), poco affidabile con R-R irregolari",
+    "primary_diagnosis": "Fibrillazione atriale"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "R-R irregolarmente irregolari, senza uno schema che si ripete.",
+      "Nessuna onda P organizzata; linea di base irregolare.",
+      "QRS stretti (86 ms): conduzione ai ventricoli per le vie normali.",
+      "Frequenza ventricolare media di circa 98 bpm."
+    ],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "V1"
+    ],
+    "common_pitfalls": "A frequenze alte gli R-R possono sembrare regolari: confronta con il calibro almeno 4-5 intervalli. Il flutter ha onde a dente di sega regolari e spesso R-R regolari; le extrasistoli atriali frequenti danno irregolarità ma con P visibili. In FA il QTc calcolato su R-R irregolari non è affidabile."
+  },
+  "answer_key": {
+    "rhythm": "fa",
+    "heart_rate_bpm": 98,
+    "heart_rate_tolerance_pct": 12,
+    "axis": "normale",
+    "pr": "non_valutabile",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "AFIB",
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Fibrillazione atriale: intervalli R-R irregolarmente irregolari e nessuna onda P distinta. Sono i due elementi che le linee guida ESC 2024 richiedono per la diagnosi su ECG.",
+    "heart_rate": "Con R-R irregolari un singolo intervallo non basta: conta i QRS nei 10 secondi (circa 16) e moltiplica per 6. L'algoritmo automatico misura una media di 98 bpm; la tolleranza qui è un po' più ampia.",
+    "axis": "L'asse QRS stimato è di circa 4°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "Senza onde P organizzate non esiste un intervallo PR da misurare: la risposta corretta è 'Non valutabile'.",
+    "qrs": "QRS di circa 86 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Nessuna alterazione primaria della ripolarizzazione. Con frequenze elevate un lieve sottoslivellamento può comparire anche senza ischemia, quindi lo accetto.",
+    "diagnosis": "Fibrillazione atriale. Nel referto indica la frequenza ventricolare media; in clinica si valuta subito il rischio tromboembolico (CHA2DS2-VA secondo le linee guida ESC 2024)."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2",
+      "esc-af-2024",
+      "litfl-af"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "esc-af-2024",
+      "litfl-af"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AFIB: {'NORM': 50.0, 'AFIB': 0.0} (validata da cardiologo: True)",
+      "Referto originale: atrial fibrillation with rapid ventricular response. low limb lead voltage. otherwise no definite pathology.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

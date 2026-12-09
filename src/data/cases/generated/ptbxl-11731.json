@@ -1,0 +1,158 @@
+{
+  "case_id": "ptbxl-11731",
+  "title": "Donna di 42 anni, palpitazioni regolari",
+  "level": 1,
+  "category": "Ritmi sinusali",
+  "signal_file": "signals/ptbxl-11731.json",
+  "ptbxl": {
+    "ecg_id": 11731,
+    "source": "ptb-xl",
+    "age": 42,
+    "sex": 1,
+    "scp_codes": {
+      "NORM": 80.0,
+      "STACH": 0.0
+    },
+    "heart_axis": "MID",
+    "infarction_stadium1": null,
+    "original_report": "sinustachykardie lagetyp normal sonst normales ekg 4.46                          unbestÄtigter bericht",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 106,
+    "pr_ms": 146,
+    "qrs_ms": 84,
+    "qt_ms": 344,
+    "qtc_bazett_ms": 456,
+    "qrs_axis_deg": 73
+  },
+  "clinical_vignette": {
+    "age": 42,
+    "sex": "F",
+    "presentation": "Riferisce gastroenterite con vomito da ieri e si sente debole. Nessun dolore toracico.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 106,
+    "axis": "Normale (circa 73°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "146 ms",
+    "qrs_complex": "Stretto (84 ms)",
+    "st_t_changes": "Nessuna alterazione significativa",
+    "qtc_ms": "Circa 456 ms (Bazett), sovrastimato da Bazett a frequenze sopra 100",
+    "primary_diagnosis": "Tachicardia sinusale; inoltre alterazioni aspecifiche st-t"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Frequenza di circa 106 bpm, oltre il limite di 100.",
+      "Onde P sinusali davanti a ogni QRS.",
+      "PR 146 ms e QRS 84 ms nella norma."
+    ],
+    "leads_to_inspect": [
+      "II (striscia del ritmo)",
+      "aVR",
+      "V1"
+    ],
+    "common_pitfalls": "A frequenze elevate la P può fondersi con la T precedente e far pensare a un'altra tachicardia sopraventricolare: cerca le P nella striscia lunga e nelle derivazioni dove sono più evidenti. Un flutter con conduzione 2:1 dà spesso una frequenza fissa intorno a 150/min: diffida di una 'tachicardia sinusale' che non varia mai."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 106,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "STACH",
+    "diagnosis_also": [
+      "NDT"
+    ],
+    "st_t_accepted": [
+      [
+        "inversione_t"
+      ]
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P positive in II e negative in aVR davanti a ogni QRS, solo più frequenti del normale.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 18) e moltiplica per 6, oppure misura un R-R con il calibro (circa 566 ms). L'algoritmo automatico misura 106 bpm.",
+    "axis": "L'asse QRS stimato è di circa 73°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 146 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "qrs": "QRS di circa 84 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione. Con frequenze alte le onde P possono avvicinarsi alla T precedente: non scambiarle per alterazioni della T. In questo tracciato però ci sono anche alterazioni minori (T negativa ≥1 mm in aVL (12SL)): descriverle non è un errore.",
+    "diagnosis": "Tachicardia sinusale (frequenza sopra 100 bpm con ritmo sinusale). Quasi sempre è una risposta a una causa (febbre, dolore, disidratazione, ansia, anemia): nel referto va indicata, in clinica va cercata la causa. Nello stesso tracciato sono presenti anche: Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2",
+      "litfl-stach"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-stach"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "aVL"
+    ],
+    "st_up": [],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL STACH: {'NORM': 80.0, 'STACH': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinustachykardie lagetyp normal sonst normales ekg 4.46                          unbestÄtigter bericht",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: NDT",
+      "Ripolarizzazione: T negativa ≥1 mm in aVL (12SL)"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

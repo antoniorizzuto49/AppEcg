@@ -1,0 +1,189 @@
+{
+  "case_id": "ptbxl-11944",
+  "title": "Uomo di 74 anni, dolore toracico",
+  "level": 4,
+  "category": "Sindromi coronariche acute",
+  "signal_file": "signals/ptbxl-11944.json",
+  "ptbxl": {
+    "ecg_id": 11944,
+    "source": "ptb-xl",
+    "age": 74,
+    "sex": 0,
+    "scp_codes": {
+      "ASMI": 100.0,
+      "SR": 0.0
+    },
+    "heart_axis": "LAD",
+    "infarction_stadium1": "Stadium I",
+    "original_report": "sinusrhythmus linkstyp subakuter anteriorer infarkt t neg in i,avr,avl,v1-5 st-hebung in v1-4",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 61,
+    "pr_ms": 192,
+    "qrs_ms": 106,
+    "qt_ms": 430,
+    "qtc_bazett_ms": 432,
+    "qrs_axis_deg": -13
+  },
+  "clinical_vignette": {
+    "age": 74,
+    "sex": "M",
+    "presentation": "Dolore retrosternale iniziato durante uno sforzo e non passato con il riposo.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 61,
+    "axis": "Normale (circa -13°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "192 ms",
+    "qrs_complex": "Stretto (106 ms)",
+    "st_t_changes": "Sopraslivellamento ST nelle precordiali anteriori",
+    "qtc_ms": "Circa 432 ms (Bazett)",
+    "primary_diagnosis": "Infarto miocardico anteriore con sopraslivellamento ST (STEMI anteriore); inoltre bradicardia sinusale, bav di i grado"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Sopraslivellamento ST in derivazioni contigue anteriori (V2-V3 e oltre), sopra le soglie.",
+      "Eventuali onde Q o QS in V1-V3 indicano necrosi in evoluzione.",
+      "QRS di 106 ms: nessun blocco di branca che confonda la lettura."
+    ],
+    "leads_to_inspect": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "I",
+      "aVL"
+    ],
+    "common_pitfalls": "Misura il sopraslivellamento al punto J rispetto al tratto PR. La ripolarizzazione precoce dà sopraslivellamento concavo senza onde Q e senza reciproco. BBS e ipertrofia ventricolare sinistra possono dare sopraslivellamento in V1-V3. Un aneurisma dopo un vecchio infarto può mantenere ST sopraslivellato: aiutano la clinica e il confronto con ECG precedenti."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 61,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "sopra_st"
+    ],
+    "diagnosis": "AMI",
+    "diagnosis_also": [
+      "SBRAD",
+      "1AVB"
+    ],
+    "st_t_accepted": [
+      [
+        "sopra_st",
+        "sotto_st"
+      ],
+      [
+        "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
+        "inversione_t"
+      ]
+    ],
+    "pr_accepted": [
+      "allungato_bav1"
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 10) e moltiplica per 6, oppure misura un R-R con il calibro (circa 984 ms). L'algoritmo automatico misura 61 bpm.",
+    "axis": "L'asse QRS stimato è di circa -13°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 192 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
+    "qrs": "QRS di circa 106 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Il reperto chiave è il sopraslivellamento ST nelle precordiali anteriori (V1-V4). Le soglie al punto J sono 2 mm in V2-V3 nell'uomo sopra i 40 anni (2,5 mm sotto i 40, 1,5 mm nella donna) e 1 mm nelle altre derivazioni, in almeno due derivazioni contigue. Segnalare anche sottoslivellamenti speculari o T negative non è un errore.",
+    "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore). Con un quadro clinico compatibile richiede la riperfusione immediata secondo le linee guida ESC 2023. Nello stesso tracciato sono presenti anche: Bradicardia sinusale (frequenza sinusale di 61 bpm, al limite dei 60); BAV di I grado (PR di 192 ms, al limite dei 200). Indicarle insieme alla diagnosi principale è corretto."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st",
+      "aha-ecg-6",
+      "udmi-4",
+      "litfl-ant-mi"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "esc-acs-2023",
+      "udmi-4",
+      "litfl-ant-mi"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "aVL",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "st_up": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AMI: {'ASMI': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus linkstyp subakuter anteriorer infarkt t neg in i,avr,avl,v1-5 st-hebung in v1-4",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: SBRAD, 1AVB",
+      "Ripolarizzazione: T negativa ≥1 mm in aVL, V2, V3, V4, V5 (12SL); alterazioni della T citate nel referto originale; sopraslivellamento ST citato nel referto originale"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

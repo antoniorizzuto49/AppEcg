@@ -1,0 +1,165 @@
+{
+  "case_id": "ptbxl-09751",
+  "title": "Donna di 76 anni, ECG di controllo",
+  "level": 3,
+  "category": "Disturbi della conduzione",
+  "signal_file": "signals/ptbxl-09751.json",
+  "ptbxl": {
+    "ecg_id": 9751,
+    "source": "ptb-xl",
+    "age": 76,
+    "sex": 1,
+    "scp_codes": {
+      "LAFB": 100.0,
+      "SR": 0.0
+    },
+    "heart_axis": "ALAD",
+    "infarction_stadium1": null,
+    "original_report": "sinusrhythmus p-sinistrocardiale ueberdrehter linkstyp linksanteriorer hemiblock qt-verlÄngerung 4.46                          unbestÄtigter bericht",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 90,
+    "pr_ms": 136,
+    "qrs_ms": 88,
+    "qt_ms": 348,
+    "qtc_bazett_ms": 425,
+    "qrs_axis_deg": -60
+  },
+  "clinical_vignette": {
+    "age": 76,
+    "sex": "F",
+    "presentation": "Controllo annuale dal medico di base. Asintomatico.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 90,
+    "axis": "Deviato a sinistra (circa -60°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "136 ms",
+    "qrs_complex": "Stretto (88 ms)",
+    "st_t_changes": "Nessuna alterazione significativa",
+    "qtc_ms": "Circa 425 ms (Bazett)",
+    "primary_diagnosis": "Emiblocco anteriore sinistro; inoltre alterazioni aspecifiche st-t"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Asse QRS di circa -60°: deviazione assiale sinistra marcata.",
+      "qR in I e aVL, rS in II, III e aVF.",
+      "QRS non allargato (88 ms)."
+    ],
+    "leads_to_inspect": [
+      "I",
+      "aVL",
+      "II",
+      "III",
+      "aVF"
+    ],
+    "common_pitfalls": "Una deviazione sinistra tra -30° e -45° non basta per l'emiblocco. Prima di dirlo escludi un infarto inferiore pregresso (onde Q in II, III, aVF) e la pre-eccitazione, che possono spostare l'asse a sinistra."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 90,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "sinistra",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "LAFB",
+    "diagnosis_also": [
+      "NDT"
+    ],
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
+    ],
+    "pr_accepted": [
+      "corto"
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 15) e moltiplica per 6, oppure misura un R-R con il calibro (circa 667 ms). L'algoritmo automatico misura 90 bpm.",
+    "axis": "L'asse QRS stimato è di circa -60°, cioè oltre -30°: deviazione assiale sinistra. Il segno rapido: QRS positivo in I ma prevalentemente negativo in II e aVF.",
+    "pr": "PR di circa 136 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è entro 20 ms (mezzo quadratino) dal limite: misurando a mano si può cadere dall'altra parte, quindi accetto anche la categoria adiacente.",
+    "qrs": "QRS di circa 88 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione. In questo tracciato però ci sono anche alterazioni minori (ST sottoslivellato di 0,5-1 mm in V5, V6 (12SL), giudicato non significativo dal cardiologo; alterazioni aspecifiche del tratto ST secondo il 12SL): descriverle non è un errore.",
+    "diagnosis": "Emiblocco anteriore sinistro: asse tra -45° e -90°, qR in I e aVL, rS in II, III e aVF, QRS sotto i 120 ms. Nello stesso tracciato sono presenti anche: Alterazioni aspecifiche ST-T (alterazioni minori della ripolarizzazione documentate). Indicarle insieme alla diagnosi principale è corretto."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis",
+      "litfl-lafb",
+      "aha-ecg-3"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-lafb",
+      "aha-ecg-3"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF",
+      "III",
+      "aVL"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL LAFB: {'LAFB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus p-sinistrocardiale ueberdrehter linkstyp linksanteriorer hemiblock qt-verlÄngerung 4.46                          unbestÄtigter bericht",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: NDT",
+      "Ripolarizzazione: ST sottoslivellato di 0,5-1 mm in V5, V6 (12SL), giudicato non significativo dal cardiologo; alterazioni aspecifiche del tratto ST secondo il 12SL"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}
