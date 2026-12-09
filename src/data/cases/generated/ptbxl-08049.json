@@ -1,0 +1,164 @@
+{
+  "case_id": "ptbxl-08049",
+  "title": "Uomo di 85 anni, ipertensione di lunga data",
+  "level": 3,
+  "category": "Ipertrofie",
+  "signal_file": "signals/ptbxl-08049.json",
+  "ptbxl": {
+    "ecg_id": 8049,
+    "source": "ptb-xl",
+    "age": 85,
+    "sex": 0,
+    "scp_codes": {
+      "LVH": 50.0,
+      "VCLVH": 0.0,
+      "STD_": 0.0,
+      "SR": 0.0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": null,
+    "original_report": "sinus rhythm. voltages are high in chest leads suggesting lvh. st segments are depressed in ii, iii, avf, v4,5,6. this may be due to lv strain or ischaemia.",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 86,
+    "pr_ms": 128,
+    "qrs_ms": 88,
+    "qt_ms": 358,
+    "qtc_bazett_ms": 428,
+    "qrs_axis_deg": 53
+  },
+  "clinical_vignette": {
+    "age": 85,
+    "sex": "M",
+    "presentation": "Iperteso da molti anni, con pressione poco controllata. ECG di controllo.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 86,
+    "axis": "Normale (circa 53°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "128 ms",
+    "qrs_complex": "Stretto (88 ms)",
+    "st_t_changes": "Pattern da sovraccarico: T negative e ST sottoslivellato nelle derivazioni laterali",
+    "qtc_ms": "Circa 428 ms (Bazett)",
+    "primary_diagnosis": "Ipertrofia ventricolare sinistra (criteri di voltaggio)"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Indice di Sokolow-Lyon misurato: circa 54 mm (soglia 35 mm).",
+      "Voltaggi del QRS aumentati nelle precordiali.",
+      "QRS non allargato (88 ms).",
+      "Ritmo sinusale a circa 86 bpm."
+    ],
+    "leads_to_inspect": [
+      "V1",
+      "V5",
+      "V6",
+      "aVL"
+    ],
+    "common_pitfalls": "Nei giovani e nelle persone magre i voltaggi alti possono essere normali. Un ECG senza criteri di voltaggio non esclude l'ipertrofia: l'esame di riferimento è l'ecocardiogramma. Controlla sempre che la taratura sia 10 mm/mV."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 86,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "sotto_st"
+    ],
+    "diagnosis": "LVH",
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ],
+      [
+        "normale"
+      ]
+    ],
+    "pr_accepted": [
+      "corto"
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 14) e moltiplica per 6, oppure misura un R-R con il calibro (circa 698 ms). L'algoritmo automatico misura 86 bpm.",
+    "axis": "L'asse QRS stimato è di circa 53°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 128 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente. Il valore è vicino al limite, quindi accetto anche la categoria adiacente.",
+    "qrs": "QRS di circa 88 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Qui c'è il pattern da sovraccarico (strain): T negative asimmetriche, a volte con ST lievemente sottoslivellato, nelle derivazioni laterali (I, aVL, V5-V6). È un'alterazione secondaria all'ipertrofia, ma va descritta. Qui le alterazioni sono descritte nel referto originale ma restano sotto 1 mm nelle misure automatiche, quindi accetto anche 'Normale'.",
+    "diagnosis": "Ipertrofia ventricolare sinistra: aumento dei voltaggi del QRS (per esempio con l'indice di Sokolow-Lyon, S in V1 più R in V5 o V6 ≥ 35 mm). I criteri di voltaggio sono specifici ma poco sensibili."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-lvh",
+      "aha-ecg-5"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V5",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL LVH: {'LVH': 50.0, 'VCLVH': 0.0, 'STD_': 0.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus rhythm. voltages are high in chest leads suggesting lvh. st segments are depressed in ii, iii, avf, v4,5,6. this may be due to lv strain or ischaemia.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: sottoslivellamento ST citato nel referto originale; alterazioni aspecifiche del tratto ST secondo il 12SL",
+      "Pattern da sovraccarico ventricolare sinistro: chiave ST-T adattata"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

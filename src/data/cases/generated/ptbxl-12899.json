@@ -30,7 +30,7 @@
   "clinical_vignette": {
     "age": 67,
     "sex": "F",
-    "presentation": "Arriva per dolore toracico oppressivo comparso a riposo, con un episodio di vomito.",
+    "presentation": "Dolore al petto e alla mandibola da circa due ore. Si sente debole.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -166,6 +166,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL IMI: {'IMI': 100.0, 'STD_': 0.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus rhythm. st segments are elevated in ii, iii, avf. st segments are depressed in i, avl, this is probably  reciprocal. consistent with early inferior myocardial infarction.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: T negativa ≥1 mm in I, aVL (12SL); ST sottoslivellato ≥1 mm in I, aVL, V2 (12SL); sottoslivellamento ST citato nel referto originale; sopraslivellamento ST citato nel referto originale"
+    ]
   },
   "review": {
     "status": "bozza",

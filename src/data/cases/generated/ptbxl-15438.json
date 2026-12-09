@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 67,
     "sex": "M",
-    "presentation": "Controllo cardiologico programmato. Asintomatico al momento.",
+    "presentation": "ECG eseguito per affanno da sforzo da alcuni mesi.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -71,18 +71,12 @@
     "diagnosis": "CLBBB",
     "st_t_accepted": [
       [
-        "inversione_t"
-      ],
-      [
-        "sotto_st",
-        "inversione_t"
+        "sopra_st"
       ],
       [
         "sotto_st"
       ],
       [
-        "sopra_st",
-        "sotto_st",
         "inversione_t"
       ],
       [
@@ -91,6 +85,15 @@
       ],
       [
         "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
         "inversione_t"
       ]
     ]
@@ -179,6 +182,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL CLBBB: {'CLBBB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus linkstyp linksschenkelblock path. repolarisation pathologisch",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: T negativa ≥1 mm in I, II, aVL, V5, V6 (12SL); alterazioni della T citate nel referto originale; ST sottoslivellato ≥1 mm in I, II, V5, V6 (12SL)"
+    ]
   },
   "review": {
     "status": "bozza",

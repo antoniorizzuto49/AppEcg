@@ -1,0 +1,178 @@
+{
+  "case_id": "ptbxl-12627",
+  "title": "Donna di 76 anni, ECG di controllo",
+  "level": 3,
+  "category": "Disturbi della conduzione",
+  "signal_file": "signals/ptbxl-12627.json",
+  "ptbxl": {
+    "ecg_id": 12627,
+    "source": "ptb-xl",
+    "age": 76,
+    "sex": 1,
+    "scp_codes": {
+      "CRBBB": 100.0,
+      "SR": 0.0
+    },
+    "heart_axis": "LAD",
+    "infarction_stadium1": null,
+    "original_report": "sinusrhythmus linkstyp rechtsschenkelblock pathologisch",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 60,
+    "pr_ms": 168,
+    "qrs_ms": 134,
+    "qt_ms": 440,
+    "qtc_bazett_ms": 440,
+    "qrs_axis_deg": 11
+  },
+  "clinical_vignette": {
+    "age": 76,
+    "sex": "F",
+    "presentation": "Controllo per ipertensione arteriosa. Asintomatico.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 60,
+    "axis": "Normale (circa 11°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "168 ms",
+    "qrs_complex": "Largo, morfologia da blocco di branca destra (134 ms)",
+    "st_t_changes": "Alterazioni secondarie al blocco di branca (T negative in V1-V3)",
+    "qtc_ms": "Circa 440 ms (Bazett)",
+    "primary_diagnosis": "Blocco di branca destra completo"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "QRS di circa 134 ms, oltre i 120 ms.",
+      "Aspetto rSR' ('a M') in V1-V2.",
+      "Onda S larga e impastata in I, aVL e V5-V6."
+    ],
+    "leads_to_inspect": [
+      "V1",
+      "V2",
+      "I",
+      "V6"
+    ],
+    "common_pitfalls": "Se il QRS è tra 110 e 119 ms con lo stesso aspetto si parla di blocco incompleto. Il BBD non impedisce di riconoscere un infarto: il sopraslivellamento ST resta valutabile. Non confondere l'aspetto in V1 con la pre-eccitazione o con la sindrome di Brugada."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 60,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "largo_bbd",
+    "st_t": [
+      "normale"
+    ],
+    "diagnosis": "CRBBB",
+    "st_t_accepted": [
+      [
+        "sopra_st"
+      ],
+      [
+        "sotto_st"
+      ],
+      [
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st"
+      ],
+      [
+        "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
+        "inversione_t"
+      ]
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 10) e moltiplica per 6, oppure misura un R-R con il calibro (circa 1000 ms). L'algoritmo automatico misura 60 bpm.",
+    "axis": "L'asse QRS stimato è di circa 11°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 168 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "qrs": "QRS di circa 134 ms (almeno 120 ms) con aspetto rSR' in V1 e S larga in I e V6: blocco di branca destra completo.",
+    "st_t": "Nel blocco di branca destra la T è spesso negativa in V1-V3: è un'alterazione secondaria al disturbo di conduzione, non un segno di ischemia. Accetto sia 'Normale' (nessuna alterazione primaria) sia la descrizione delle alterazioni secondarie.",
+    "diagnosis": "Blocco di branca destra completo: QRS di almeno 120 ms, rSR' in V1-V2 e S larga in I e V6."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs",
+      "litfl-rbbb"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "litfl-rbbb"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V2",
+      "I",
+      "V6"
+    ],
+    "st_t": [],
+    "st_up": [],
+    "st_down": []
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL CRBBB: {'CRBBB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus linkstyp rechtsschenkelblock pathologisch",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: T negativa ≥1 mm in V2 (12SL)"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

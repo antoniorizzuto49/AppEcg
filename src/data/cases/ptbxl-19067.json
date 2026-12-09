@@ -84,7 +84,10 @@
       ]
     ],
     "diagnosis": "AMI",
-    "diagnosis_accepted": []
+    "diagnosis_accepted": [],
+    "diagnosis_also": [
+      "LMI"
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P regolari davanti a ogni QRS. Nelle periferiche le P sono piccole per i bassi voltaggi, ma si vedono bene nella striscia in II.",
@@ -93,7 +96,7 @@
     "pr": "PR di circa 160 ms: normale.",
     "qrs": "QRS di 102 ms: non è un blocco di branca completo, che richiede almeno 120 ms. È importante perché con un blocco di branca sinistra i criteri per lo STEMI sarebbero diversi.",
     "st_t": "Il reperto chiave è il sopraslivellamento ST da V1 a V5 (fino a circa 5 mm in V3-V4). Le soglie al punto J sono 2 mm in V2-V3 per un uomo sopra i 40 anni e 1 mm nelle altre derivazioni, in almeno due derivazioni contigue. Le T con parte finale negativa in V2-V5 completano il quadro; segnalarle dà il punteggio pieno, ma anche il solo sopraslivellamento è corretto.",
-    "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore): sopraslivellamento in derivazioni contigue sopra le soglie, con QS in V1-V3, in un paziente con dolore toracico. Secondo le linee guida ESC 2023 richiede la riperfusione immediata."
+    "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore): sopraslivellamento in derivazioni contigue sopra le soglie, con QS in V1-V3, in un paziente con dolore toracico. Secondo le linee guida ESC 2023 richiede la riperfusione immediata. L'etichetta PTB-XL indica anche un'estensione anterolaterale (ALMI) e il sopraslivellamento arriva a V5: aggiungere 'infarto laterale' è corretto."
   },
   "field_sources": {
     "rhythm": [

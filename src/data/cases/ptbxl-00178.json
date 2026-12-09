@@ -72,12 +72,15 @@
       "normale"
     ],
     "diagnosis": "NORM",
-    "diagnosis_accepted": []
+    "diagnosis_accepted": [],
+    "axis_accepted": [
+      "destra"
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: onde P tutte uguali davanti a ogni QRS, positive in II e negative in aVR, con rapporto 1:1. Conviene sempre partire dalla striscia lunga in II.",
     "heart_rate": "Il modo più semplice: conta i QRS nella striscia di 10 secondi (12) e moltiplica per 6, cioè circa 72/min. Con il calibro su due R consecutive trovi un R-R di circa 820 ms, cioè 73 bpm.",
-    "axis": "QRS positivo in I e in aVF: asse normale. Il QRS più isodifasico è in I, quindi l'asse è quasi perpendicolare a I, cioè vicino a +80/+90°. Siamo comunque entro il limite normale di +90°.",
+    "axis": "QRS positivo in I e in aVF: asse normale. Il QRS più isodifasico è in I, quindi l'asse è quasi perpendicolare a I, cioè vicino a +80/+90°. Siamo comunque entro il limite normale di +90°. Il valore misurato (circa 81°) è vicino al limite tra due categorie, quindi accetto anche 'Deviazione assiale destra'.",
     "pr": "PR di circa 150 ms (poco meno di 4 quadratini), entro i limiti normali di 120-200 ms. Si misura dall'inizio della P all'inizio del QRS.",
     "qrs": "QRS di 82 ms, ben sotto i 120 ms che definiscono un blocco di branca completo. Non ci sono RSR' in V1 né R slargate in V6.",
     "st_t": "Il tratto ST è sulla linea isoelettrica in tutte le derivazioni. Le T sono positive dove il QRS è positivo; la T negativa in V1 è una variante normale.",

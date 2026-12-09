@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 81,
     "sex": "F",
-    "presentation": "ECG richiesto prima di iniziare una terapia. Nessun disturbo riferito.",
+    "presentation": "ECG di controllo in un paziente senza sintomi cardiaci.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -70,18 +70,12 @@
     "diagnosis": "CRBBB",
     "st_t_accepted": [
       [
-        "inversione_t"
-      ],
-      [
-        "sotto_st",
-        "inversione_t"
+        "sopra_st"
       ],
       [
         "sotto_st"
       ],
       [
-        "sopra_st",
-        "sotto_st",
         "inversione_t"
       ],
       [
@@ -90,6 +84,15 @@
       ],
       [
         "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
         "inversione_t"
       ]
     ]
@@ -163,6 +166,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL CRBBB: {'CRBBB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus rechtstyp rechtsschenkelblock",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: T negativa ≥1 mm in V2, V3 (12SL); ST sottoslivellato ≥1 mm in V2, V3 (12SL)"
+    ]
   },
   "review": {
     "status": "bozza",

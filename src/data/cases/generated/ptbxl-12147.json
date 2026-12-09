@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 61,
     "sex": "M",
-    "presentation": "Riferisce da due giorni il cuore che batte in modo disordinato. Nessun dolore toracico.",
+    "presentation": "ECG di controllo in un paziente con affanno lieve da qualche settimana. Polso radiale irregolare.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -136,6 +136,14 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AFIB: {'NORM': 50.0, 'AFIB': 0.0} (validata da cardiologo: True)",
+      "Referto originale: atrial fibrillation with rapid ventricular response. low limb lead voltage. otherwise no definite pathology.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
   },
   "review": {
     "status": "bozza",

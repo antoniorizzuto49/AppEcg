@@ -53,7 +53,7 @@ si scrivono a mano partendo dalla bozza.
 ### Casi generati dai modelli per diagnosi
 
 ```bash
-python3 pipeline/ptbxl/generate_cases.py            # 4 casi per diagnosi
+python3 pipeline/ptbxl/generate_cases.py            # fino a 8 casi per diagnosi
 python3 pipeline/ptbxl/generate_cases.py --dry-run  # mostra solo i record scelti
 ```
 
@@ -62,13 +62,19 @@ tachicardia e bradicardia sinusale, fibrillazione e flutter atriale, BAV I grado
 branca destra e sinistra, emiblocco anteriore sinistro, ipertrofia ventricolare sinistra,
 STEMI anteriore e inferiore), con testi originali e fonti. Lo script:
 
-1. seleziona i record con diagnosi validata da un cardiologo in PTB-XL, senza rumore o
-   artefatti segnalati, e con misure 12SL coerenti con la diagnosi (per esempio QRS ≥ 120 ms
-   nei blocchi di branca, Sokolow-Lyon ≥ 35 mm nell'ipertrofia, ST sopraslivellato nelle
-   derivazioni giuste negli STEMI);
+1. seleziona i record con diagnosi validata da un cardiologo in PTB-XL (etichetta certa,
+   nessuna seconda lettura, referto concorde con l'etichetta), senza rumore o artefatti
+   segnalati, e con misure 12SL coerenti con la diagnosi (per esempio QRS ≥ 120 ms nei
+   blocchi di branca, Sokolow-Lyon ≥ 35 mm nell'ipertrofia, onde P trovate nei ritmi
+   sinusali, ST sopraslivellato nelle derivazioni giuste e infarto in fase acuta negli STEMI);
 2. tra i candidati tiene i tracciati meno disturbati (stima automatica del rumore);
 3. scrive i casi in `src/data/cases/generated/`, con frequenza, PR, QRS, QTc e asse reali.
    Vicino ai limiti di una categoria (asse ±10°, PR ±10 ms) accetta anche quella adiacente.
+   Le altre diagnosi vere nello stesso tracciato (es. bradicardia in un BAV I a 54 bpm) sono
+   accettate insieme alla principale; la chiave ST-T tiene conto di misure e referto.
+   I casi già presenti restano se superano ancora i controlli.
+
+La verifica caso per caso (dicembre 2026) è in `docs/verifica-casi.md`.
 
 I file in `generated/` non vanno modificati a mano: si rigenerano. I casi scritti a mano
 restano in `src/data/cases/`.

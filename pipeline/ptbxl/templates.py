@@ -45,7 +45,10 @@ GENERIC_FEEDBACK = {
     },
 }
 
-ANY_SECONDARY = [["inversione_t"], ["sotto_st", "inversione_t"], ["sotto_st"], ["sopra_st", "sotto_st", "inversione_t"], ["sopra_st", "sotto_st"], ["sopra_st", "inversione_t"]]
+# Tutte le combinazioni non vuote di alterazioni: nei blocchi di branca e nel flutter le
+# alterazioni secondarie si possono descrivere in modi diversi, tutti accettabili.
+ANY_SECONDARY = [["sopra_st"], ["sotto_st"], ["inversione_t"], ["sopra_st", "sotto_st"], ["sopra_st", "inversione_t"],
+                 ["sotto_st", "inversione_t"], ["sopra_st", "sotto_st", "inversione_t"]]
 STEMI_COMBOS = [["sopra_st", "sotto_st"], ["sopra_st", "inversione_t"], ["sopra_st", "sotto_st", "inversione_t"]]
 
 TEMPLATES = {
@@ -271,6 +274,7 @@ TEMPLATES = {
         "feedback": {
             "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS.",
             "st_t": "Il cardiologo non ha segnalato alterazioni della ripolarizzazione. Nell'ipertrofia può comparire il pattern da sovraccarico (ST sottoslivellato e T negativa asimmetrica in V5-V6), per questo accetto anche quella descrizione.",
+            "st_t_strain": "Qui c'è il pattern da sovraccarico (strain): T negative asimmetriche, a volte con ST lievemente sottoslivellato, nelle derivazioni laterali (I, aVL, V5-V6). È un'alterazione secondaria all'ipertrofia, ma va descritta.",
             "diagnosis": "Ipertrofia ventricolare sinistra: aumento dei voltaggi del QRS (per esempio con l'indice di Sokolow-Lyon, S in V1 più R in V5 o V6 ≥ 35 mm). I criteri di voltaggio sono specifici ma poco sensibili.",
         },
         "key_findings": [

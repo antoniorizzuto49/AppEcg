@@ -31,7 +31,7 @@
   "clinical_vignette": {
     "age": 73,
     "sex": "M",
-    "presentation": "Dolore retrosternale iniziato durante uno sforzo e non passato con il riposo.",
+    "presentation": "Dolore toracico oppressivo da circa un'ora, irradiato al braccio sinistro, con sudorazione.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -161,6 +161,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AMI: {'ASMI': 100.0, 'ILMI': 35.0, 'LVOLT': 0.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus lagetyp normal mÖglicher chronischer inferiorer infarkt sicherer akuter,subakuter anteriorer infarkt st-hebung in v2-5, t verÄnderunger in extr.abl, v1,v6 periphere lowvoltage pathologisches ekg",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: alterazioni della T citate nel referto originale; sopraslivellamento ST citato nel referto originale"
+    ]
   },
   "review": {
     "status": "bozza",

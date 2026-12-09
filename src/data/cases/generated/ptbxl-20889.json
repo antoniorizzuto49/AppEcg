@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 75,
     "sex": "M",
-    "presentation": "ECG di controllo in un paziente in terapia con beta-bloccante. Nessun sintomo.",
+    "presentation": "ECG pre-operatorio in un paziente senza disturbi cardiaci noti.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -128,6 +128,14 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL 1AVB: {'1AVB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus a-v block i lagetyp normal 4.46                          unbestÄtigter bericht",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
   },
   "review": {
     "status": "bozza",

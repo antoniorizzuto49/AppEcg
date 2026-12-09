@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 50,
     "sex": "F",
-    "presentation": "Controllo cardiologico in un paziente con ipertensione. Asintomatico.",
+    "presentation": "ECG eseguito durante una visita per soffio cardiaco. Nessun dolore toracico.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -141,6 +141,14 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL LVH: {'LVH': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus rhythm. left ventricular hypertrophy. otherwise normal ecg.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
   },
   "review": {
     "status": "bozza",

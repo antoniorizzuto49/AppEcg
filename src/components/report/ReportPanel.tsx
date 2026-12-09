@@ -41,6 +41,15 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results }: Pr
     set('st_t', next);
   };
 
+  const toggleDiagnosis = (code: string) => {
+    let next: string[];
+    if (report.diagnosis.includes(code)) next = report.diagnosis.filter((v) => v !== code);
+    // "ECG normale" esclude le altre diagnosi e viceversa
+    else if (code === 'NORM') next = ['NORM'];
+    else next = [...report.diagnosis.filter((v) => v !== 'NORM'), code];
+    set('diagnosis', next);
+  };
+
   return (
     <form
       className="flex flex-col gap-4"
@@ -99,20 +108,21 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results }: Pr
         </div>
       </Field>
 
-      <Field n={7} title="Conclusione diagnostica" status={results?.diagnosis.status}>
-        <select
-          value={report.diagnosis}
-          disabled={locked}
-          onChange={(e) => set('diagnosis', e.target.value)}
-          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-base disabled:bg-slate-100"
-        >
-          <option value="">Seleziona la diagnosi principale…</option>
+      <Field n={7} title="Conclusione diagnostica" hint="Tutte quelle presenti" status={results?.diagnosis.status}>
+        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
           {DIAGNOSIS_OPTIONS.map((o) => (
-            <option key={o.value} value={o.value}>
+            <label key={o.value} className={pill(report.diagnosis.includes(o.value), locked)}>
+              <input
+                type="checkbox"
+                className="sr-only"
+                checked={report.diagnosis.includes(o.value)}
+                disabled={locked}
+                onChange={() => toggleDiagnosis(o.value)}
+              />
               {o.label}
-            </option>
+            </label>
           ))}
-        </select>
+        </div>
       </Field>
 
       <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur">

@@ -23,7 +23,7 @@
     "qrs_ms": 106,
     "qt_ms": 250,
     "qtc_bazett_ms": 395,
-    "qrs_axis_deg": 264
+    "qrs_axis_deg": -96
   },
   "clinical_vignette": {
     "age": 60,
@@ -34,7 +34,7 @@
   "ground_truth_report": {
     "rhythm": "Flutter atriale",
     "heart_rate_bpm": 150,
-    "axis": "Indeterminato (circa 264°)",
+    "axis": "Indeterminato (circa -96°)",
     "p_wave": "Assenti; onde F di flutter regolari, meglio visibili in II, III, aVF e V1",
     "pr_interval_ms": "Non valutabile",
     "qrs_complex": "Stretto (106 ms)",
@@ -67,20 +67,17 @@
       "normale"
     ],
     "diagnosis": "AFLT",
+    "axis_accepted": [
+      "sinistra"
+    ],
     "st_t_accepted": [
       [
-        "inversione_t"
-      ],
-      [
-        "sotto_st",
-        "inversione_t"
+        "sopra_st"
       ],
       [
         "sotto_st"
       ],
       [
-        "sopra_st",
-        "sotto_st",
         "inversione_t"
       ],
       [
@@ -89,6 +86,15 @@
       ],
       [
         "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
         "inversione_t"
       ]
     ]
@@ -96,7 +102,7 @@
   "field_feedback": {
     "rhythm": "Flutter atriale: al posto delle P ci sono onde F regolari 'a dente di sega', circa 300 al minuto, meglio visibili in II, III, aVF e V1. Il rapporto con i QRS può essere fisso o variabile.",
     "heart_rate": "Con R-R irregolari un singolo intervallo non basta: conta i QRS nei 10 secondi (circa 25) e moltiplica per 6. L'algoritmo automatico misura una media di 150 bpm; la tolleranza qui è un po' più ampia.",
-    "axis": "L'asse QRS stimato è di circa 264°, nel quadrante tra -90° e ±180°: asse indeterminato (QRS negativo sia in I sia in aVF).",
+    "axis": "L'asse QRS stimato è di circa -96°, nel quadrante tra -90° e ±180°: asse indeterminato (QRS negativo sia in I sia in aVF). Il valore è vicino al limite tra due categorie, quindi accetto entrambe.",
     "pr": "Senza onde P organizzate non esiste un intervallo PR da misurare: la risposta corretta è 'Non valutabile'.",
     "qrs": "QRS di circa 106 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Le onde F si sovrappongono al tratto ST e alla T e possono simulare alterazioni della ripolarizzazione: qui non si giudica il tratto ST come se fosse un ritmo sinusale, quindi accetto le diverse descrizioni.",
@@ -162,6 +168,14 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AFLT: {'AFLT': 100.0} (validata da cardiologo: True)",
+      "Referto originale: rhythm is atrial flutter with 2:1 av block. incomplete right bundle branch block. atrial flutter is usually associated with organic heart disease.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
   },
   "review": {
     "status": "bozza",

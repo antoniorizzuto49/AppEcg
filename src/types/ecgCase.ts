@@ -40,7 +40,8 @@ export interface UserReport {
   pr: PrInterval | '';
   qrs: QrsComplex | '';
   st_t: StT[];
-  diagnosis: string; // codice SCP-ECG (es. "NORM", "AMI", "AFIB")
+  /** Codici SCP-ECG scelti (es. ["AMI"], ["1AVB", "SBRAD"]): un tracciato può averne più d'uno. */
+  diagnosis: string[];
 }
 
 /** Chiave di correzione: è ciò che il motore confronta con `UserReport`. */
@@ -61,8 +62,13 @@ export interface AnswerKey {
   st_t_accepted?: StT[][];
   /** Diagnosi principale (codice SCP). */
   diagnosis: string;
-  /** Altri codici accettati come corretti (sinonimi o sottotipi). */
+  /** Altri codici accettati al posto della principale (sinonimi o sottotipi). */
   diagnosis_accepted?: string[];
+  /**
+   * Altre diagnosi vere nello stesso tracciato (es. bradicardia sinusale in un BAV I a 54 bpm):
+   * sceglierle insieme alla principale è corretto, da sole valgono "parziale".
+   */
+  diagnosis_also?: string[];
 }
 
 export type GradedField = 'rhythm' | 'heart_rate' | 'axis' | 'pr' | 'qrs' | 'st_t' | 'diagnosis';
@@ -148,6 +154,9 @@ export interface EcgCase {
    * citate sono in src/data/references.ts (vedi caseLicenseSummary).
    */
   content_license?: { testi: string; tracciato: string };
+
+  /** Controlli automatici fatti dalla pipeline (etichetta, referto, misure), per il revisore. */
+  audit?: { esito: string; controlli: string[] };
 
   /** Tracciabilità: nessun caso va venduto senza revisione di un cardiologo. */
   review: {

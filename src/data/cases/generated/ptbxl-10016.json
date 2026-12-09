@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 44,
     "sex": "F",
-    "presentation": "ECG eseguito in Pronto Soccorso per un attacco d'ansia con palpitazioni regolari, ora in miglioramento.",
+    "presentation": "Si presenta con febbre da due giorni e brividi. Nessun dolore toracico.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -40,7 +40,7 @@
     "pr_interval_ms": "182 ms",
     "qrs_complex": "Stretto (76 ms)",
     "st_t_changes": "Nessuna alterazione significativa",
-    "qtc_ms": "Circa 464 ms (Bazett)",
+    "qtc_ms": "Circa 464 ms (Bazett), sovrastimato da Bazett a frequenze sopra 100",
     "primary_diagnosis": "Tachicardia sinusale"
   },
   "didactic_explanation": {
@@ -66,7 +66,12 @@
     "st_t": [
       "normale"
     ],
-    "diagnosis": "STACH"
+    "diagnosis": "STACH",
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P positive in II e negative in aVR davanti a ogni QRS, solo più frequenti del normale.",
@@ -74,7 +79,7 @@
     "axis": "L'asse QRS stimato è di circa 69°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
     "pr": "PR di circa 182 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
     "qrs": "QRS di circa 76 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
-    "st_t": "Nessuna alterazione significativa della ripolarizzazione. Con frequenze alte le onde P possono avvicinarsi alla T precedente: non scambiarle per alterazioni della T.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione. Con frequenze alte le onde P possono avvicinarsi alla T precedente: non scambiarle per alterazioni della T. In questo tracciato però ci sono anche alterazioni minori (alterazioni aspecifiche del tratto ST secondo il 12SL): descriverle non è un errore.",
     "diagnosis": "Tachicardia sinusale (frequenza sopra 100 bpm con ritmo sinusale). Quasi sempre è una risposta a una causa (febbre, dolore, disidratazione, ansia, anemia): nel referto va indicata, in clinica va cercata la causa."
   },
   "field_sources": {
@@ -129,6 +134,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL STACH: {'NORM': 80.0, 'STACH': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus tachycardia. otherwise normal ecg.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: alterazioni aspecifiche del tratto ST secondo il 12SL"
+    ]
   },
   "review": {
     "status": "bozza",

@@ -41,7 +41,7 @@
     "qrs_complex": "Stretto (104 ms)",
     "st_t_changes": "Sopraslivellamento ST nelle precordiali anteriori",
     "qtc_ms": "Circa 479 ms (Bazett)",
-    "primary_diagnosis": "Infarto miocardico anteriore con sopraslivellamento ST (STEMI anteriore)"
+    "primary_diagnosis": "Infarto miocardico anteriore con sopraslivellamento ST (STEMI anteriore); inoltre bav di i grado"
   },
   "didactic_explanation": {
     "key_findings": [
@@ -70,6 +70,9 @@
       "sopra_st"
     ],
     "diagnosis": "AMI",
+    "diagnosis_also": [
+      "1AVB"
+    ],
     "axis_accepted": [
       "destra"
     ],
@@ -96,7 +99,7 @@
     "pr": "PR di circa 212 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
     "qrs": "QRS di circa 104 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Il reperto chiave è il sopraslivellamento ST nelle precordiali anteriori (V1-V4). Le soglie al punto J sono 2 mm in V2-V3 nell'uomo sopra i 40 anni (2,5 mm sotto i 40, 1,5 mm nella donna) e 1 mm nelle altre derivazioni, in almeno due derivazioni contigue. Segnalare anche sottoslivellamenti speculari o T negative non è un errore.",
-    "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore). Con un quadro clinico compatibile richiede la riperfusione immediata secondo le linee guida ESC 2023."
+    "diagnosis": "Infarto anteriore con sopraslivellamento ST (STEMI anteriore). Con un quadro clinico compatibile richiede la riperfusione immediata secondo le linee guida ESC 2023. Nello stesso tracciato sono presenti anche: BAV di I grado (PR di 212 ms, oltre 200). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -164,6 +167,16 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AMI: {'ASMI': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus a-v block i lagetyp normal subakuter anteriorer infarkt sicher st-hebung in v1-v4 t neg in v1-v5 path. ekg fehlende r-progression",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: 1AVB",
+      "Ripolarizzazione: T negativa ≥1 mm in aVL, V2, V3, V4, V5 (12SL); alterazioni della T citate nel referto originale; sopraslivellamento ST citato nel referto originale"
+    ]
   },
   "review": {
     "status": "bozza",

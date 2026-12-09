@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 48,
     "sex": "M",
-    "presentation": "ECG di controllo in un paziente in terapia con beta-bloccante. Nessun sintomo.",
+    "presentation": "ECG pre-operatorio in un paziente senza disturbi cardiaci noti.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -41,7 +41,7 @@
     "qrs_complex": "Stretto (92 ms)",
     "st_t_changes": "Nessuna alterazione significativa",
     "qtc_ms": "Circa 383 ms (Bazett)",
-    "primary_diagnosis": "Blocco atrioventricolare di I grado"
+    "primary_diagnosis": "Blocco atrioventricolare di I grado; inoltre bradicardia sinusale"
   },
   "didactic_explanation": {
     "key_findings": [
@@ -65,7 +65,10 @@
     "st_t": [
       "normale"
     ],
-    "diagnosis": "1AVB"
+    "diagnosis": "1AVB",
+    "diagnosis_also": [
+      "SBRAD"
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P sinusali regolari, ognuna seguita da un QRS.",
@@ -74,7 +77,7 @@
     "pr": "PR di circa 240 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
     "qrs": "QRS di circa 92 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
     "st_t": "Nessuna alterazione significativa della ripolarizzazione.",
-    "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso."
+    "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso. Nello stesso tracciato sono presenti anche: Bradicardia sinusale (frequenza sinusale di 54 bpm, sotto 60). Indicarle insieme alla diagnosi principale è corretto."
   },
   "field_sources": {
     "rhythm": [
@@ -128,6 +131,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL 1AVB: {'1AVB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus a-v block i",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: SBRAD"
+    ]
   },
   "review": {
     "status": "bozza",

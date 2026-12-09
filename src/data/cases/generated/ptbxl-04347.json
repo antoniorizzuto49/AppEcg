@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 48,
     "sex": "F",
-    "presentation": "Visita per il certificato di idoneità all'attività sportiva. Asintomatico, nessun farmaco.",
+    "presentation": "ECG richiesto dal medico di base durante un controllo annuale. Nessun disturbo riferito.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -132,6 +132,14 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL NORM: {'NORM': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus lagetyp normal normales ekg",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
   },
   "review": {
     "status": "bozza",

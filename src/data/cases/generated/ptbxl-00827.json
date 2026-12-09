@@ -1,0 +1,187 @@
+{
+  "case_id": "ptbxl-00827",
+  "title": "Uomo di 59 anni, dolore toracico",
+  "level": 4,
+  "category": "Sindromi coronariche acute",
+  "signal_file": "signals/ptbxl-00827.json",
+  "ptbxl": {
+    "ecg_id": 827,
+    "source": "ptb-xl",
+    "age": 59,
+    "sex": 0,
+    "scp_codes": {
+      "ILMI": 100.0,
+      "QWAVE": 0.0,
+      "INVT": 0.0,
+      "SR": 0.0
+    },
+    "heart_axis": null,
+    "infarction_stadium1": "Stadium II",
+    "original_report": "sinus rhythm. q waves in ii, iii, avf. st segments are elevated in ii, iii, avf, v5,6. t waves are inverted in these leads. consistent with inferolateral myocardial infarction which appears recent.",
+    "sampling_rate": 500
+  },
+  "measurements": {
+    "hr_bpm": 97,
+    "pr_ms": 146,
+    "qrs_ms": 82,
+    "qt_ms": 334,
+    "qtc_bazett_ms": 424,
+    "qrs_axis_deg": 26
+  },
+  "clinical_vignette": {
+    "age": 59,
+    "sex": "M",
+    "presentation": "Dolore epigastrico e toracico da un'ora, con nausea e sudorazione fredda.",
+    "reconstructed": true
+  },
+  "ground_truth_report": {
+    "rhythm": "Ritmo sinusale",
+    "heart_rate_bpm": 97,
+    "axis": "Normale (circa 26°)",
+    "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
+    "pr_interval_ms": "146 ms",
+    "qrs_complex": "Stretto (82 ms)",
+    "st_t_changes": "Sopraslivellamento ST in II, III e aVF",
+    "qtc_ms": "Circa 424 ms (Bazett)",
+    "primary_diagnosis": "Infarto miocardico inferiore con sopraslivellamento ST (STEMI inferiore); inoltre infarto laterale"
+  },
+  "didactic_explanation": {
+    "key_findings": [
+      "Sopraslivellamento ST in II, III e aVF.",
+      "Possibile sottoslivellamento speculare in I e aVL.",
+      "QRS di 82 ms: nessun blocco di branca che confonda la lettura."
+    ],
+    "leads_to_inspect": [
+      "II",
+      "III",
+      "aVF",
+      "I",
+      "aVL"
+    ],
+    "common_pitfalls": "Se il sopraslivellamento in III è maggiore che in II, pensa alla coronaria destra e valuta il ventricolo destro con le derivazioni destre (V4R). Nella pericardite il sopraslivellamento è diffuso, senza reciproco (tranne aVR) e spesso con PR sottoslivellato."
+  },
+  "answer_key": {
+    "rhythm": "sinusale",
+    "heart_rate_bpm": 97,
+    "heart_rate_tolerance_pct": 10,
+    "axis": "normale",
+    "pr": "normale",
+    "qrs": "stretto",
+    "st_t": [
+      "sopra_st"
+    ],
+    "diagnosis": "IMI",
+    "diagnosis_also": [
+      "LMI"
+    ],
+    "st_t_accepted": [
+      [
+        "sopra_st",
+        "sotto_st"
+      ],
+      [
+        "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
+        "inversione_t"
+      ]
+    ]
+  },
+  "field_feedback": {
+    "rhythm": "Ritmo sinusale: P sinusali davanti a ogni QRS. Nell'infarto inferiore controlla con cura PR e P: bradicardie e blocchi atrioventricolari sono frequenti.",
+    "heart_rate": "Conta i QRS nella striscia di 10 secondi (circa 16) e moltiplica per 6, oppure misura un R-R con il calibro (circa 619 ms). L'algoritmo automatico misura 97 bpm.",
+    "axis": "L'asse QRS stimato è di circa 26°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
+    "pr": "PR di circa 146 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
+    "qrs": "QRS di circa 82 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
+    "st_t": "Il reperto chiave è il sopraslivellamento ST in almeno due derivazioni inferiori (II, III, aVF), con soglia di 1 mm al punto J. Spesso c'è un sottoslivellamento speculare in I e aVL: segnalarlo non è un errore, anzi rafforza la diagnosi.",
+    "diagnosis": "Infarto inferiore con sopraslivellamento ST (STEMI inferiore). Con un quadro clinico compatibile richiede la riperfusione immediata secondo le linee guida ESC 2023. Nello stesso tracciato sono presenti anche: Infarto laterale (infarto inferolaterale (ILMI) nell'etichetta PTB-XL). Indicarle insieme alla diagnosi principale è corretto."
+  },
+  "field_sources": {
+    "rhythm": [
+      "aha-ecg-2"
+    ],
+    "heart_rate": [
+      "aha-ecg-1"
+    ],
+    "axis": [
+      "aha-ecg-2",
+      "litfl-axis"
+    ],
+    "pr": [
+      "aha-ecg-2",
+      "litfl-pr"
+    ],
+    "qrs": [
+      "aha-ecg-3",
+      "litfl-qrs"
+    ],
+    "st_t": [
+      "aha-ecg-4",
+      "litfl-st",
+      "aha-ecg-6",
+      "udmi-4",
+      "litfl-inf-stemi"
+    ],
+    "diagnosis": [
+      "aha-ecg-2",
+      "esc-acs-2023",
+      "udmi-4",
+      "litfl-inf-stemi"
+    ]
+  },
+  "field_leads": {
+    "axis": [
+      "I",
+      "II",
+      "aVF"
+    ],
+    "qrs": [
+      "V1",
+      "V6"
+    ],
+    "st_t": [
+      "II",
+      "III",
+      "aVF",
+      "V5",
+      "aVR"
+    ],
+    "st_up": [
+      "II",
+      "III",
+      "aVF",
+      "V5"
+    ],
+    "st_down": [
+      "aVR"
+    ]
+  },
+  "sources": [
+    "ptbxl",
+    "ptbxl-plus",
+    "ecgmadesimple",
+    "litfl-top150"
+  ],
+  "content_license": {
+    "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
+    "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL IMI: {'ILMI': 100.0, 'QWAVE': 0.0, 'INVT': 0.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus rhythm. q waves in ii, iii, avf. st segments are elevated in ii, iii, avf, v5,6. t waves are inverted in these leads. consistent with inferolateral myocardial infarction which appears recent.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Diagnosi associate accettate: LMI",
+      "Ripolarizzazione: alterazioni della T citate nel referto originale; sopraslivellamento ST citato nel referto originale"
+    ]
+  },
+  "review": {
+    "status": "bozza",
+    "reviewed_by": null,
+    "notes": "Caso generato da modello: diagnosi da PTB-XL (validata da cardiologo), misure dall'algoritmo GE 12SL (PTB-XL+). Storia clinica inventata."
+  }
+}

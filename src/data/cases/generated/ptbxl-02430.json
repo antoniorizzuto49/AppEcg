@@ -69,18 +69,12 @@
     "diagnosis": "AFLT",
     "st_t_accepted": [
       [
-        "inversione_t"
-      ],
-      [
-        "sotto_st",
-        "inversione_t"
+        "sopra_st"
       ],
       [
         "sotto_st"
       ],
       [
-        "sopra_st",
-        "sotto_st",
         "inversione_t"
       ],
       [
@@ -89,6 +83,15 @@
       ],
       [
         "sopra_st",
+        "inversione_t"
+      ],
+      [
+        "sotto_st",
+        "inversione_t"
+      ],
+      [
+        "sopra_st",
+        "sotto_st",
         "inversione_t"
       ]
     ]
@@ -173,6 +176,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL AFLT: {'AFLT': 100.0} (validata da cardiologo: True)",
+      "Referto originale: bradykardes vorhofflattern seitenlagetyp path. ekg",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: T negativa ≥1 mm in aVL (12SL); ST sottoslivellato ≥1 mm in II, III, aVF, V2, V3, V4, V5 (12SL); alterazioni aspecifiche del tratto ST secondo il 12SL"
+    ]
   },
   "review": {
     "status": "bozza",

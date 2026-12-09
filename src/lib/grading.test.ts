@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CASES } from '../data/cases';
 import { DIAGNOSIS_OPTIONS } from '../data/options';
 import { REFERENCES, caseLicenseSummary } from '../data/references';
-import { EMPTY_REPORT, gradeHeartRate, gradeReport, gradeStT } from './grading';
+import { EMPTY_REPORT, gradeDiagnosis, gradeHeartRate, gradeReport, gradeStT } from './grading';
 
 describe('gradeHeartRate', () => {
   it('accetta valori entro ±10%', () => {
@@ -18,6 +18,34 @@ describe('gradeHeartRate', () => {
   it('segnala campo vuoto o non valido', () => {
     expect(gradeHeartRate('', 72).status).toBe('missing');
     expect(gradeHeartRate('abc', 72).status).toBe('missing');
+  });
+});
+
+describe('casi segnalati come "giusti ma corretti come sbagliati"', () => {
+  it('frequenza: contare 7 QRS in 10 s (42 bpm) su 47 bpm misurati è corretto', () => {
+    expect(gradeHeartRate('42', 47).status).toBe('correct');
+    expect(gradeHeartRate('54', 48).status).toBe('correct');
+  });
+  it('diagnosi: BAV I con bradicardia, indicarle entrambe è corretto', () => {
+    expect(gradeDiagnosis(['1AVB', 'SBRAD'], '1AVB', [], '', ['SBRAD']).status).toBe('correct');
+    expect(gradeDiagnosis(['SBRAD'], '1AVB', [], '', ['SBRAD']).status).toBe('partial');
+    expect(gradeDiagnosis(['AFIB'], '1AVB', [], '', ['SBRAD']).status).toBe('wrong');
+    expect(gradeDiagnosis(['1AVB', 'AFIB'], '1AVB', [], '', ['SBRAD']).status).toBe('partial');
+  });
+  it('ST-T nel blocco di branca sinistra: il solo sopraslivellamento V1-V3 è accettato', () => {
+    const c = CASES.find((x) => x.answer_key.diagnosis === 'CLBBB')!;
+    const r = gradeReport({ ...EMPTY_REPORT, st_t: ['sopra_st'] }, c);
+    expect(r.fields.find((f) => f.field === 'st_t')!.status).toBe('correct');
+  });
+  it('asse: nessun caso mostra un angolo fuori da -180°..+180°', () => {
+    for (const c of CASES) if (c.measurements) expect(Math.abs(c.measurements.qrs_axis_deg), c.case_id).toBeLessThanOrEqual(180);
+  });
+  it('ipertrofia con pattern da sovraccarico: "Normale" non è accettato, le T negative sì', () => {
+    const c = CASES.find((x) => x.answer_key.diagnosis === 'LVH' && x.answer_key.st_t.includes('inversione_t'));
+    if (!c) return;
+    const st = (v: ReturnType<typeof gradeReport>) => v.fields.find((f) => f.field === 'st_t')!.status;
+    expect(st(gradeReport({ ...EMPTY_REPORT, st_t: ['normale'] }, c))).toBe('wrong');
+    expect(st(gradeReport({ ...EMPTY_REPORT, st_t: ['inversione_t'] }, c))).toBe('correct');
   });
 });
 
@@ -60,7 +88,7 @@ describe('gradeReport sui casi inclusi', () => {
       pr: k.pr,
       qrs: k.qrs,
       st_t: k.st_t,
-      diagnosis: k.diagnosis,
+      diagnosis: [k.diagnosis, ...(k.diagnosis_also ?? [])],
     };
     expect(gradeReport(perfect, c).score).toBe(100);
   });

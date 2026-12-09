@@ -29,7 +29,7 @@
   "clinical_vignette": {
     "age": 76,
     "sex": "M",
-    "presentation": "ECG pre-operatorio in un paziente senza disturbi cardiaci noti.",
+    "presentation": "ECG di controllo in un paziente in terapia con beta-bloccante. Nessun sintomo.",
     "reconstructed": true
   },
   "ground_truth_report": {
@@ -65,7 +65,12 @@
     "st_t": [
       "normale"
     ],
-    "diagnosis": "1AVB"
+    "diagnosis": "1AVB",
+    "st_t_accepted": [
+      [
+        "sotto_st"
+      ]
+    ]
   },
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P sinusali regolari, ognuna seguita da un QRS.",
@@ -73,7 +78,7 @@
     "axis": "L'asse QRS stimato è di circa 31°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
     "pr": "PR di circa 254 ms: supera i 200 ms, quindi è allungato (BAV di I grado). Ogni P è comunque seguita da un QRS.",
     "qrs": "QRS di circa 74 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
-    "st_t": "Nessuna alterazione significativa della ripolarizzazione.",
+    "st_t": "Nessuna alterazione significativa della ripolarizzazione. In questo tracciato però ci sono anche alterazioni minori (alterazioni aspecifiche del tratto ST secondo il 12SL): descriverle non è un errore.",
     "diagnosis": "BAV di I grado: PR costantemente sopra 200 ms con ogni P condotta. Di solito è benigno, ma va segnalato e confrontato con ECG precedenti e con la terapia in corso."
   },
   "field_sources": {
@@ -132,6 +137,15 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL 1AVB: {'1AVB': 100.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus a-v block i lagetyp normal 4.46                          unbestÄtigter bericht",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: alterazioni aspecifiche del tratto ST secondo il 12SL"
+    ]
   },
   "review": {
     "status": "bozza",

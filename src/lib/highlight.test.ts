@@ -52,7 +52,7 @@ describe('ECG simili', () => {
   });
   it('se la diagnosi è sbagliata propone casi della diagnosi scelta', () => {
     const c = CASES.find((x) => x.answer_key.diagnosis === 'AFLT')!;
-    const report = { ...EMPTY_REPORT, diagnosis: 'AFIB' };
+    const report = { ...EMPTY_REPORT, diagnosis: ['AFIB'] };
     const sug = similarCases(gradeReport(report, c), c, CASES, report);
     expect(sug.some((s) => s.cases.some((x) => x.answer_key.diagnosis === 'AFIB'))).toBe(true);
   });

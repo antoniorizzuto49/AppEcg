@@ -39,7 +39,7 @@
     "p_wave": "Sinusali: positive in II e aVF, negative in aVR, ognuna seguita da un QRS",
     "pr_interval_ms": "180 ms",
     "qrs_complex": "Stretto (102 ms)",
-    "st_t_changes": "Nessuna alterazione primaria segnalata",
+    "st_t_changes": "Pattern da sovraccarico: T negative e ST sottoslivellato nelle derivazioni laterali",
     "qtc_ms": "Circa 416 ms (Bazett)",
     "primary_diagnosis": "Ipertrofia ventricolare sinistra (criteri di voltaggio)"
   },
@@ -66,7 +66,8 @@
     "pr": "normale",
     "qrs": "stretto",
     "st_t": [
-      "normale"
+      "sotto_st",
+      "inversione_t"
     ],
     "diagnosis": "LVH",
     "st_t_accepted": [
@@ -74,8 +75,11 @@
         "inversione_t"
       ],
       [
-        "sotto_st",
-        "inversione_t"
+        "sotto_st"
+      ],
+      [
+        "inversione_t",
+        "sotto_st"
       ]
     ]
   },
@@ -85,7 +89,7 @@
     "axis": "L'asse QRS stimato è di circa 11°, dentro l'intervallo normale (da -30° a +90°). Il modo rapido: QRS prevalentemente positivo in I e in II.",
     "pr": "PR di circa 180 ms, dentro i limiti normali (120-200 ms). Si misura dall'inizio della P all'inizio del QRS, dove la P è più evidente.",
     "qrs": "QRS di circa 102 ms, sotto i 120 ms: stretto. La conduzione nei ventricoli segue le vie normali.",
-    "st_t": "Il cardiologo non ha segnalato alterazioni della ripolarizzazione. Nell'ipertrofia può comparire il pattern da sovraccarico (ST sottoslivellato e T negativa asimmetrica in V5-V6), per questo accetto anche quella descrizione.",
+    "st_t": "Qui c'è il pattern da sovraccarico (strain): T negative asimmetriche, a volte con ST lievemente sottoslivellato, nelle derivazioni laterali (I, aVL, V5-V6). È un'alterazione secondaria all'ipertrofia, ma va descritta. 'Normale' quindi non è corretto.",
     "diagnosis": "Ipertrofia ventricolare sinistra: aumento dei voltaggi del QRS (per esempio con l'indice di Sokolow-Lyon, S in V1 più R in V5 o V6 ≥ 35 mm). I criteri di voltaggio sono specifici ma poco sensibili."
   },
   "field_sources": {
@@ -145,6 +149,16 @@
   "content_license": {
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
+  },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL LVH: {'LVH': 50.0, 'SR': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinusrhythmus lagetyp normal linkshypertrophie mÖglich",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())",
+      "Ripolarizzazione: T negativa ≥1 mm in I, aVL, V5, V6 (12SL); alterazioni aspecifiche del tratto ST secondo il 12SL",
+      "Pattern da sovraccarico ventricolare sinistro: chiave ST-T adattata"
+    ]
   },
   "review": {
     "status": "bozza",

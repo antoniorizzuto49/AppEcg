@@ -17,7 +17,7 @@ const byCloseness = (c: EcgCase) => (a: EcgCase, b: EcgCase) =>
  *  2. se la diagnosi era sbagliata, casi veri della diagnosi scelta (per confrontarle);
  *  3. per ogni altra voce sbagliata, casi con la stessa risposta attesa su quella voce.
  */
-export function similarCases(result: GradeResult, current: EcgCase, all: EcgCase[], report: { diagnosis: string }): Suggestion[] {
+export function similarCases(result: GradeResult, current: EcgCase, all: EcgCase[], report: { diagnosis: string[] }): Suggestion[] {
   const others = all.filter((c) => c.case_id !== current.case_id);
   const seen = new Set<string>();
   const take = (list: EcgCase[], n: number) => {
@@ -33,13 +33,16 @@ export function similarCases(result: GradeResult, current: EcgCase, all: EcgCase
   if (same.length) out.push({ reason: `Stessa diagnosi: ${dxLabel}`, cases: same });
 
   const dxField = result.fields.find((f) => f.field === 'diagnosis');
-  if (dxField && dxField.status !== 'correct' && report.diagnosis && report.diagnosis !== dx) {
-    const picked = take(others.filter((c) => c.answer_key.diagnosis === report.diagnosis).sort(byCloseness(current)), 2);
-    if (picked.length)
-      out.push({
-        reason: `Hai risposto "${labelOf(DIAGNOSIS_OPTIONS, report.diagnosis)}": confrontala con un caso vero`,
-        cases: picked,
-      });
+  const allowed = new Set([dx, ...(current.answer_key.diagnosis_accepted ?? []), ...(current.answer_key.diagnosis_also ?? [])]);
+  if (dxField && dxField.status !== 'correct') {
+    for (const wrong of report.diagnosis.filter((d) => !allowed.has(d))) {
+      const picked = take(others.filter((c) => c.answer_key.diagnosis === wrong).sort(byCloseness(current)), 2);
+      if (picked.length)
+        out.push({
+          reason: `Hai risposto "${labelOf(DIAGNOSIS_OPTIONS, wrong)}": confrontala con un caso vero`,
+          cases: picked,
+        });
+    }
   }
 
   const SAME_ANSWER: Partial<Record<GradedField, (c: EcgCase) => string>> = {

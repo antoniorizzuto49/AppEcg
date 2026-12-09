@@ -129,6 +129,14 @@
     "testi": "originali, scritti per l'app (nessuna copia); generati da un modello per diagnosi",
     "tracciato": "PTB-XL, CC BY 4.0"
   },
+  "audit": {
+    "esito": "coerente",
+    "controlli": [
+      "Etichetta PTB-XL SBRAD: {'NORM': 80.0, 'SBRAD': 0.0} (validata da cardiologo: True)",
+      "Referto originale: sinus bradycardia. otherwise normal ecg. the cause of the bradycardia is not evident.",
+      "Misure 12SL coerenti con la diagnosi (criteri in select())"
+    ]
+  },
   "review": {
     "status": "bozza",
     "reviewed_by": null,
