@@ -348,7 +348,13 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
         pr_cat = pr_category(pr)
         # La carta si legge a mezzo quadratino (20 ms): entro 20 ms da una soglia
         # accetto anche la categoria adiacente
-        pr_acc = sorted({pr_category(pr + d) for d in (-20, 20)} - {pr_cat})
+        pr_acc = {pr_category(pr + d) for d in (-20, 20)}
+        # Un altro algoritmo di PTB-XL+ (Uni-G, ECGdeli) che misura un PR di poco diverso
+        # (entro 30 ms) ma oltre la soglia: anche quella lettura è accettabile
+        for alt_pr in (ALT_PR.get(ecg_id) or {}).values():
+            if alt_pr is not None and abs(alt_pr - pr) <= 30:
+                pr_acc.add(pr_category(round(alt_pr)))
+        pr_acc = sorted(pr_acc - {pr_cat})
     pr_fb = fill(GENERIC_FEEDBACK["pr"][pr_cat]) + (GENERIC_FEEDBACK["pr_border"] if pr_acc else "")
 
     qrs_cat = {"CRBBB": "largo_bbd", "CLBBB": "largo_bbs"}.get(key, "stretto")
@@ -523,6 +529,21 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
     }
 
 
+ALT_PR: dict[int, dict[str, float]] = {}
+
+
+def load_alt_pr(base: str) -> None:
+    """PR secondo Uni-G (globale) ed ECGdeli (mediana del PQ per derivazione: i suoi campi
+    "Global" sono il massimo tra le derivazioni)."""
+    u = pd.read_csv(fetch(base, f"{PTBXL_PLUS}/features/unig_features.csv"), index_col="ecg_id",
+                    usecols=["ecg_id", "PR_Int_Global"])["PR_Int_Global"]
+    e = pd.read_csv(fetch(base, f"{PTBXL_PLUS}/features/ecgdeli_features.csv"), index_col="ecg_id",
+                    usecols=["ecg_id", *[f"PQ_Int_{l}" for l in LEADS]]).median(axis=1)
+    for ecg_id in set(u.index) | set(e.index):
+        ALT_PR[int(ecg_id)] = {k: (None if pd.isna(v) else float(v)) for k, v in
+                               (("Uni-G", u.get(ecg_id)), ("ECGdeli", e.get(ecg_id)))}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--per-category", type=int, default=8)
@@ -537,6 +558,7 @@ def main() -> None:
     stm = pd.read_csv(fetch(base, f"{PTBXL_PLUS}/labels/12sl_statements.csv"),
                       usecols=["ecg_id", "statements"], index_col="ecg_id")["statements"].map(ast.literal_eval)
 
+    load_alt_pr(base)
     cands = select(db, feats, stm)
     # I casi già pubblicati restano se superano ancora tutti i controlli (così il medico non
     # deve rivedere da capo quelli già visti); gli altri posti si riempiono con i tracciati più

@@ -70,7 +70,8 @@
     "heart_rate_tolerance_pct": 10,
     "axis": "indeterminato",
     "axis_accepted": [
-      "sinistra"
+      "sinistra",
+      "normale"
     ],
     "pr": "normale",
     "qrs": "stretto",
@@ -92,7 +93,7 @@
   "field_feedback": {
     "rhythm": "Ritmo sinusale: P regolari davanti a ogni QRS. Nelle periferiche le P sono piccole per i bassi voltaggi, ma si vedono bene nella striscia in II.",
     "heart_rate": "11 QRS in 10 secondi, cioè circa 66/min; con il calibro l'R-R è di circa 920 ms, cioè 65 bpm.",
-    "axis": "I complessi nelle periferiche sono molto piccoli e il cardiologo che ha refertato questo ECG ha scritto 'asse difficile da stabilire'. L'algoritmo automatico stima circa -40°, quindi accetto sia 'Indeterminato' sia 'Deviazione assiale sinistra'. In questo caso l'asse non cambia la diagnosi.",
+    "axis": "I complessi nelle periferiche sono molto piccoli e il cardiologo che ha refertato questo ECG ha scritto 'asse difficile da stabilire'. L'algoritmo automatico stima circa -40°, mentre un secondo algoritmo (Uni-G) misura circa 0°: accetto quindi 'Indeterminato', 'Deviazione assiale sinistra' e 'Normale'. In questo caso l'asse non cambia la diagnosi.",
     "pr": "PR di circa 160 ms: normale.",
     "qrs": "QRS di 102 ms: non è un blocco di branca completo, che richiede almeno 120 ms. È importante perché con un blocco di branca sinistra i criteri per lo STEMI sarebbero diversi.",
     "st_t": "Il reperto chiave è il sopraslivellamento ST da V1 a V5 (fino a circa 5 mm in V3-V4). Le soglie al punto J sono 2 mm in V2-V3 per un uomo sopra i 40 anni e 1 mm nelle altre derivazioni, in almeno due derivazioni contigue. Le T con parte finale negativa in V2-V5 completano il quadro; segnalarle dà il punteggio pieno, ma anche il solo sopraslivellamento è corretto.",

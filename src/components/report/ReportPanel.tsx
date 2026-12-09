@@ -52,6 +52,9 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results, subm
     if (empty) setStep(0);
   }, [empty]);
   const goTo = (n: number) => {
+    // Una scelta manuale annulla l'avanzamento automatico in sospeso
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    advanceTimer.current = null;
     setStep(Math.max(0, Math.min(STEPS - 1, n)));
     if (isNarrow()) formRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
@@ -200,7 +203,16 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results, subm
       <div className="safe-bottom sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-slate-200 bg-white/95 px-4 pt-3 backdrop-blur lg:pb-3">
         {locked ? (
           !hideRetry && (
-            <button type="button" onClick={onReset} className="h-12 flex-1 rounded-xl bg-slate-800 font-semibold text-white hover:bg-slate-900 lg:h-11">
+            <button
+              key="reset"
+              type="button"
+              onClick={(e) => {
+                // senza preventDefault il clic, finito il re-render, invierebbe il form vuoto
+                e.preventDefault();
+                onReset();
+              }}
+              className="h-12 flex-1 rounded-xl bg-slate-800 font-semibold text-white hover:bg-slate-900 lg:h-11"
+            >
               Riprova questo caso
             </button>
           )
@@ -221,6 +233,7 @@ export function ReportPanel({ report, onChange, onVerify, onReset, results, subm
               </button>
             )}
             <button
+              key="submit"
               type="submit"
               className={`h-12 flex-1 rounded-xl bg-brand-700 font-semibold text-white hover:bg-brand-800 active:bg-brand-900 lg:h-11 ${step < STEPS - 1 ? 'max-lg:hidden' : ''}`}
             >

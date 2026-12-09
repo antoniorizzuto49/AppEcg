@@ -58,6 +58,11 @@ export function EcgViewer({ signal, loading, error, highlights = [], highlightBa
       const { width, height } = sizeRef.current;
       const dpr = window.devicePixelRatio || 1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Vista corrente esposta per i test di calibrazione (e2e/): px per mm e spostamento
+      const v = viewRef.current;
+      canvas.dataset.scale = String(v.scale);
+      canvas.dataset.offsetX = String(v.offsetX);
+      canvas.dataset.offsetY = String(v.offsetY);
       renderEcg(ctx, width, height, viewRef.current, signalRef.current, {
         showLabels: showLabelsRef.current,
         caliper: caliperRef.current,

@@ -150,3 +150,11 @@ Il simulatore ora prova anche il PR misurato a mano (±20 ms, cioè mezzo quadra
 - **19931 (nuovo)**: il referto descrive onde T alte o assenti, quindi "alterazioni aspecifiche ST-T" è accettata insieme alla diagnosi.
 
 Con ±20 ms sul QRS, 3 blocchi di branca completi (QRS 134-138 ms) sarebbero risultati "stretti": non l'ho considerato corretto, perché il cardiologo li refertava come blocchi completi.
+
+## Quarto giro: licenza PTB-XL+, confronto tra algoritmi, test nel browser e calibrazione (9 dicembre 2026)
+
+- **Licenza PTB-XL+ 1.0.1**: CC BY 4.0 (LICENSE.txt su PhysioNet), uso commerciale consentito con attribuzione, come PTB-XL.
+- **Confronto con tre algoritmi** (GE 12SL, Uni-G, ECGdeli): dettagli in `docs/confronto-algoritmi.md`. Corretti 2 casi: 03155 (ECGdeli PR 202 ms: accetto anche PR allungato) e 19067 (Uni-G asse 0°: accetto anche asse normale). Da far guardare al medico: 02430 (Uni-G QRS 154 ms in un flutter), 07079 (ECGdeli PR 187 ms in un BAV I con 12SL 234 ms), 11353 (Uni-G PR 108 ms).
+- **Test nel browser** (`e2e/run.mjs`, Playwright): apre ogni caso dall'interfaccia e compila il referto con la chiave e con tutte le 1132 risposte alternative. 87 casi, 344 giri, tutti a 100. Ha trovato un bug: "Riprova questo caso" inviava subito il referto vuoto (il pulsante diventava "Verifica referto" durante il clic), quindi l'utente finiva in Correzione con punteggio 0. Corretto.
+- **Calibrazione**: test unitari (`src/lib/render.test.ts`, 77 test) su 15 viste tra desktop e smartphone, zoom da 80% a 800%: 1 mm = 40 ms e 0,1 mV, impulso di taratura 10 mm, griglia e calibro. Corretto un errore sistematico di mezzo pixel nel disegno della griglia. Nel browser (desktop, desktop retina, smartphone; 5 livelli di zoom) le linee spesse cadono ogni 5 mm entro 1 px e il calibro di 25 mm legge 1000 ms e 60 bpm.
+- **CI** (`.github/workflows/ci.yml`): a ogni push e pull request esegue test unitari, build e test nel browser.
