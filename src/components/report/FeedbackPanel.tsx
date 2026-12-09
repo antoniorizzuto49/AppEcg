@@ -19,18 +19,21 @@ interface Props {
   focus: GradedField | null;
   suggestions: Suggestion[];
   onOpenCase: (caseId: string) => void;
+  /** Apre il confronto con un ECG tipico (assente se non c'è un caso da confrontare). */
+  onCompare?: () => void;
 }
 
-export function FeedbackPanel({ result, ecgCase, onShowOnEcg, focus, suggestions, onOpenCase }: Props) {
+export function FeedbackPanel({ result, ecgCase, onShowOnEcg, focus, suggestions, onOpenCase, onCompare }: Props) {
   const gt = ecgCase.ground_truth_report;
   const ex = ecgCase.didactic_explanation;
   const scoreCls = result.score >= 80 ? 'text-emerald-700' : result.score >= 50 ? 'text-amber-700' : 'text-red-700';
   const toReview = result.fields.filter((f) => f.status !== 'correct');
+  const dxWrong = result.fields.some((f) => f.field === 'diagnosis' && f.status !== 'correct');
 
   return (
     <section className="flex flex-col gap-5" aria-live="polite">
-      <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
-        <span className="font-semibold text-slate-700">Punteggio</span>
+      <div className="flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3">
+        <span className="font-semibold text-brand-900">Punteggio</span>
         <span className={`text-3xl font-bold tabular-nums ${scoreCls}`}>{result.score}/100</span>
       </div>
 
@@ -43,6 +46,26 @@ export function FeedbackPanel({ result, ecgCase, onShowOnEcg, focus, suggestions
           <p className="mb-1 font-semibold">Da ripassare: {toReview.map((f) => f.title).join(', ')}</p>
           <p>Sotto ogni voce trovi perché la risposta attesa è quella e dove studiare l'argomento. Sul tracciato sono evidenziate le derivazioni da guardare.</p>
         </div>
+      )}
+
+      {onCompare && (
+        <button
+          type="button"
+          onClick={onCompare}
+          className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+            dxWrong ? 'border-brand-700 bg-brand-700 text-white hover:bg-brand-800' : 'border-brand-200 bg-white text-brand-900 hover:bg-brand-50'
+          }`}
+        >
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <path d="M3 7h7l1.5-3 2 7 1.5-4H21M3 17h5l1.5-2 1.5 4 2-8 1.5 6H21" />
+          </svg>
+          <span>
+            <span className="block font-semibold">{dxWrong ? 'Confronta con l\'ECG tipico' : 'Confronta con un ECG tipico'}</span>
+            <span className={`block text-sm ${dxWrong ? 'text-brand-100' : 'text-slate-600'}`}>
+              Affiancato a questo tracciato, con le differenze evidenziate
+            </span>
+          </span>
+        </button>
       )}
 
       <ol className="flex flex-col gap-3">
@@ -64,7 +87,7 @@ export function FeedbackPanel({ result, ecgCase, onShowOnEcg, focus, suggestions
               type="button"
               onClick={() => onShowOnEcg(f.field)}
               className={`mt-2 rounded-md border px-2 py-1 text-xs font-semibold ${
-                focus === f.field ? 'border-red-700 bg-red-700 text-white' : 'border-slate-300 text-slate-700 hover:bg-slate-50'
+                focus === f.field ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-300 text-slate-700 hover:bg-slate-50'
               }`}
             >
               {focus === f.field ? 'Evidenziato sul tracciato' : 'Mostra sul tracciato'}
@@ -74,21 +97,21 @@ export function FeedbackPanel({ result, ecgCase, onShowOnEcg, focus, suggestions
       </ol>
 
       {suggestions.length > 0 && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-          <h3 className="mb-2 font-semibold text-blue-950">Esercitati su ECG simili</h3>
+        <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
+          <h3 className="mb-2 font-semibold text-brand-950">Esercitati su ECG simili</h3>
           <div className="flex flex-col gap-3">
             {suggestions.map((s) => (
               <div key={s.reason}>
-                <p className="mb-1 text-xs font-medium text-blue-900">{s.reason}</p>
+                <p className="mb-1 text-xs font-medium text-brand-900">{s.reason}</p>
                 <ul className="flex flex-col gap-1">
                   {s.cases.map((c) => (
                     <li key={c.case_id}>
                       <button
                         type="button"
                         onClick={() => onOpenCase(c.case_id)}
-                        className="w-full rounded-md bg-white px-2 py-1.5 text-left text-sm text-slate-800 shadow-sm hover:bg-blue-100"
+                        className="min-h-11 w-full rounded-lg bg-white px-3 py-2 text-left text-sm text-slate-800 shadow-sm hover:bg-brand-100"
                       >
-                        <span className="mr-1 text-xs font-semibold text-blue-800">Liv. {c.level}</span> {c.title} →
+                        <span className="mr-1 text-xs font-semibold text-brand-700">Liv. {c.level}</span> {c.title} →
                       </button>
                     </li>
                   ))}
@@ -124,7 +147,7 @@ export function FeedbackPanel({ result, ecgCase, onShowOnEcg, focus, suggestions
         <h4 className="mt-3 mb-1 text-sm font-semibold text-slate-800">Dove guardare</h4>
         <div className="flex flex-wrap gap-1.5">
           {ex.leads_to_inspect.map((l) => (
-            <span key={l} className="rounded-md bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-800">
+            <span key={l} className="rounded-md bg-ecg-50 px-2 py-0.5 text-xs font-semibold text-ecg-700">
               {l}
             </span>
           ))}
@@ -160,7 +183,7 @@ function SourceLinks({ ids, label }: { ids: string[]; label: string }) {
       {refs.map((r, i) => (
         <span key={r.id}>
           {i > 0 && ' · '}
-          <a href={r.url} target="_blank" rel="noreferrer" className="text-blue-700 underline decoration-blue-300 hover:decoration-blue-700">
+          <a href={r.url} target="_blank" rel="noreferrer" className="text-brand-700 underline decoration-brand-300 hover:decoration-brand-700">
             {r.short}
           </a>
         </span>
@@ -180,7 +203,7 @@ function Bibliography({ ecgCase }: { ecgCase: EcgCase }) {
         {refs.map((r) => (
           <li key={r.id}>
             {r.citation}{' '}
-            <a href={r.url} target="_blank" rel="noreferrer" className="break-all text-blue-700 underline">
+            <a href={r.url} target="_blank" rel="noreferrer" className="break-all text-brand-700 underline">
               {r.url.replace('https://', '')}
             </a>
             {r.pmid && <span> · PMID {r.pmid}</span>}
