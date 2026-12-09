@@ -37,5 +37,27 @@ export function detectBeats(x: number[], fs: number): number[] {
       i = Math.max(j, best + refractory);
     } else i++;
   }
-  return peaks;
+  return dropSpurious(peaks);
+}
+
+/**
+ * Elimina i falsi battiti (di solito un'onda T o P alta presa per un QRS): un picco che
+ * divide in due pezzi corti un intervallo R-R normale. Nella fibrillazione atriale un R-R
+ * corto è seguito da uno di durata qualsiasi, quindi la somma dei due resta ben sopra la
+ * mediana e il battito vero non viene toccato.
+ */
+function dropSpurious(peaks: number[]): number[] {
+  if (peaks.length < 4) return peaks;
+  const rr = peaks.slice(1).map((v, i) => v - peaks[i]);
+  const med = [...rr].sort((a, b) => a - b)[rr.length >> 1];
+  const out = [peaks[0]];
+  for (let k = 1; k < peaks.length - 1; k++) {
+    const before = peaks[k] - out[out.length - 1];
+    const after = peaks[k + 1] - peaks[k];
+    const short = Math.min(before, after) < 0.6 * med;
+    if (short && before + after < 1.3 * med) continue;
+    out.push(peaks[k]);
+  }
+  out.push(peaks[peaks.length - 1]);
+  return out;
 }

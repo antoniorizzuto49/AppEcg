@@ -111,9 +111,11 @@ export function EcgViewer({ signal, loading, error, highlights = [], highlightBa
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.height = `${height}px`;
-      const first = sizeRef.current.width === 0;
+      // Primo disegno o larghezza cambiata (rotazione dello smartphone, finestra ridimensionata):
+      // la vista precedente non avrebbe più senso, quindi si riadatta il foglio.
+      const widthChanged = sizeRef.current.width !== width;
       sizeRef.current = { width, height };
-      if (first) fitToPaper();
+      if (widthChanged) fitToPaper();
       else draw();
     });
     ro.observe(container);

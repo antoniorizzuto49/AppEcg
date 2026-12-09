@@ -402,7 +402,10 @@ def build_case(key: str, idx: int, ecg_id: int, row, f, case_id: str, stm: list[
         "axis": ["I", "II", "aVF"] + (["III", "aVL"] if key == "LAFB" else []),
         "qrs": {"CRBBB": ["V1", "V2", "I", "V6"], "CLBBB": ["V1", "I", "aVL", "V6"],
                 "LVH": ["V1", "V5", "V6"]}.get(key, ["V1", "V6"]),
-        "st_t": st["sopra"] + st["sotto"],
+        # Derivazioni con ST spostato, più quelle con T negativa se la chiave la prevede
+        "st_t": [l for l in LEADS if l in st["sopra"] + st["sotto"] or (
+            any("inversione_t" in x for x in [st_expected, *st_accepted])
+            and l not in T_EXEMPT and f[f"T_Amp_{l}"] <= -0.1)],
         "st_up": st["sopra"],
         "st_down": st["sotto"],
     }
