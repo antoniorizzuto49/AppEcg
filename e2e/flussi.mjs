@@ -108,6 +108,19 @@ const noOverflow = async (p, name) => {
     check(await p.getByRole('dialog').getByText('La diagnosi che hai scelto').isVisible(), 'tab "la tua risposta"');
     await p.keyboard.press('Escape');
     check(!(await p.getByRole('dialog').isVisible()), 'Esc chiude il confronto');
+    // Feedback dal pannello, sempre a portata di mano
+    await p.getByTestId('feedback-open').click();
+    check(await p.getByRole('dialog', { name: 'Invia feedback' }).isVisible(), 'feedback: finestra aperta dal pannello');
+    check(await p.getByTestId('feedback-copy').isDisabled(), 'feedback: copia disattivata senza testo');
+    await p.getByTestId('feedback-message').fill('Prova di feedback');
+    const mail = decodeURIComponent((await p.getByTestId('feedback-mail').getAttribute('href')) ?? '');
+    check(mail.startsWith('mailto:') && mail.includes(second.case_id) && mail.includes('Prova di feedback') && mail.includes(`punteggio ${s2}`), 'feedback: email con caso, punteggio e testo');
+    await p.getByTestId('feedback-copy').click();
+    await p.getByText(/Copiato|copialo a mano/).first().waitFor({ timeout: 3000 }).then(() => check(true), () => check(false, 'feedback: copia'));
+    await p.keyboard.press('Escape');
+    check(!(await p.getByRole('dialog').isVisible()), 'Esc chiude il feedback');
+    await p.getByRole('tab', { name: 'Referto' }).click();
+    check(await p.getByTestId('feedback-open').isVisible(), 'feedback: bottone visibile anche nel referto');
     // Riprova: non cambia i progressi
     await p.getByRole('tab', { name: 'Referto' }).click();
     await p.getByRole('button', { name: 'Riprova questo caso' }).click();
@@ -272,6 +285,15 @@ const noOverflow = async (p, name) => {
       throw new Error(`${dev}: ${e.message.split('\n')[0]}`);
     }
     check((await score(p)) === '100', `${dev}: referto completo da telefono = 100`);
+    await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await p.waitForTimeout(200);
+    check(await p.getByTestId('feedback-open').isVisible(), `${dev}: feedback visibile in fondo alla correzione`);
+    const fb = await p.getByTestId('feedback-open').boundingBox();
+    check(!!fb && fb.y >= 0 && fb.y < 200, `${dev}: feedback fisso in alto nel pannello (y=${fb?.y})`);
+    await p.getByTestId('feedback-open').click();
+    await noOverflow(p, `${dev} feedback`);
+    check(await p.getByTestId('feedback-mail').isVisible(), `${dev}: finestra feedback usabile`);
+    await p.keyboard.press('Escape');
     await noOverflow(p, `${dev} correzione`);
     await p.goto(base + '#home');
     check(await p.locator('nav[aria-label="Sezioni"]').last().isVisible(), `${dev}: barra in basso in home`);

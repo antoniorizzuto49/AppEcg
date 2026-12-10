@@ -5,6 +5,7 @@ import { ReportPanel } from '../components/report/ReportPanel';
 import { FeedbackPanel } from '../components/report/FeedbackPanel';
 import { CaseHeader } from '../components/CaseHeader';
 import { CompareView } from '../components/CompareView';
+import { FeedbackDialog } from '../components/FeedbackDialog';
 import { useSignal } from '../lib/useSignal';
 import { EMPTY_REPORT, type GradeResult, gradeReport } from '../lib/grading';
 import type { EcgCase, GradedField, UserReport } from '../types/ecgCase';
@@ -40,6 +41,7 @@ export function PracticeScreen({ ecgCase, mode, topBar, review, onOpenCase, onGr
   const [focus, setFocus] = useState<GradedField | null>(null);
   const [showMarks, setShowMarks] = useState(true);
   const [comparing, setComparing] = useState(false);
+  const [feedback, setFeedback] = useState(false);
   /** Solo il primo tentativo su un caso conta per i progressi: dopo la correzione si conoscono le risposte. */
   const [recorded, setRecorded] = useState(!!review);
   const panelRef = useRef<HTMLElement>(null);
@@ -131,13 +133,25 @@ export function PracticeScreen({ ecgCase, mode, topBar, review, onOpenCase, onGr
         ref={panelRef}
         className="flex scroll-mt-16 flex-col rounded-2xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-18 lg:max-h-[calc(100dvh-5.5rem)]"
       >
-        <div className="flex border-b border-slate-200" role="tablist">
+        <div className="z-20 flex rounded-t-2xl border-b border-slate-200 bg-white max-lg:sticky max-lg:top-[calc(3.5rem+env(safe-area-inset-top))]" role="tablist">
           <TabButton active={tab === 'referto'} onClick={() => setTab('referto')}>
             Referto
           </TabButton>
           <TabButton active={tab === 'correzione'} disabled={!result} onClick={() => setTab('correzione')}>
             Correzione {result && <span className="ml-1 tabular-nums">· {result.score}</span>}
           </TabButton>
+          <button
+            type="button"
+            onClick={() => setFeedback(true)}
+            className="flex min-h-12 shrink-0 items-center gap-1.5 border-l border-slate-200 px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+            title="Invia feedback su questo caso"
+            data-testid="feedback-open"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h9A2.5 2.5 0 0 1 17 5.5v6a2.5 2.5 0 0 1-2.5 2.5H9l-4 3v-3h0.5A2.5 2.5 0 0 1 3 11.5z" strokeLinejoin="round" />
+            </svg>
+            Feedback
+          </button>
         </div>
         <div className="flex-1 overflow-y-auto px-4 pt-4 pb-0">
           {tab === 'referto' || !result ? (
@@ -160,6 +174,14 @@ export function PracticeScreen({ ecgCase, mode, topBar, review, onOpenCase, onGr
         </div>
       </aside>
 
+      {feedback && (
+        <FeedbackDialog
+          caseId={ecgCase.case_id}
+          caseLabel={`Caso ${caseNumber(ecgCase.case_id)}`}
+          score={result?.score}
+          onClose={() => setFeedback(false)}
+        />
+      )}
       {comparing && result && (
         <CompareView current={ecgCase} currentSignal={signal} targets={compareTargets} onClose={() => setComparing(false)} />
       )}
