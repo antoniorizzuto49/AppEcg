@@ -13,13 +13,23 @@ export function practiceOrder(cases: EcgCase[], seed: number): EcgCase[] {
     const j = Math.floor(random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  // Evita, dove si può, due diagnosi uguali di fila: scambia con il primo caso diverso più avanti
-  for (let i = 1; i < pool.length; i++) {
-    if (pool[i].answer_key.diagnosis !== pool[i - 1].answer_key.diagnosis) continue;
-    const k = pool.findIndex((c, idx) => idx > i && c.answer_key.diagnosis !== pool[i - 1].answer_key.diagnosis);
-    if (k > 0) [pool[i], pool[k]] = [pool[k], pool[i]];
+  // Nessuna diagnosi uguale di fila: si prende il primo caso, nell'ordine mescolato, con
+  // diagnosi diversa dal precedente; se una diagnosi supera la metà dei casi rimasti va
+  // messa subito, altrimenti in fondo resterebbero solo casi uguali.
+  const left = new Map<string, number>();
+  for (const c of pool) left.set(c.answer_key.diagnosis, (left.get(c.answer_key.diagnosis) ?? 0) + 1);
+  const out: EcgCase[] = [];
+  while (pool.length) {
+    const prev = out.at(-1)?.answer_key.diagnosis;
+    let forced: string | undefined;
+    for (const [dx, n] of left) if (dx !== prev && n > pool.length / 2) forced = dx;
+    let idx = pool.findIndex((c) => (forced ? c.answer_key.diagnosis === forced : c.answer_key.diagnosis !== prev));
+    if (idx < 0) idx = 0; // impossibile evitarlo: restano solo casi con la stessa diagnosi
+    const [c] = pool.splice(idx, 1);
+    left.set(c.answer_key.diagnosis, left.get(c.answer_key.diagnosis)! - 1);
+    out.push(c);
   }
-  return pool;
+  return out;
 }
 
 /** Etichetta neutra di un caso prima della risposta: solo sesso ed età. */

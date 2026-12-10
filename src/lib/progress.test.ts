@@ -136,9 +136,18 @@ describe('niente indizi prima della risposta', () => {
     expect(ids(o)).not.toEqual(ids(CASES));
   });
   it('mai due diagnosi uguali di fila (con questi casi è sempre possibile)', () => {
-    for (const seed of [1, 2, 3, 42, 1234, 99999]) {
+    for (let seed = 0; seed < 3000; seed++) {
       const o = practiceOrder(CASES, seed);
       for (let i = 1; i < o.length; i++) expect(o[i].answer_key.diagnosis, `seme ${seed}, posizione ${i}`).not.toBe(o[i - 1].answer_key.diagnosis);
+    }
+  });
+  it('mai due uguali di fila anche con una diagnosi quasi a metà dei casi', () => {
+    const mk = (id: string, dx: string) => ({ ...CASES[0], case_id: id, answer_key: { ...CASES[0].answer_key, diagnosis: dx } });
+    const cs = [...Array(5)].map((_, i) => mk(`a${i}`, 'A')).concat([mk('b0', 'B'), mk('b1', 'B'), mk('c0', 'C'), mk('d0', 'D')]);
+    for (let seed = 0; seed < 500; seed++) {
+      const o = practiceOrder(cs as typeof CASES, seed);
+      expect(o).toHaveLength(9);
+      for (let i = 1; i < o.length; i++) expect(o[i].answer_key.diagnosis, `seme ${seed}`).not.toBe(o[i - 1].answer_key.diagnosis);
     }
   });
   it('l\'etichetta anonima contiene solo sesso ed età', () => {
