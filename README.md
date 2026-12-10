@@ -11,7 +11,8 @@ guidata e correzione con spiegazione degli errori tipici.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # test del motore di correzione
+npm test           # test unitari (correzione, casi, calibrazione, progressi, esame)
+npm run test:e2e   # test nel browser (serve `npm run build` e `npx vite preview --port 4173`)
 npm run build      # build di produzione in dist/
 ```
 
@@ -28,6 +29,30 @@ npm run build      # build di produzione in dist/
 - **Casi** (`src/data/cases/*.json` scritti a mano, `src/data/cases/generated/` dai modelli
   per diagnosi; schema in `src/types/ecgCase.ts`): metadati didattici;
   il segnale sta in `public/signals/` e viene caricato su richiesta.
+
+## Allenamento
+
+- **Nessun indizio prima della risposta**: i casi sono mescolati con un seme proprio del
+  dispositivo (`src/lib/order.ts`, mai due diagnosi uguali di fila) e anonimi ("Caso 12 · Uomo,
+  61 anni"). Titolo, livello, argomento, id PTB-XL e storia clinica compaiono solo dopo la
+  correzione (la storia si può aprire prima, con l'avviso che può suggerire la diagnosi).
+- **Home** (`src/screens/HomeScreen.tsx`): caso consigliato, casi svolti e superati, giorni di fila
+  e diagnosi su cui si sbaglia di più.
+- **Ripasso a intervalli** (`src/lib/progress.ts`): sistema di Leitner. Un caso con punteggio
+  sotto 80 torna il giorno dopo; ogni risposta giusta lo sposta a 3, 7, 16, 35 giorni. Conta solo
+  il primo tentativo su un caso (dopo la correzione le risposte sono note).
+- **Esame a tempo** (`src/lib/exam.ts`, `src/screens/ExamScreen.tsx`): 5, 10 o 15 casi misti,
+  3 minuti a caso, casi da tutti gli argomenti con diagnosi alternate, correzione solo alla fine; sopravvive alla ricarica.
+- **Confronto guidato** (`src/lib/typical.ts`, `src/components/CompareView.tsx`): dopo la
+  correzione il caso è affiancato all'ECG tipico della diagnosi giusta (e di quella scelta per
+  errore), con le derivazioni chiave evidenziate e le voci che cambiano in risalto.
+- **Progressi** salvati solo sul dispositivo (localStorage, chiave `appecg.progress.v1`).
+- **Offline (PWA)**: `pwa/sw.template.js`, generato in `dist/sw.js` dalla build; il guscio
+  dell'app è salvato all'installazione, i tracciati alla prima apertura (o tutti dai Progressi).
+- **Smartphone**: barra di navigazione in basso, referto una voce alla volta con pulsanti grandi
+  e avanzamento automatico.
+
+Navigazione sull'ancora dell'URL: `#home`, `#casi`, `#caso-<case_id>`, `#ripasso`, `#esame`, `#progressi`.
 
 ## Dati e fonti
 

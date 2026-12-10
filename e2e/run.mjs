@@ -53,8 +53,15 @@ const fail = (msg) => {
 
 /** Unico punto che sa come si apre un caso: se cambia la navigazione, si cambia qui. */
 async function openCase(page, id) {
-  await page.selectOption('header select >> nth=1', id);
-  await page.waitForFunction(() => !document.body.innerText.includes('Caricamento del tracciato'), null, { timeout: 10000 });
+  await page.goto(new URL(`#caso-${id}`, BASE).href);
+  // Caso giusto a schermo e tracciato caricato
+  await page.waitForFunction(
+    (caseId) =>
+      document.querySelector('main [data-case-id]')?.getAttribute('data-case-id') === caseId &&
+      !document.body.innerText.includes('Caricamento del tracciato'),
+    id,
+    { timeout: 10000 },
+  );
 }
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
@@ -152,8 +159,8 @@ async function majorGridColumns(page, yCss) {
     const xs = [];
     for (let x = 0; x < cv.width; x++) {
       const [r, g, b] = [row[4 * x], row[4 * x + 1], row[4 * x + 2]];
-      // colore delle linee spesse #e8877d (232,135,125), con tolleranza per l'antialiasing
-      if (Math.abs(r - 232) < 14 && Math.abs(g - 135) < 30 && Math.abs(b - 125) < 30) xs.push(x / dpr);
+      // colore delle linee spesse #e58a8f (229,138,143, COLORS.major in render.ts), con tolleranza per l'antialiasing
+      if (Math.abs(r - 229) < 14 && Math.abs(g - 138) < 30 && Math.abs(b - 143) < 30) xs.push(x / dpr);
     }
     // pixel adiacenti = stessa linea
     const lines = [];

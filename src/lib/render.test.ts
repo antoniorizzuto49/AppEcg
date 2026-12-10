@@ -64,9 +64,9 @@ function flatSignal(uv: (lead: LeadName) => number): EcgSignal {
   return { sampling_rate: FS, duration_s: DUR, units: 'uV', leads: [...LEADS], signals };
 }
 
-const TRACE = '#111827';
-const MAJOR = '#e8877d';
-const MINOR = '#f7c6c0';
+const TRACE = '#0d1117';
+const MAJOR = '#e58a8f';
+const MINOR = '#f8c9c9';
 
 // Zoom provati: intero foglio su desktop e su smartphone, zoom minimo, intermedi e massimo (40 px/mm)
 const DESKTOP = { w: 950, h: 610 };

@@ -30,14 +30,15 @@ export interface RenderOptions {
 }
 
 const COLORS = {
-  outside: '#e2e8f0',
-  paper: '#fff4f2',
-  minor: '#f7c6c0',
-  major: '#e8877d',
-  trace: '#111827',
-  label: '#7f1d1d',
-  caliper: '#2563eb',
-  caliperBg: 'rgba(37, 99, 235, 0.92)',
+  outside: '#e7ecee',
+  // Carta millimetrata rosa classica
+  paper: '#fff7f7',
+  minor: '#f8c9c9',
+  major: '#e58a8f',
+  trace: '#0d1117',
+  label: '#8f1d26',
+  caliper: '#1b5561',
+  caliperBg: 'rgba(27, 85, 97, 0.94)',
 };
 
 export const toScreenX = (v: Viewport, mm: number) => v.offsetX + mm * v.scale;

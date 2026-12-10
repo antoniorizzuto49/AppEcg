@@ -15,6 +15,8 @@ interface Props {
   highlights?: Highlight[];
   /** Testo sopra il tracciato quando ci sono evidenziazioni. */
   highlightBar?: React.ReactNode;
+  /** id della sezione (default "ecg-viewer"; serve se nella pagina ci sono più tracciati). */
+  id?: string;
 }
 
 const MAX_SCALE = 40; // px per mm: abbastanza per misurare un PR al millisecondo
@@ -27,7 +29,7 @@ const HANDLE_HIT_PX = 14;
  * durante un trascinamento si ridisegna a 60 fps senza far renderizzare React.
  * Solo la lettura del calibro (ms/bpm) passa in uno state per la toolbar.
  */
-export function EcgViewer({ signal, loading, error, highlights = [], highlightBar }: Props) {
+export function EcgViewer({ signal, loading, error, highlights = [], highlightBar, id = 'ecg-viewer' }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sizeRef = useRef({ width: 0, height: 0 });
@@ -262,7 +264,7 @@ export function EcgViewer({ signal, loading, error, highlights = [], highlightBa
   const zoomCenter = (factor: number) => zoomAt(factor, sizeRef.current.width / 2, sizeRef.current.height / 2);
 
   return (
-    <section id="ecg-viewer" className="scroll-mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <section id={id} className="scroll-mt-16 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <ViewerToolbar
         zoomPct={zoomPct}
         showLabels={showLabels}
